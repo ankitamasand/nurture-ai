@@ -1,16 +1,19 @@
 """
 Retrieval eval for Nurture AI
 Run from the project root:
-  python -m eval.run_retrieval_eval
+  python -m eval.run_retrieval_eval              # full pipeline (vector search + Voyage rerank)
+  python -m eval.run_retrieval_eval --no-rerank  # vector search alone (fast, no API calls)
 """
 
+import argparse
 import json
+import time
 from datetime import datetime
 from pathlib import Path
-import time
 
-from app.knowledge.retriever import retrieve_parenting_context
 from app.agents.parenting_coach import classify_question
+from app.knowledge.retriever import retrieve_parenting_context
+from app.knowledge.vector_store import COLLECTION_NAME
 from eval.questions import EVAL_QUESTIONS
 
 K = 5
@@ -37,7 +40,9 @@ def score_retrieval(retrieved_source_ids: list[str], relevant: list[str]) -> dic
     return {"hit": hit, "precision": precision, "recall": recall, "mrr": mrr}
 
 
-def run():
+def run(use_rerank: bool = True):
+    # Saved with the results, so every file records what produced it
+    config = {"collection": COLLECTION_NAME, "rerank": use_rerank, "k": K}
     per_question = []
     routing_correct = 0
 
@@ -57,8 +62,9 @@ def run():
 
         # 2. Retrieval check, only for questions that coach should answer
         if item["expected_route"] == "general":
-            results = retrieve_parenting_context(item["question"], k=K)
-            time.sleep(REQUEST_DELAY_SECONDS)
+            results = retrieve_parenting_context(item["question"], k=K, use_rerank=use_rerank)
+            if use_rerank:
+                time.sleep(REQUEST_DELAY_SECONDS)  # only Voyage needs pacing
             retrieved = [
                 {
                     "source_id": doc.metadata.get("source_id"),
@@ -111,16 +117,27 @@ def run():
 
     print("\n" + "=" * 70)
     print("SUMMARY")
+    print(f"  config: {config}")
+    if not use_rerank:
+        print("  (scores above are Chroma distances: lower is better)")
     for key, value in summary.items():
         print(f"  {key}: {value}")
 
     # 5. Save so you can compare runs later
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    out_path = RESULTS_DIR / f"retrieval_{timestamp}.json"
-    out_path.write_text(json.dumps({"summary": summary, "questions": per_question}, indent=2))
+    suffix = "" if use_rerank else "_norerank"
+    out_path = RESULTS_DIR / f"retrieval_{timestamp}{suffix}.json"
+    out_path.write_text(
+        json.dumps({"config": config, "summary": summary, "questions": per_question}, indent=2)
+    )
     print(f"\nSaved to {out_path}")
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser(description="Retrieval eval for Nurture AI")
+    parser.add_argument(
+        "--no-rerank", action="store_true", help="measure vector search alone (no Voyage calls)"
+    )
+    args = parser.parse_args()
+    run(use_rerank=not args.no_rerank)

@@ -4,5 +4,6 @@ Scores are averages over the 11 labelled questions. Each question is about 9% of
 
 | Date | Change | Hit@5 | P@5 | R@5 | MRR | Routing | Notes |
 |---|---|---|---|---|---|---|---|
-| 2026-12-27 | Baseline (labels corrected) | 0.818 | 0.545 | 0.585 | 0.773 | 0.882 | q09, q11 content gaps; q16, q17 routing misses |
-| 2026-12-27 | Exp 1: contextual chunk headers | 0.818 | 0.618 | 0.627 | 0.758 | 0.882 | Kept. MRR dip is q07 only ("listening" in header strengthens the trap). q03: all 5 chunks from AAP (low source diversity) |
+| 2026-12-27 | Exp 2a: vector search only, no prefixes (v2) | 0.818 | 0.582 | 0.567 | 0.712 | 0.882 | Stage-1 baseline (--no-rerank) |
+| 2026-12-27 | Exp 2b: vector search only, Nomic prefixes (v3) | 0.909 | 0.582 | 0.658 | 0.773 | 0.882 | Mostly q11 (sharing chunk found at rank 2) |
+| 2026-12-27 | Exp 2: full pipeline, Nomic prefixes (v3) | 0.909 | 0.691 | 0.718 | 0.864 | 0.882 | Kept. q07 trap fixed (MRR 0.33 → 1.0), q09 found at rank 2, q05 all relevant. q11's stage-1 gain lost after rerank |

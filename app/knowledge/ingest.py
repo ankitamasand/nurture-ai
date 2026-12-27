@@ -5,24 +5,11 @@
 
 
 from langchain_core.documents import Document
-from langchain_chroma import Chroma
-from langchain_ollama import OllamaEmbeddings
 
 from app.knowledge.chunker import split_into_chunks
 from app.knowledge.source_registry import SOURCES
 from app.knowledge.web_loader import load_web_page
-
-
-COLLECTION_NAME = "parenting_knowledge_v2"
-PERSIST_DIRECTORY = "./data/chroma"
-
-embeddings = OllamaEmbeddings(model="nomic-embed-text")
-
-vector_store = Chroma(
-    collection_name=COLLECTION_NAME,
-    persist_directory=PERSIST_DIRECTORY,
-    embedding_function=embeddings,
-)
+from app.knowledge.vector_store import vector_store
 
 
 def ingest_source(source: dict) -> int:

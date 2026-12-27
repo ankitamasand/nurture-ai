@@ -1,19 +1,12 @@
-import re
 import os
+import re
+
 import voyageai
-from langchain_chroma import Chroma
-from langchain_ollama import OllamaEmbeddings
 from dotenv import load_dotenv
 
-load_dotenv()
+from app.knowledge.vector_store import vector_store
 
-embeddings = OllamaEmbeddings(model="nomic-embed-text")
-
-vector_store = Chroma(
-    collection_name="parenting_knowledge_v2",
-    embedding_function=embeddings,
-    persist_directory="./data/chroma",
-)
+load_dotenv()  # reads VOYAGE_API_KEY from .env
 
 STOP_WORDS = {
     "how",
@@ -63,15 +56,22 @@ def rerank_documents(question, documents, top_k=3):
 #  [word for word in words if word not in STOP_WORDS]
 
 
-def retrieve_parenting_context(question: str, k: int = 5, candidate_k: int = 20):
+def retrieve_parenting_context(
+    question: str, k: int = 5, candidate_k: int = 20, use_rerank: bool = True
+):
     """
     Two-stage retrieval:
     1. Vector search pulls a wide pool of candidates (fast, rough)
     2. Voyage reranker re-scores them and keeps the top k (slower, precise)
 
-    Returns a list of (Document, relevance_score) pairs.
-    Higher relevance_score (0-1) means more relevant.
+    Returns a list of (Document, score) pairs, best first.
+    - use_rerank=True: score is Voyage relevance (0-1), HIGHER is better.
+    - use_rerank=False: vector search's top k directly; score is Chroma distance, LOWER is better.
     """
+
+    if not use_rerank:
+        return vector_store.similarity_search_with_score(query=question, k=k)
+
     retrieved_results = vector_store.similarity_search_with_score(query=question, k=candidate_k)
 
     documents = [doc for doc, distance in retrieved_results]
