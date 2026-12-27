@@ -154,64 +154,72 @@ nurture-ai/
 
 ## Roadmap
 
-### Phase 1: RAG foundation (in progress)
+The roadmap is organised around one goal: **a coach that is useful to a real parent**. Each milestone builds on the last, and a feature is added when a measured problem calls for it, not just because it's a technique to learn.
 
-- [x] Set up Ollama and Qwen locally
-- [x] Generate embeddings using Nomic
-- [x] Set up ChromaDB
-- [x] Build document ingestion and chunking
-- [x] Implement semantic retrieval
-- [x] Connect RAG to LangGraph
+### Milestone 1: Trustworthy answers (in progress)
+
+*Skills: RAG, retrieval evaluation, LLM-as-judge, classification, model selection*
+
+Foundation (done):
+
+- [x] Set up Ollama, Qwen and Nomic embeddings locally
+- [x] Set up ChromaDB with ingestion and section-aware chunking
+- [x] Connect retrieval to a LangGraph workflow
 - [x] Add cross-encoder reranking (Voyage)
 - [x] Validate citations against retrieved sources
 - [x] Build a labelled retrieval evaluation set
-- [ ] Record a baseline and improve retrieval relevance (chunk headers, embedding prefixes, chunk overlap, chunk size)
-- [ ] Evaluate answer grounding (claim-level, LLM-as-judge)
 
-### Phase 2: Agent engineering
+Next:
 
-- [ ] Build reliable tool calling
-- [ ] Add conversation memory
-- [ ] Add child-profile context
-- [ ] Replace keyword routing with intent classification
-- [ ] Add specialist workflows for tantrums, sleep, food and routines
-- [ ] Add human handoff for sensitive questions
+- [ ] Record a retrieval baseline, then run one experiment at a time: contextual chunk headers, Nomic task prefixes, chunk overlap, chunk size
+- [ ] Expand content to the questions parents actually ask: sleep, eating, potty training, screen time, siblings, separation anxiety, aggression
+- [ ] Grounding eval: split answers into claims and check each against its cited source (LLM-as-judge)
+- [ ] Helpfulness eval: is a grounded answer also practical and specific?
+- [ ] Safety classifier eval, then replace keyword matching with an LLM-based classifier
+- [ ] Refuse or admit the gap when retrieval finds nothing relevant (score threshold)
+- [ ] Compare `qwen3:4b` with a stronger model on the same evals
 
-### Phase 3: Backend engineering
+### Milestone 2: Usable by a real parent
 
-- [ ] Build FastAPI endpoints
-- [ ] Add Pydantic request/response schemas
-- [ ] Add persistent user and child profiles
-- [ ] Store conversation history in a database
-- [ ] Add authentication and session management
-- [ ] Handle streaming responses
+*Skills: conversation state, LangGraph checkpoints, prompt design, UX for AI*
 
-### Phase 4: Advanced AI engineering
+- [ ] Simple chat interface (e.g. Streamlit)
+- [ ] Multi-turn conversation memory with LangGraph checkpoints
+- [ ] Child profile: age first, then interests and challenges, passed to the prompt
+- [ ] Ask a clarifying question when the question is too vague to answer well
+- [ ] Collect feedback on each answer (thumbs up/down with a reason)
+- [ ] Put it in front of 2–3 parents and add their real questions to the eval set
 
-- [ ] LangGraph state, checkpoints and persistence
-- [ ] Agent workflows and conditional routing
-- [ ] Structured output and schema validation
-- [ ] Query rewriting and hybrid search (vector + BM25)
-- [ ] Metadata-aware retrieval using topic and age group
+### Milestone 3: A real backend
+
+*Skills: API design, schemas, persistence, streaming*
+
+- [ ] FastAPI endpoints
+- [ ] Pydantic request/response schemas and structured LLM output
+- [ ] Persist users, child profiles and conversation history in a database
+- [ ] Stream responses
+- [ ] Authentication and sessions (once it's shared beyond friends)
+
+### Milestone 4: Production readiness
+
+*Skills: observability, deployment, CI for AI systems, responsible AI*
+
 - [ ] Tracing, logging and token/cost monitoring
+- [ ] Automated tests, with CI that runs the evals on every change
+- [ ] Dockerize and deploy
+- [ ] Monitoring and error handling
+- [ ] Privacy, consent and data deletion controls
+- [ ] Review content and safety behaviour with qualified experts
 
-### Phase 5: Product features
+### Later: when the evals show a need
 
-- [ ] Parenting conversation interface
-- [ ] Child profile management
-- [ ] Activity recommendations
-- [ ] Daily routine planner
-- [ ] Parenting insights based on conversation history
-- [ ] Feedback and personalisation
+These are worth building only once a measured problem calls for them:
 
-### Phase 6: Production readiness
-
-- [ ] Dockerize the application
-- [ ] Add automated tests and CI/CD
-- [ ] Deploy backend and frontend
-- [ ] Add monitoring and error handling
-- [ ] Add privacy, consent and data deletion controls
-- [ ] Review parenting content and safety with qualified experts
+- [ ] Query rewriting and hybrid search (vector + BM25), if informal questions retrieve poorly
+- [ ] Metadata filtering by age group and topic, if answers mix up age ranges
+- [ ] Specialist workflows for specific topics, if one topic consistently scores low
+- [ ] Tool calling, for features that need it (e.g. a daily routine planner)
+- [ ] Activity recommendations and insights from conversation history
 
 ## Knowledge sources
 
