@@ -107,6 +107,8 @@ python -m eval.run_retrieval_eval
 
 ## Evaluation
 
+> **New to these metrics?** Try the interactive **[Retrieval metrics playground](https://claude.ai/artifact/GMXFrkkH5zUEjd4ygFLcRt)**. Pick a real question from this eval, change which passages were retrieved or which sources count as relevant, and watch Hit@5, Precision@5, Recall@5 and MRR recalculate. It also shows how an average can hide a single question, and how accuracy can hide missed safety questions, and it ends with a short quiz.
+
 `eval/questions.py` contains 17 labelled questions:
 
 - **11 answerable**: each is labelled with the `source_id`s that should be retrieved

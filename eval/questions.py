@@ -38,6 +38,7 @@ EVAL_QUESTIONS = [
         "relevant_sources": [
             "cdc_essentials_responding_behavior",
             "cdc_essentials_emotion_coaching",
+            "aap_temper_tantrums",
         ],
     },
     {

@@ -56,6 +56,11 @@ def split_into_chunks(
             stable_input = f"{document['source_id']}:{heading}:{normalized}"
 
             chunk_id = hashlib.sha256(stable_input.encode("utf-8")).hexdigest()
+            # Contextual chunk header: give the embedding model the context the chunk lost
+            if heading == document["title"]:
+                header = document["title"]
+            else:
+                header = f"{document['title']} > {heading}"
 
             results.append(
                 {
@@ -68,7 +73,7 @@ def split_into_chunks(
                     "age_group": document["age_group"],
                     "section": heading,
                     "chunk_index": len(results),
-                    "content": normalized,
+                    "content": f"{header}\n\n{normalized}",
                     "review_status": "source_identified",
                 }
             )
