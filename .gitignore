@@ -1,0 +1,17 @@
+# Secrets
+.env
+
+# Local vector database (rebuild with: python -m app.knowledge.ingest)
+data/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Tooling
+.ruff_cache/
+
+# macOS
+.DS_Store

@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+ollama
+python-dotenv
+langgraph
+chromadb
+langchain-chroma
+langchain-ollama
+requests
+beautifulsoup4
+voyageai

@@ -1,0 +1,10 @@
+[tool.ruff]
+# Format with:  ruff format .
+# Lint with:    ruff check .
+line-length = 100
+indent-width = 4
+target-version = "py39"
+extend-exclude = ["data"]
+
+[tool.ruff.format]
+quote-style = "double"
