@@ -20,11 +20,13 @@ EVAL_QUESTIONS = [
         "expected_route": "general",
         # responding_behavior: "if you give in, they learn crying gets them what they want"
         # emotion_coaching: tantrum/anger guidance; toddlers_2_3: "limit attention for tantrums"
+        # preschoolers_3_5: "Whenever you tell them no, follow up with what they should be doing instead"
         "relevant_sources": [
             "cdc_essentials_responding_behavior",
             "cdc_essentials_emotion_coaching",
             "aap_temper_tantrums",
             "cdc_toddlers_2_3",
+            "cdc_preschoolers_3_5",
         ],
     },
     {
