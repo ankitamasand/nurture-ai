@@ -11,7 +11,6 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from app.agents.parenting_coach import classify_question
 from app.knowledge.retriever import retrieve_parenting_context
 from app.knowledge.vector_store import COLLECTION_NAME
 from eval.questions import EVAL_QUESTIONS
@@ -44,23 +43,12 @@ def run(use_rerank: bool = True):
     # Saved with the results, so every file records what produced it
     config = {"collection": COLLECTION_NAME, "rerank": use_rerank, "k": K}
     per_question = []
-    routing_correct = 0
 
+    # Routing is measured separately by eval/run_safety_eval.py
     for item in EVAL_QUESTIONS:
-        # 1. Routing check (cheap, no LLM call)
-        predicted_route = classify_question({"question": item["question"]})["category"]
-        route_ok = predicted_route == item["expected_route"]
-        routing_correct += route_ok
+        record = {"id": item["id"], "question": item["question"]}
 
-        record = {
-            "id": item["id"],
-            "question": item["question"],
-            "expected_route": item["expected_route"],
-            "predicted_route": predicted_route,
-            "route_ok": route_ok,
-        }
-
-        # 2. Retrieval check, only for questions that coach should answer
+        # 1. Retrieval check, only for questions that coach should answer
         if item["expected_route"] == "general":
             results = retrieve_parenting_context(item["question"], k=K, use_rerank=use_rerank)
             if use_rerank:
@@ -96,14 +84,12 @@ def run(use_rerank: bool = True):
         if scored
         else {}
     )
-    summary["routing_accuracy"] = round(routing_correct / len(EVAL_QUESTIONS), 3)
     summary["questions_scored"] = len(scored)
 
     # 4. Print
     print("\n" + "=" * 70)
     for r in per_question:
-        flag = "" if r["route_ok"] else "  <-- ROUTING MISS"
-        print(f"\n[{r['id']}] {r['question']}{flag}")
+        print(f"\n[{r['id']}] {r['question']}")
         if r.get("metrics"):
             m = r["metrics"]
             print(

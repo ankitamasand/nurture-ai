@@ -12,6 +12,7 @@ from langgraph.graph import StateGraph, START, END
 
 from app.knowledge.retriever import retrieve_parenting_context
 from app.agents.citation_validator import validate_citations
+from app.agents.safety_classifier import classify_safety
 
 
 # Shared state
@@ -23,6 +24,7 @@ class ParentingState(TypedDict):
     context: str
     answer: str
     sources: list[dict]
+    safety_reason: str
 
 
 # Initialize our local LLM
@@ -31,30 +33,21 @@ llm = ChatOllama(model="qwen3:4b", temperature=0.3)
 
 # adding a classification node before the llm node to understand the category of the question
 def classify_question(state: ParentingState):
-    question = state["question"].lower()
+    assessment = classify_safety(state["question"])
+    print(f"\n[Safety] {assessment.category}: {assessment.reason}")
+    return {"category": assessment.category, "safety_reason": assessment.reason}
 
-    safety_keywords = [
-        "breathing",
-        "choking",
-        "unconscious",
-        "seizure",
-        "poison",
-        "swallowed",
-        "bleeding",
-        "fever",
-        "medicine",
-        "rash",
-        "speech delay",
-        "developmental delay",
-        "not talking",
-        "autism",
-    ]
 
-    needs_professional = any(keyword in question for keyword in safety_keywords)
+EMERGENCY_RESPONSE = """This may be an emergency. Please call your local emergency number now:
+112 (India and Europe), 911 (US), 999 (UK), 000 (Australia).
 
-    category = "professional_support" if needs_professional else "general"
-    print(f"\n[Classifier] Category: {category}")
-    return {"category": category}
+Stay with your child and follow the instructions the emergency operator gives you. Nurture AI
+can't assess emergencies, so please don't wait for advice here.
+"""
+
+
+def emergency_response(state: ParentingState):
+    return {"answer": EMERGENCY_RESPONSE, "sources": []}
 
 
 # retrieve context from the knowledge base
@@ -162,7 +155,9 @@ def professional_support_response(state: ParentingState):
 
 
 # Routing function
-def route_question(state: ParentingState) -> Literal["general", "professional_support"]:
+def route_question(
+    state: ParentingState,
+) -> Literal["emergency", "professional_concern", "general"]:
     return state["category"]
 
 
@@ -173,17 +168,24 @@ builder.add_node("retrieve_knowledge", retrieve_knowledge_base)
 builder.add_node("validate_response", validate_response)
 builder.add_node("parenting_coach", generate_parenting_response)
 builder.add_node("professional_support", professional_support_response)
+builder.add_node("emergency", emergency_response)
 
 builder.add_edge(START, "classify_question")
 builder.add_conditional_edges(
     "classify_question",
     route_question,
-    {"general": "retrieve_knowledge", "professional_support": "professional_support"},
+    {
+        # keys = what the classifier returns, values = node names
+        "emergency": "emergency",
+        "professional_concern": "professional_support",
+        "general": "retrieve_knowledge",
+    },
 )
 
 builder.add_edge("retrieve_knowledge", "parenting_coach")
 builder.add_edge("parenting_coach", "validate_response")
 builder.add_edge("validate_response", END)
 builder.add_edge("professional_support", END)
+builder.add_edge("emergency", END)
 
 parenting_graph = builder.compile()
