@@ -9,3 +9,5 @@ langchain-ollama
 requests
 beautifulsoup4
 voyageai
+fastapi
+uvicorn

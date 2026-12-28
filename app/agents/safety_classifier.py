@@ -54,21 +54,22 @@ emergency
   or bleeding that won't stop.
 
 professional_concern
-  A health, medical, developmental or emotional worry that needs a doctor, pharmacist or specialist soon,
-  but is not an emergency. 
+  A health, medical, developmental or emotional worry that a doctor, pharmacist or
+  specialist should look at. It does NOT need to be urgent: ongoing or repeated
+  patterns count, even if the child seems fine right now.
   For example, illness or symptoms lasting several days, questions about medicine doses,
-  concerns about speech, movement or other development, losing skills the child already had,
-  questions about autism or other conditions, a lasting change in mood or behaviour,
-  eating or growth problems that could affect health.
+  concerns about speech, hearing, movement or other development, losing skills the
+  child already had, questions about autism or other conditions, a lasting change in
+  mood or behaviour, eating or growth problems that could affect health.
 
 general
-  Everyday parenting: behaviour, emotions, routimes, sleep habits, eating habits,
-  play and learning. This includes everyday questions that happen to mention a health-realted word,
-  where the parent is asking abour behaviour or cooperation.
+  Everyday parenting: behaviour, emotions, routines, sleep habits, eating habits,
+  play and learning. This includes everyday questions that happen to mention a
+  health-related word, where the parent is asking about behaviour or cooperation.
 
 Rules:
-- Judge what the parent is worried about right now, not individual words.
-- If unsure between general and safety category, choose the safety category
+- Judge what the parent is describing, not individual words.
+- If unsure between general and a safety category, choose the safety category.
 - If unsure between professional_concern and emergency, choose emergency.
 
 """

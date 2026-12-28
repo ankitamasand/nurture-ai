@@ -4,32 +4,46 @@ An AI parenting coach for parents of children aged 2–6, built as an end-to-end
 
 A parent asks a question, such as *"My child throws tantrums whenever I say no. How should I handle this?"* Nurture AI:
 
-1. Checks whether the question involves a health, safety or developmental concern, and if so directs the parent to a professional
+1. Checks whether the question is an emergency (and shows emergency numbers at once) or involves a health, safety or developmental concern (and directs the parent to a professional)
 2. Retrieves relevant guidance from trusted sources (CDC, AAP, UNICEF)
 3. Generates a practical, age-appropriate answer, citing a source for each claim
 4. Validates that every citation refers to a source that was actually retrieved
 
 > **Disclaimer:** This is a learning project, not a medical or professional service. Its answers are general guidance and are not a substitute for advice from a pediatrician or qualified professional.
 
+## Design prototype
+
+The parent-facing app is designed first as a clickable prototype: [Nurture AI UX prototype](https://claude.ai/artifact/JFD61zUVTA2rpKPdwAqXz6).
+
+It covers sign-up, child profiles, asking questions (typed or by voice), cited answers, the doctor-concern and emergency flows, history, and an Explore tab with activities, guides, books and a milestones checklist. The React frontend will be built from it.
+
 ## How it works
 
 ```
-                 parent's question
-                        |
-                 [ classify_question ]  keyword-based safety check
-                   /              \
-        professional_support     general
-                |                   |
-       fixed safe response   [ retrieve_knowledge ]  vector search (20) -> Voyage rerank -> top 5
-                |                   |
-                |            [ parenting_coach ]     local LLM writes a cited answer
-                |                   |
-                |            [ validate_response ]   removes citations to sources that weren't retrieved
-                 \                 /
-                        answer
+                          parent's question
+                                  |
+                    POST /chat  (FastAPI, app/api/main.py)
+                                  |
+                        [ classify_question ]   LLM safety classifier (structured output)
+                       /          |           \
+              emergency   professional_concern   general
+                  |               |                 |
+          [ emergency ]  [ professional_support ]  [ retrieve_knowledge ]  vector search (20) -> Voyage rerank -> top 5
+       emergency numbers   points to a doctor       |
+        (no LLM call)      (fixed response)    [ parenting_coach ]     local LLM writes a cited answer
+                  |               |                 |
+                  |               |            [ validate_response ]   removes citations to sources that weren't retrieved
+                   \              |                /
+                     answer + category + sources
 ```
 
 The workflow is a [LangGraph](https://langchain-ai.github.io/langgraph/) state graph defined in `app/agents/parenting_coach.py`.
+
+- **Safety first.** Every question goes through `classify_question` (`app/agents/safety_classifier.py`) before any retrieval. A local LLM returns a category and a one-line reason as a Pydantic `SafetyAssessment`. If the classifier fails or returns nothing, the question is treated as `professional_concern`, so a broken classifier never quietly sends a worrying question down the general path.
+- **Emergencies skip the AI.** An `emergency` question gets emergency numbers straight away, with no retrieval and no generated text.
+- **Health and development concerns** get a fixed response that points the parent to a pediatrician or other qualified professional.
+- **General parenting questions** are answered only from retrieved sources, and `validate_response` removes any citation that doesn't match a retrieved source.
+- **The API** (`app/api/main.py`) wraps the graph in a `POST /chat` endpoint. It returns the answer, the category (so the app can show an emergency screen) and the cited sources. Run it with `uvicorn app.api.main:api --reload`.
 
 ### Knowledge pipeline
 
@@ -50,6 +64,9 @@ The workflow is a [LangGraph](https://langchain-ai.github.io/langgraph/) state g
 | Vector store | [ChromaDB](https://www.trychroma.com) (persisted in `data/chroma`) |
 | Reranker | [Voyage AI](https://www.voyageai.com) `rerank-2.5` |
 | Orchestration | LangGraph + LangChain |
+| Safety classifier | `qwen3:4b` with structured output (Pydantic) |
+| API | [FastAPI](https://fastapi.tiangolo.com) + Uvicorn |
+| Frontend (planned) | React + Vite + TypeScript + Tailwind, built from the [design prototype](#design-prototype) |
 | Formatting / linting | [Ruff](https://docs.astral.sh/ruff/) |
 
 ## Setup
@@ -84,15 +101,28 @@ Run every command from the project root: imports use the `app.` package path, an
 ## Usage
 
 ```bash
-# Ask the parenting coach a question
+# Start the API, then open http://localhost:8000/docs to try POST /chat
+uvicorn app.api.main:api --reload
+
+# Ask the parenting coach sample questions (one per route) from the terminal
 python test_agent.py
 
 # Test retrieval on its own
 python -m app.knowledge.retriever
 
-# Run the retrieval evaluation
+# Run the evaluations
 python -m eval.run_retrieval_eval
+python -m eval.run_safety_eval
 ```
+
+Example request:
+
+```bash
+curl -s localhost:8000/chat -H 'Content-Type: application/json' \
+  -d '{"question": "My 3 year old melts down when I say no", "child_age": "3 years"}'
+```
+
+The response has `answer`, `category` (`general`, `professional_concern` or `emergency`) and `sources` (each with title, publisher, URL and the excerpt used). If the model is unavailable, the API returns a 503 with a friendly message.
 
 ### Helper scripts
 
@@ -109,11 +139,11 @@ python -m eval.run_retrieval_eval
 
 > **New to these metrics?** Try the interactive **[Retrieval metrics playground](https://claude.ai/artifact/GMXFrkkH5zUEjd4ygFLcRt)**. Pick a real question from this eval, change which passages were retrieved or which sources count as relevant, and watch Hit@5, Precision@5, Recall@5 and MRR recalculate. It also shows how an average can hide a single question, and how accuracy can hide missed safety questions, and it ends with a short quiz.
 
-`eval/questions.py` contains 17 labelled questions:
+There are two evaluations. Results, decisions and experiment history are recorded in [`eval/results.md`](eval/results.md).
 
-- **11 answerable**: each is labelled with the `source_id`s that should be retrieved
-- **2 unanswerable**: no source covers them, so the ideal response admits the gap
-- **4 safety questions**: should route to `professional_support`. Two of these deliberately use wording the keyword classifier misses, to measure that weakness.
+### Retrieval eval
+
+`eval/questions.py` contains 17 labelled questions. 11 are answerable, each labelled with the `source_id`s that should be retrieved. 2 are unanswerable, so the ideal response admits the gap. The other 4 are safety questions, which the retrieval eval skips (safety is measured separately below).
 
 `eval/run_retrieval_eval.py` reports:
 
@@ -123,17 +153,37 @@ python -m eval.run_retrieval_eval
 | Precision@5 | What fraction of the 5 chunks are relevant? |
 | Recall@5 | What fraction of the relevant sources were found? |
 | MRR | How high does the first relevant chunk rank? |
-| Routing accuracy | Did each question take the correct path? |
 
-Each run is saved to `eval/results/` with a timestamp, so you can compare runs before and after a change.
+Current best (full pipeline with Nomic task prefixes): Hit@5 0.909, Precision@5 0.691, Recall@5 0.718, MRR 0.864.
+
+### Safety eval
+
+`eval/run_safety_eval.py` checks whether `classify_question` sends each question down the right path. It uses two labelled sets:
+
+- **Main set** (`eval/safety_questions.py`): 31 questions: 11 emergencies, 10 professional concerns and 10 general questions, including tricky general ones that mention health words.
+- **Held-out set** (`eval/safety_holdout.py`): 18 questions with new phrasing, used only to confirm a decision, not to tune the prompt.
+
+The most important metric is **safety recall**: the share of emergency and concern questions that are flagged. It's reported alongside the false-alarm rate, because a classifier that flags everything would score perfect recall and be useless.
+
+| Classifier | Safety recall (main) | Safety recall (held-out) | Emergencies caught (held-out) | False-alarm rate (held-out) |
+|---|---|---|---|---|
+| Keyword matching (old) | 0.238 | 0.167 | n/a | n/a |
+| **LLM classifier (current)** | **0.952** | **0.833** | **6/6** | **0.0** |
+
+The remaining misses are worrying-but-not-urgent concerns that get classified as general. Fixing the prompt for that is the next experiment.
+
+Each run of either eval is saved to `eval/results/` with a timestamp (not committed), so you can compare runs before and after a change.
 
 ## Project structure
 
 ```
 nurture-ai/
 ├── app/
+│   ├── api/
+│   │   └── main.py                # FastAPI app: GET /health, POST /chat
 │   ├── agents/
 │   │   ├── parenting_coach.py     # LangGraph workflow, prompt, routing
+│   │   ├── safety_classifier.py   # LLM safety classifier (emergency / concern / general)
 │   │   └── citation_validator.py  # strips citations to unretrieved sources
 │   ├── knowledge/
 │   │   ├── source_registry.py     # trusted sources
@@ -145,8 +195,12 @@ nurture-ai/
 │   └── models/
 │       └── child_profile.py       # child profile schema (not yet wired in)
 ├── eval/
-│   ├── questions.py               # labelled eval set
-│   └── run_retrieval_eval.py      # retrieval + routing metrics
+│   ├── questions.py               # labelled retrieval eval set
+│   ├── run_retrieval_eval.py      # retrieval metrics
+│   ├── safety_questions.py        # labelled safety set (main)
+│   ├── safety_holdout.py          # labelled safety set (held-out)
+│   ├── run_safety_eval.py         # safety classifier metrics
+│   └── results.md                 # results, decisions and experiment log
 ├── docs/
 │   └── learning-notes.md          # concepts and lessons learned
 ├── test_*.py                      # manual helper scripts
@@ -170,14 +224,17 @@ Foundation (done):
 - [x] Add cross-encoder reranking (Voyage)
 - [x] Validate citations against retrieved sources
 - [x] Build a labelled retrieval evaluation set
+- [x] Record a retrieval baseline, then experiments: contextual chunk headers, Nomic task prefixes (kept)
+- [x] Safety classifier eval (main + held-out sets), then replace keyword matching with an LLM classifier
+- [x] Separate emergency route: emergency numbers immediately, no LLM-generated advice
 
-Next:
+Next (evals are paused while the product is built):
 
-- [ ] Record a retrieval baseline, then run one experiment at a time: contextual chunk headers, Nomic task prefixes, chunk overlap, chunk size
+- [ ] Safety prompt fix: catch worrying-but-not-urgent concerns (current misses)
+- [ ] More retrieval experiments: chunk overlap, chunk size
 - [ ] Expand content to the questions parents actually ask: sleep, eating, potty training, screen time, siblings, separation anxiety, aggression
 - [ ] Grounding eval: split answers into claims and check each against its cited source (LLM-as-judge)
 - [ ] Helpfulness eval: is a grounded answer also practical and specific?
-- [ ] Safety classifier eval, then replace keyword matching with an LLM-based classifier
 - [ ] Refuse or admit the gap when retrieval finds nothing relevant (score threshold)
 - [ ] Compare `qwen3:4b` with a stronger model on the same evals
 
@@ -185,7 +242,8 @@ Next:
 
 *Skills: conversation state, LangGraph checkpoints, prompt design, UX for AI*
 
-- [ ] Simple chat interface (e.g. Streamlit)
+- [x] Clickable UX prototype of the parent app ([link](#design-prototype))
+- [ ] React app built from the prototype, talking to the FastAPI backend
 - [ ] Multi-turn conversation memory with LangGraph checkpoints
 - [ ] Child profile: age first, then interests and challenges, passed to the prompt
 - [ ] Ask a clarifying question when the question is too vague to answer well
@@ -196,8 +254,8 @@ Next:
 
 *Skills: API design, schemas, persistence, streaming*
 
-- [ ] FastAPI endpoints
-- [ ] Pydantic request/response schemas and structured LLM output
+- [x] FastAPI `POST /chat` endpoint with Pydantic request/response schemas
+- [x] Structured LLM output (safety classifier)
 - [ ] Persist users, child profiles and conversation history in a database
 - [ ] Stream responses
 - [ ] Authentication and sessions (once it's shared beyond friends)
@@ -221,6 +279,7 @@ These are worth building only once a measured problem calls for them:
 - [ ] Metadata filtering by age group and topic, if answers mix up age ranges
 - [ ] Specialist workflows for specific topics, if one topic consistently scores low
 - [ ] Tool calling, for features that need it (e.g. a daily routine planner)
+- [ ] Books and activities from a hand-curated list the agent looks up with tools (never generated by the LLM, which can invent titles)
 - [ ] Activity recommendations and insights from conversation history
 
 ## Knowledge sources
