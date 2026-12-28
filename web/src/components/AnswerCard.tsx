@@ -1,0 +1,132 @@
+import { useMemo } from 'react'
+import { Link } from 'react-router'
+import type { ChatResponse, Source } from '../api/client'
+import { ACTIVITIES, BOOKS, TOPICS, type Book, type TopicKey } from '../lib/content'
+import { parseAnswer, shortPublisher } from '../lib/parseAnswer'
+import type { Feedback } from '../lib/store'
+import { Icon } from './Icon'
+import { Illustration } from './Illustration'
+import { SourceChip } from './SourceChip'
+
+const REASONS = ['Too general', 'Not right for this age', 'Hard to follow', 'Didn’t answer my question']
+
+interface Props {
+  response: ChatResponse
+  topic: TopicKey | null
+  feedback?: Feedback
+  onFeedback: (f: Feedback) => void
+  onOpenSource: (source: Source) => void
+  onOpenBook: (book: Book) => void
+  showRelated: boolean
+}
+
+export function AnswerCard({ response, topic, feedback, onFeedback, onOpenSource, onOpenBook, showRelated }: Props) {
+  const parsed = useMemo(() => parseAnswer(response.answer), [response.answer])
+  const byId = useMemo(() => new Map(response.sources.map((s) => [s.id, s])), [response.sources])
+  const meta = TOPICS.find((t) => t.key === topic)
+  const publishers = [...new Set(response.sources.map((s) => shortPublisher(s.publisher)))]
+  const structured = parsed.points.length > 0 || parsed.ideas.length > 0
+
+  const activity = topic ? ACTIVITIES.find((a) => a.topics.includes(topic)) : undefined
+  const book = topic ? BOOKS.find((b) => b.topics.includes(topic)) : undefined
+
+  return (
+    <div className="animate-rise flex flex-col gap-3 rounded-[22px_22px_22px_6px] bg-card p-4 shadow-card">
+      <div className="flex items-center gap-2.5">
+        <span className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-soft">
+          <Illustration name={`t_${topic ?? 'other'}`} className="size-[38px]" />
+        </span>
+        <span className="font-black">{meta?.title ?? 'Here’s what I found'}</span>
+      </div>
+
+      {parsed.intro && <p className="text-[15px] leading-relaxed">{parsed.intro}</p>}
+      {!structured && !parsed.intro && <p className="whitespace-pre-wrap text-[15px] leading-relaxed">{response.answer}</p>}
+
+      {parsed.points.length > 0 && (
+        <>
+          <p className="mt-0.5 text-xs font-black uppercase tracking-wider text-muted">Try this</p>
+          <ol className="flex flex-col gap-2.5">
+            {parsed.points.map((point, i) => (
+              <li key={i} className="flex items-start gap-2.5">
+                <span className="grid size-[26px] shrink-0 place-items-center rounded-full bg-t3 text-[13px] font-black text-accent">{i + 1}</span>
+                <p className="text-[15px] leading-relaxed">
+                  {point.text}
+                  {point.sourceIds.map((id) => {
+                    const s = byId.get(id)
+                    return s ? (
+                      <SourceChip key={id} label={shortPublisher(s.publisher)} ariaLabel={`Source: ${s.title}, ${s.publisher}`} onClick={() => onOpenSource(s)} />
+                    ) : null
+                  })}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+
+      {parsed.ideas.length > 0 && (
+        <div className="rounded-2xl bg-soft px-3.5 py-3">
+          <p className="text-xs font-black uppercase tracking-wider text-muted">More ideas</p>
+          <p className="mt-0.5 text-xs text-muted">General suggestions, not from a source</p>
+          <ul className="mt-2 flex flex-col gap-1.5">
+            {parsed.ideas.map((idea, i) => (
+              <li key={i} className="flex gap-2 text-sm leading-relaxed"><span className="font-black text-brand">·</span>{idea}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {parsed.limits && <p className="text-sm italic leading-relaxed text-muted">{parsed.limits}</p>}
+
+      {showRelated && (activity || book) && (
+        <div className="flex flex-col gap-2 pt-1">
+          <p className="text-xs font-black uppercase tracking-wider text-muted">Also helpful</p>
+          {activity && (
+            <Link to={`/activity/${activity.id}`} className="flex min-h-[52px] items-center gap-2.5 rounded-2xl bg-soft px-3 py-2">
+              <span className="grid h-[46px] w-[60px] shrink-0 place-items-center overflow-hidden rounded-xl bg-t2">
+                <Illustration name={activity.id} className="h-[46px] w-[60px]" />
+              </span>
+              <span className="flex flex-col"><span className="text-xs font-extrabold text-muted">Activity · {activity.mins} min</span><span className="text-sm font-black">{activity.title}</span></span>
+            </Link>
+          )}
+          {book && (
+            <button onClick={() => onOpenBook(book)} className="flex min-h-[52px] items-center gap-2.5 rounded-2xl bg-soft px-3 py-2 text-left">
+              <span className="mx-2.5 grid h-[46px] w-10 shrink-0 place-items-center rounded-[3px_8px_8px_3px]" style={{ background: book.cover }}>
+                <Illustration name={`b_${book.id}`} className="h-8 w-9" />
+              </span>
+              <span className="flex flex-col"><span className="text-xs font-extrabold text-muted">Book · by {book.author}</span><span className="text-sm font-black">{book.title}</span></span>
+            </button>
+          )}
+        </div>
+      )}
+
+      <div className="flex items-center gap-1 border-t border-line pt-2.5">
+        <span className="flex-1 text-[13px] text-muted">
+          {publishers.length ? `From ${publishers.join(' and ')} guidance` : 'No trusted source covered this'}
+        </span>
+        {!feedback && (
+          <>
+            <button onClick={() => onFeedback('up')} aria-label="Helpful" className="grid size-11 place-items-center rounded-[14px] text-muted hover:bg-soft">
+              <Icon name="thumb" size={19} strokeWidth={2} />
+            </button>
+            <button onClick={() => onFeedback('down')} aria-label="Not helpful" className="grid size-11 place-items-center rounded-[14px] text-muted hover:bg-soft">
+              <Icon name="thumb" size={19} strokeWidth={2} className="rotate-180" />
+            </button>
+          </>
+        )}
+        {feedback === 'up' && <span className="px-1 py-3 text-[13px] font-extrabold text-accent">Glad it helped</span>}
+        {feedback === 'done' && <span className="px-1 py-3 text-[13px] font-extrabold text-accent">Thanks, noted</span>}
+      </div>
+      {feedback === 'down' && (
+        <div className="flex flex-col gap-2">
+          <p className="text-sm font-extrabold">What was missing?</p>
+          <div className="flex flex-wrap gap-2">
+            {REASONS.map((r) => (
+              <button key={r} onClick={() => onFeedback('done')} className="h-10 rounded-full border-[1.5px] border-line px-3.5 text-[13px] font-bold hover:border-brand">{r}</button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

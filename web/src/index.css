@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* Theme values live in CSS variables so night mode is one attribute switch. */
+:root {
+  --bg: #F5F3FB;
+  --card: #FFFFFF;
+  --soft: #F3F1FA;
+  --hero: #E9E4FB;
+  --ink: #2A2547;
+  --muted: #5F5A7A;
+  --muted2: #4A4566;
+  --line: #DDD8EC;
+  --accent-text: #4636B0;
+  --chip: #F1EEFD;
+  --t1: #E3F0FD;
+  --t2: #FFF1D6;
+  --t3: #EDE9FD;
+  --t4: #E3F5EC;
+  --t5: #FFE8DC;
+  --t6: #FDE7EE;
+  --warn: #8A3A1C;
+  --warn-bg: #FFF5EF;
+  --shadow: rgba(42, 37, 71, 0.08);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #15132A;
+  --card: #211E3B;
+  --soft: #2A2747;
+  --hero: #27234B;
+  --ink: #EEECF8;
+  --muted: #ABA6C6;
+  --muted2: #C9C4E0;
+  --line: #3A3659;
+  --accent-text: #C3B9FA;
+  --chip: #2E2A55;
+  --t1: #1D3350;
+  --t2: #3A2E15;
+  --t3: #2C2756;
+  --t4: #163A2C;
+  --t5: #41271B;
+  --t6: #3E1F2D;
+  --warn: #FFB59A;
+  --warn-bg: #3A2218;
+  --shadow: rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Nunito", system-ui, sans-serif;
+  --color-brand: #5847C7;
+  --color-brand-dark: #4636B0;
+  --color-danger: #B42318;
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-soft: var(--soft);
+  --color-hero: var(--hero);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-muted2: var(--muted2);
+  --color-line: var(--line);
+  --color-accent: var(--accent-text);
+  --color-chip: var(--chip);
+  --color-t1: var(--t1);
+  --color-t2: var(--t2);
+  --color-t3: var(--t3);
+  --color-t4: var(--t4);
+  --color-t5: var(--t5);
+  --color-t6: var(--t6);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --shadow-card: 0 6px 20px var(--shadow);
+}
+
+/* Global defaults go in the base layer so Tailwind utilities can still override them */
+@layer base {
+  html, body, #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Desktop: show the app as a centred phone-width column */
+  @media (min-width: 640px) {
+    body { background: #E4E0F2; }
+    [data-theme="dark"] body, body:has([data-theme="dark"]) { background: #0D0B1C; }
+  }
+
+  :focus-visible {
+    outline: 3px solid #8F80E8;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise { animation: rise 0.25s ease-out both; }
+
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+.animate-sheet { animation: sheet-up 0.25s ease-out both; }
+
+@keyframes pulse-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

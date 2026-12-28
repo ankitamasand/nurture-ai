@@ -66,7 +66,7 @@ The workflow is a [LangGraph](https://langchain-ai.github.io/langgraph/) state g
 | Orchestration | LangGraph + LangChain |
 | Safety classifier | `qwen3:4b` with structured output (Pydantic) |
 | API | [FastAPI](https://fastapi.tiangolo.com) + Uvicorn |
-| Frontend (planned) | React + Vite + TypeScript + Tailwind, built from the [design prototype](#design-prototype) |
+| Frontend | React + TypeScript + Vite + Tailwind CSS v4, built from the [design prototype](#design-prototype) (see [`web/README.md`](web/README.md)) |
 | Formatting / linting | [Ruff](https://docs.astral.sh/ruff/) |
 
 ## Setup
@@ -76,6 +76,7 @@ The workflow is a [LangGraph](https://langchain-ai.github.io/langgraph/) state g
 - Python 3.9+ (3.11 or newer recommended)
 - [Ollama](https://ollama.com) installed and running
 - A [Voyage AI](https://www.voyageai.com) API key
+- Node.js 20+ (for the web app)
 
 ### Install
 
@@ -103,6 +104,9 @@ Run every command from the project root: imports use the `app.` package path, an
 ```bash
 # Start the API, then open http://localhost:8000/docs to try POST /chat
 uvicorn app.api.main:api --reload
+
+# Start the web app (in another terminal), then open http://localhost:5173
+cd web && npm install && npm run dev
 
 # Ask the parenting coach sample questions (one per route) from the terminal
 python test_agent.py
@@ -178,6 +182,7 @@ Each run of either eval is saved to `eval/results/` with a timestamp (not commit
 
 ```
 nurture-ai/
+├── web/                           # React app for parents (see web/README.md)
 ├── app/
 │   ├── api/
 │   │   └── main.py                # FastAPI app: GET /health, POST /chat
@@ -243,7 +248,8 @@ Next (evals are paused while the product is built):
 *Skills: conversation state, LangGraph checkpoints, prompt design, UX for AI*
 
 - [x] Clickable UX prototype of the parent app ([link](#design-prototype))
-- [ ] React app built from the prototype, talking to the FastAPI backend
+- [x] React app built from the prototype, talking to the FastAPI backend (state saved in the browser for now)
+- [x] Voice input (browser speech recognition) and night mode
 - [ ] Multi-turn conversation memory with LangGraph checkpoints
 - [ ] Child profile: age first, then interests and challenges, passed to the prompt
 - [ ] Ask a clarifying question when the question is too vague to answer well
@@ -257,7 +263,7 @@ Next (evals are paused while the product is built):
 - [x] FastAPI `POST /chat` endpoint with Pydantic request/response schemas
 - [x] Structured LLM output (safety classifier)
 - [ ] Persist users, child profiles and conversation history in a database
-- [ ] Stream responses
+- [ ] Stream responses, so the app can show real progress steps instead of a single waiting state
 - [ ] Authentication and sessions (once it's shared beyond friends)
 
 ### Milestone 4: Production readiness
