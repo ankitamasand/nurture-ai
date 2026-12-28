@@ -25,7 +25,7 @@ Other scripts: `npm run build` (type-check and production build), `npm run lint`
 
 | Path | What it does |
 |---|---|
-| `src/api/client.ts` | The only code that calls the backend. Types mirror the Pydantic models in `app/api/main.py` |
+| `src/api/client.ts` | The only code that calls the backend. Types mirror the Pydantic models in `app/api/main.py`. Follow-ups send the conversation's `thread_id` |
 | `src/lib/store.tsx` | App state (children, conversations, settings) with a reducer, saved to `localStorage` |
 | `src/lib/useStore.ts` | The `useStore()` hook and store types |
 | `src/lib/parseAnswer.ts` | Turns the coach's markdown answer into an intro, cited steps, uncited ideas and limits |
@@ -56,6 +56,5 @@ Other scripts: `npm run build` (type-check and production build), `npm run lint`
 ## Not built yet (needs the backend)
 
 - Sign-in and server-side storage. Everything is saved in this browser only.
-- Conversation memory: each follow-up is answered on its own, because the API has no `thread_id` yet.
 - Streaming answers and live progress steps.
 - Saving feedback (thumbs up/down are stored locally only).

@@ -11,6 +11,8 @@ export interface Source {
 }
 
 export interface ChatResponse {
+  /** Server-side conversation id: send it back with follow-ups so Nurture remembers the conversation */
+  thread_id: string
   answer: string
   category: Category
   sources: Source[]
@@ -19,13 +21,18 @@ export interface ChatResponse {
 export class ApiError extends Error {}
 
 /** The only place the app talks to the backend. Components never call fetch directly. */
-export async function askNurture(question: string, childAge: number, signal?: AbortSignal): Promise<ChatResponse> {
+export async function askNurture(
+  question: string,
+  childAge: number,
+  threadId?: string,
+  signal?: AbortSignal,
+): Promise<ChatResponse> {
   let res: Response
   try {
     res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question, child_age: `${childAge} years` }),
+      body: JSON.stringify({ question, child_age: `${childAge} years`, thread_id: threadId ?? null }),
       signal,
     })
   } catch (err) {

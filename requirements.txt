@@ -11,3 +11,4 @@ beautifulsoup4
 voyageai
 fastapi
 uvicorn
+langgraph-checkpoint-sqlite

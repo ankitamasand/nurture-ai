@@ -24,6 +24,8 @@ It covers sign-up, child profiles, asking questions (typed or by voice), cited a
                                   |
                     POST /chat  (FastAPI, app/api/main.py)
                                   |
+                        [ condense_question ]   follow-up -> standalone (safety text + search query)
+                                  |
                         [ classify_question ]   LLM safety classifier (structured output)
                        /          |           \
               emergency   professional_concern   general
@@ -39,6 +41,8 @@ It covers sign-up, child profiles, asking questions (typed or by voice), cited a
 
 The workflow is a [LangGraph](https://langchain-ai.github.io/langgraph/) state graph defined in `app/agents/parenting_coach.py`.
 
+- **Conversations are remembered.** The graph is compiled with a SQLite checkpointer (`data/checkpoints.sqlite`, never committed), keyed by `thread_id`. Chat history is appended with the `add_messages` reducer; everything else (sources, category, answer) is overwritten each turn so nothing stale leaks between turns.
+- **Follow-ups are made standalone first.** `condense_question` gives the safety classifier the parent's last few messages in their own words (symptoms add up across turns, and a rewrite must never soften them), and gives the retriever an LLM-rewritten standalone question, falling back to the joined messages if the rewrite fails.
 - **Safety first.** Every question goes through `classify_question` (`app/agents/safety_classifier.py`) before any retrieval. A local LLM returns a category and a one-line reason as a Pydantic `SafetyAssessment`. If the classifier fails or returns nothing, the question is treated as `professional_concern`, so a broken classifier never quietly sends a worrying question down the general path.
 - **Emergencies skip the AI.** An `emergency` question gets emergency numbers straight away, with no retrieval and no generated text.
 - **Health and development concerns** get a fixed response that points the parent to a pediatrician or other qualified professional.
@@ -126,7 +130,7 @@ curl -s localhost:8000/chat -H 'Content-Type: application/json' \
   -d '{"question": "My 3 year old melts down when I say no", "child_age": "3 years"}'
 ```
 
-The response has `answer`, `category` (`general`, `professional_concern` or `emergency`) and `sources` (each with title, publisher, URL and the excerpt used). If the model is unavailable, the API returns a 503 with a friendly message.
+Send the returned `thread_id` with the next question to continue the same conversation. The response has `thread_id`, `answer`, `category` (`general`, `professional_concern` or `emergency`) and `sources` (each with title, publisher, URL and the excerpt used). If the model is unavailable, the API returns a 503 with a friendly message.
 
 ### Helper scripts
 
@@ -250,7 +254,7 @@ Next (evals are paused while the product is built):
 - [x] Clickable UX prototype of the parent app ([link](#design-prototype))
 - [x] React app built from the prototype, talking to the FastAPI backend (state saved in the browser for now)
 - [x] Voice input (browser speech recognition) and night mode
-- [ ] Multi-turn conversation memory with LangGraph checkpoints
+- [x] Multi-turn conversation memory with LangGraph checkpoints (SQLite)
 - [ ] Child profile: age first, then interests and challenges, passed to the prompt
 - [ ] Ask a clarifying question when the question is too vague to answer well
 - [ ] Collect feedback on each answer (thumbs up/down with a reason)

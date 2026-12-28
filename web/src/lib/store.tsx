@@ -34,6 +34,8 @@ export interface Thread {
   createdAt: number
   updatedAt: number
   turns: Turn[]
+  /** The API's thread_id, set after the first answer. Follow-ups send it so the coach has the history. */
+  serverId?: string
 }
 
 export interface State {
@@ -91,6 +93,7 @@ export type Action =
   | { type: 'finishOnboarding' }
   | { type: 'startTurn'; threadId: string; childId: string; turn: Turn }
   | { type: 'updateTurn'; threadId: string; turnId: string; patch: Partial<Turn> }
+  | { type: 'setServerId'; threadId: string; serverId: string }
   | { type: 'deleteThread'; id: string }
   | { type: 'clearThreads' }
   | { type: 'toggleNight' }
@@ -150,6 +153,8 @@ function reducer(state: State, action: Action): State {
         ...t,
         turns: t.turns.map((turn) => (turn.id === action.turnId ? { ...turn, ...action.patch } : turn)),
       }))
+    case 'setServerId':
+      return updateThread(state, action.threadId, (t) => ({ ...t, serverId: action.serverId }))
     case 'deleteThread':
       return { ...state, threads: state.threads.filter((t) => t.id !== action.id) }
     case 'clearThreads':
@@ -198,9 +203,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const child = state.children.find((c) => c.id === state.activeChildId) ?? state.children[0] ?? null
 
-  const run = useCallback((threadId: string, turnId: string, question: string, age: number) => {
-    askNurture(question, age)
-      .then((response) => dispatch({ type: 'updateTurn', threadId, turnId, patch: { status: 'done', response } }))
+  const run = useCallback((threadId: string, turnId: string, question: string, age: number, serverId?: string) => {
+    askNurture(question, age, serverId)
+      .then((response) => {
+        if (response.thread_id) dispatch({ type: 'setServerId', threadId, serverId: response.thread_id })
+        dispatch({ type: 'updateTurn', threadId, turnId, patch: { status: 'done', response } })
+      })
       .catch((err) => {
         const message = err instanceof ApiError ? err.message : 'Something went wrong. Please try again.'
         dispatch({ type: 'updateTurn', threadId, turnId, patch: { status: 'error', error: message } })
@@ -215,7 +223,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const id = thread?.id ?? newId()
       const turn: Turn = { id: newId(), question, status: 'loading' }
       dispatch({ type: 'startTurn', threadId: id, childId: owner?.id ?? '', turn })
-      run(id, turn.id, question, owner?.age ?? 3)
+      run(id, turn.id, question, owner?.age ?? 3, thread?.serverId)
       return id
     },
     [run],
@@ -229,7 +237,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       if (!thread || !turn) return
       const owner = s.children.find((c) => c.id === thread.childId)
       dispatch({ type: 'updateTurn', threadId, turnId, patch: { status: 'loading', error: undefined } })
-      run(threadId, turnId, turn.question, owner?.age ?? 3)
+      run(threadId, turnId, turn.question, owner?.age ?? 3, thread.serverId)
     },
     [run],
   )
