@@ -22,7 +22,14 @@ CONTENT_SELECTORS = [
 ]
 
 # Sections that are mostly links, not parenting knowledge
-SKIP_HEADINGS = {"resources", "for more information", "more information"}
+SKIP_HEADINGS = (
+    "resources",
+    "for more information",
+    "more information",
+    "additional information",
+    "acknowledgments",
+    "acknowledgements",
+)
 
 
 def validate_url(url: str):
@@ -56,6 +63,11 @@ def load_web_page(source: dict) -> dict:
     for element in soup(["script", "style", "nav", "header", "footer", "aside", "noscript"]):
         element.decompose()
 
+    # cdc.gov puts "last updated", reviewer names and translation credits in a sources
+    # block at the end of the page; it's page metadata, not parenting knowledge
+    for element in soup.select(".page-content-sources"):
+        element.decompose()
+
     # Find the main content area using the first selector that matches
     content = None
     for selector in CONTENT_SELECTORS:
@@ -73,13 +85,22 @@ def load_web_page(source: dict) -> dict:
     current_paragraphs = []
 
     def save_section():
-        if current_paragraphs and current_heading.strip().lower() not in SKIP_HEADINGS:
+        heading = current_heading.strip().lower().rstrip(":")
+        if current_paragraphs and not heading.startswith(SKIP_HEADINGS):
             sections.append(
                 {"heading": current_heading, "content": "\n\n".join(current_paragraphs)}
             )
 
     for element in content.find_all(["h2", "h3", "h4", "p", "li"]):
-        text = element.get_text(" ", strip=True)
+        # A <p> or <li> inside a <li> is already part of the outer <li>'s text.
+        # Reading it again stores the passage twice, which fills the top-k with repeats
+        # and can create identical chunks that share an ID.
+        if element.name in ("p", "li") and element.find_parent("li"):
+            continue
+
+        # HealthyChildren pages contain zero-width spaces inside words ("go\u200btten"),
+        # which split tokens for the embedder and look odd in quotes
+        text = element.get_text(" ", strip=True).replace("\u200b", "").strip()
         if not text:
             continue
 

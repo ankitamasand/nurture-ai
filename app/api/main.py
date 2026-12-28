@@ -11,10 +11,11 @@ from app.agents.parenting_coach import parenting_graph
 logger = logging.getLogger(__name__)
 CHECKPOINT_DB = "data/checkpoints.sqlite"
 
+
 class ChatRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
     child_age: str = Field(min_length=1, max_length=20)
-    thread_id: Optional[str] = Field(default=None, max_length=64) # None -> new conversation
+    thread_id: Optional[str] = Field(default=None, max_length=64)  # None -> new conversation
 
 
 class Source(BaseModel):
@@ -67,7 +68,7 @@ def chat(request: ChatRequest):
                 "safety_reason": "",
                 "safety_text": "",
             },
-            config
+            config,
         )
     except Exception:
         # Full details go to the server log; the parent only sees a friendly message

@@ -294,11 +294,14 @@ These are worth building only once a measured problem calls for them:
 
 ## Knowledge sources
 
-| Publisher | Pages |
+Public parenting guidance from three publishers:
+
+| Publisher | Domain |
 |---|---|
-| CDC: Essentials for Parenting Toddlers and Preschoolers | Emotion coaching, responding to behaviour, communication, routines and rules |
-| CDC: Positive Parenting Tips | Toddlers (2–3), preschoolers (3–5) |
-| American Academy of Pediatrics (HealthyChildren.org) | Temper tantrums |
-| UNICEF India | Early childhood development parenting guide |
+| Centers for Disease Control and Prevention (CDC) | cdc.gov |
+| American Academy of Pediatrics | healthychildren.org |
+| UNICEF India | unicef.org |
+
+Topics covered include behaviour and emotions, tantrums and discipline, routines, development and milestones, sleep, potty training, eating, screen time, siblings, and separation and child care.
 
 All content belongs to its original publishers and is used here for non-commercial learning purposes. Answers link back to the source pages.

@@ -22,11 +22,12 @@ from app.agents.safety_classifier import classify_safety
 
 CHECKPOINT_DB = "data/checkpoints.sqlite"
 
+
 # Shared state
 class ParentingState(TypedDict):
-    messages: Annotated[list[AnyMessage], add_messages] # appended, never overwritten
-    question: str # the parent's latest message, as typed
-    search_query: str # standalone version used for safety + retrieval
+    messages: Annotated[list[AnyMessage], add_messages]  # appended, never overwritten
+    question: str  # the parent's latest message, as typed
+    search_query: str  # standalone version used for safety + retrieval
     child_age: str
     child_profile: dict
     category: str
@@ -38,16 +39,22 @@ class ParentingState(TypedDict):
 
 
 class StandaloneQuestion(BaseModel):
-    question: str = Field(description="The parent's latest message rewritten as one standalone question")
+    question: str = Field(
+        description="The parent's latest message rewritten as one standalone question"
+    )
+
 
 # Initialize our local LLM
 llm = ChatOllama(model="qwen3:4b", temperature=0.3)
-condense_llm = ChatOllama(model="qwen3:4b", temperature=0, reasoning=False).with_structured_output(StandaloneQuestion)
+condense_llm = ChatOllama(model="qwen3:4b", temperature=0, reasoning=False).with_structured_output(
+    StandaloneQuestion
+)
 
-HISTORY_TURNS = 6 # last 3 exchanges: enough context keeps the 4B model's prompt small
+HISTORY_TURNS = 6  # last 3 exchanges: enough context keeps the 4B model's prompt small
 # Earlier parent messages the safety classifier sees alongside the latest one.
 # Symptoms add up across turns ("fever for 3 days" ... "not drinking much"), so one isn't enough.
 SAFETY_WINDOW = 3
+
 
 # adding a classification node before the llm node to understand the category of the question
 def classify_question(state: ParentingState):
@@ -65,7 +72,11 @@ can't assess emergencies, so please don't wait for advice here.
 
 
 def emergency_response(state: ParentingState):
-    return {"answer": EMERGENCY_RESPONSE, "sources": [], "messages": [AIMessage(EMERGENCY_RESPONSE)]}
+    return {
+        "answer": EMERGENCY_RESPONSE,
+        "sources": [],
+        "messages": [AIMessage(EMERGENCY_RESPONSE)],
+    }
 
 
 # retrieve context from the knowledge base
@@ -117,7 +128,12 @@ def retrieve_knowledge_base(state: ParentingState):
 # Validate source citations in the response
 def validate_response(state: ParentingState):
     result = validate_citations(state["answer"], state["sources"])
-    return {"answer": result["answer"], "sources": result["sources"], "messages": [AIMessage(result["answer"])]}
+    return {
+        "answer": result["answer"],
+        "sources": result["sources"],
+        "messages": [AIMessage(result["answer"])],
+    }
+
 
 CONDENSE_PROMPT = """
 Rewrite the parent's latest message as one standalone question that makes sense without the conversation.
@@ -125,6 +141,7 @@ Keep the parent's meaning and words; only add missing context (who it's about, w
 Never drop or soften anything about danger, symptoms or urgency. 
 If the message is already standalone, return it unchanged. Return only the question
 """
+
 
 def condense_question(state: ParentingState):
     latest = state["question"]
@@ -142,10 +159,14 @@ def condense_question(state: ParentingState):
             f"{'Parent' if m.type == 'human' else 'Nurture'}: {m.content[:500]}"
             for m in state["messages"][:-1][-HISTORY_TURNS:]
         )
-        result = condense_llm.invoke([
-            SystemMessage(content=CONDENSE_PROMPT),
-            HumanMessage(content=f"Conversation so far:\n{transcript}\n\nLatest message: {latest}"),
-        ])
+        result = condense_llm.invoke(
+            [
+                SystemMessage(content=CONDENSE_PROMPT),
+                HumanMessage(
+                    content=f"Conversation so far:\n{transcript}\n\nLatest message: {latest}"
+                ),
+            ]
+        )
         rewritten = (result.question if result else "").strip()
         if rewritten and rewritten.lower() != latest.lower() and len(rewritten) <= 300:
             search_query = rewritten
