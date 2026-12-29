@@ -1,0 +1,116 @@
+{
+  "cdcBehavior": {
+    "registry_id": "cdc_essentials_responding_behavior",
+    "pub": "CDC",
+    "publisher": "Centers for Disease Control and Prevention",
+    "title": "Tips for Responding to Behavior",
+    "url": "https://www.cdc.gov/parenting-toddlers/responding-to-behavior/index.html"
+  },
+  "aap": {
+    "registry_id": "aap_temper_tantrums",
+    "pub": "AAP",
+    "publisher": "American Academy of Pediatrics",
+    "title": "Top Tips for Surviving Tantrums",
+    "url": "https://www.healthychildren.org/English/family-life/family-dynamics/communication-discipline/Pages/Temper-Tantrums.aspx"
+  },
+  "cdcEmotions": {
+    "registry_id": "cdc_essentials_emotion_coaching",
+    "pub": "CDC",
+    "publisher": "Centers for Disease Control and Prevention",
+    "title": "Tips for Noticing and Naming Emotions",
+    "url": "https://www.cdc.gov/parenting-toddlers/noticing-and-naming/emotion-coaching.html"
+  },
+  "cdcComm": {
+    "registry_id": "cdc_essentials_communication",
+    "pub": "CDC",
+    "publisher": "Centers for Disease Control and Prevention",
+    "title": "Tips for Connecting and Communicating",
+    "url": "https://www.cdc.gov/parenting-toddlers/communication/index.html"
+  },
+  "cdcRoutines": {
+    "registry_id": "cdc_essentials_routines_rules",
+    "pub": "CDC",
+    "publisher": "Centers for Disease Control and Prevention",
+    "title": "Tips for Relying on Routines and Rules",
+    "url": "https://www.cdc.gov/parenting-toddlers/structure-rules/index.html"
+  },
+  "cdcToddlers": {
+    "registry_id": "cdc_toddlers_2_3",
+    "pub": "CDC",
+    "publisher": "Centers for Disease Control and Prevention",
+    "title": "Positive Parenting Tips: Toddlers (2–3 years)",
+    "url": "https://www.cdc.gov/child-development/positive-parenting-tips/toddlers-2-3-years.html"
+  },
+  "cdcPreschool": {
+    "registry_id": "cdc_preschoolers_3_5",
+    "pub": "CDC",
+    "publisher": "Centers for Disease Control and Prevention",
+    "title": "Positive Parenting Tips: Preschoolers (3–5 years)",
+    "url": "https://www.cdc.gov/child-development/positive-parenting-tips/preschooler-3-5-years.html"
+  },
+  "cdcMilestones": {
+    "registry_id": "cdc_milestones_3",
+    "pub": "CDC",
+    "publisher": "Centers for Disease Control and Prevention",
+    "title": "Important Milestones: Your Child By Three Years",
+    "url": "https://www.cdc.gov/act-early/milestones/3-years.html"
+  },
+  "cdcMilestones4": {
+    "registry_id": "cdc_milestones_4",
+    "pub": "CDC",
+    "publisher": "Centers for Disease Control and Prevention",
+    "title": "Milestones by 4 Years",
+    "url": "https://www.cdc.gov/act-early/milestones/4-years.html"
+  },
+  "cdcMilestones5": {
+    "registry_id": "cdc_milestones_5",
+    "pub": "CDC",
+    "publisher": "Centers for Disease Control and Prevention",
+    "title": "Milestones by 5 Years",
+    "url": "https://www.cdc.gov/act-early/milestones/5-years.html"
+  },
+  "cdcMilestones2": {
+    "registry_id": "cdc_milestones_2",
+    "pub": "CDC",
+    "publisher": "Centers for Disease Control and Prevention",
+    "title": "Milestones by 2 Years",
+    "url": "https://www.cdc.gov/act-early/milestones/2-years.html"
+  },
+  "cdcChildLed": {
+    "registry_id": "cdc_child_led_play",
+    "pub": "CDC",
+    "publisher": "Centers for Disease Control and Prevention",
+    "title": "Tips for Child-led Play",
+    "url": "https://www.cdc.gov/parenting-toddlers/communication/child-led-play.html"
+  },
+  "cdcPraise": {
+    "registry_id": "cdc_praise_rewards",
+    "pub": "CDC",
+    "publisher": "Centers for Disease Control and Prevention",
+    "title": "Tips for Using Praise and Rewards",
+    "url": "https://www.cdc.gov/parenting-toddlers/responding-to-behavior/using-rewards.html"
+  },
+  "cdcRedirect": {
+    "registry_id": "cdc_redirecting_attention",
+    "pub": "CDC",
+    "publisher": "Centers for Disease Control and Prevention",
+    "title": "Tips for Redirecting your Attention",
+    "url": "https://www.cdc.gov/parenting-toddlers/responding-to-behavior/ignoring.html"
+  },
+  "nhsPotty": {
+    "registry_id": "nhs_potty_training",
+    "pub": "NHS",
+    "publisher": "NHS (England)",
+    "title": "Potty training your child",
+    "url": "https://www.nhs.uk/best-start-in-life/toddler/potty-training-your-child/",
+    "attribution": "Information from the NHS website, as at 29 December 2026. Licensed under the Open Government Licence v3.0."
+  },
+  "nhsToddlerPlay": {
+    "registry_id": "nhs_toddler_activities",
+    "pub": "NHS",
+    "publisher": "NHS (England)",
+    "title": "Playtime activities and bonding with your toddler",
+    "url": "https://www.nhs.uk/best-start-in-life/toddler/activities-for-toddlers/",
+    "attribution": "Information from the NHS website, as at 29 December 2026. Licensed under the Open Government Licence v3.0."
+  }
+}

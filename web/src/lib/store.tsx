@@ -91,6 +91,7 @@ export type Action =
   | { type: 'removeChild'; id: string }
   | { type: 'setActiveChild'; id: string }
   | { type: 'finishOnboarding' }
+  | { type: 'signOut' }
   | { type: 'startTurn'; threadId: string; childId: string; turn: Turn }
   | { type: 'updateTurn'; threadId: string; turnId: string; patch: Partial<Turn> }
   | { type: 'setServerId'; threadId: string; serverId: string }
@@ -131,6 +132,9 @@ function reducer(state: State, action: Action): State {
       return { ...state, activeChildId: action.id }
     case 'finishOnboarding':
       return { ...state, onboarded: true }
+    // No accounts yet: signing out returns to the welcome screen and keeps this device's data
+    case 'signOut':
+      return { ...state, onboarded: false }
     case 'startTurn': {
       const now = Date.now()
       const existing = state.threads.find((t) => t.id === action.threadId)

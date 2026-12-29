@@ -1,7 +1,10 @@
-// Turns the coach's markdown answer into the structure the answer card shows.
-// The prompt asks for: an intro, "What the sources suggest" bullets with [S1] citations,
-// optional "Other ideas to try" bullets (no citations), and an optional "Limits" line.
-// The model isn't perfectly consistent (bold or not, colon inside or outside), so match loosely.
+// Turns the coach's answer into the structure the answer card shows.
+// The API normally sends `answer_parts` (structured output, validated on the server): use toParsed().
+// parseAnswer() is the fallback for the markdown `answer`, used when the coach fell back to free text
+// and for conversations saved before structured answers. The model isn't perfectly consistent there
+// (bold or not, colon inside or outside), so it matches loosely.
+
+import type { AnswerParts } from '../api/client'
 
 export interface CitedPoint {
   text: string
@@ -17,7 +20,7 @@ export interface ParsedAnswer {
 
 type Section = 'intro' | 'points' | 'ideas' | 'limits'
 
-const HEADING = /^\s*(?:#+\s*)?\**\s*(what the sources suggest|other ideas to try|limits)\s*:?\s*\**\s*:?\s*(.*)$/i
+const HEADING = /^\s*(?:#+\s*)?\**\s*(what the sources suggest|things to try|other ideas to try|limits)\s*:?\s*\**\s*:?\s*(.*)$/i
 const BULLET = /^\s*(?:[-*•]|\d+[.)])\s+(.*)$/
 const CITATION = /\[(S\d+)\]/g
 
@@ -74,6 +77,16 @@ export function parseAnswer(raw: string): ParsedAnswer {
     result.intro = ''
   }
   return result
+}
+
+/** Structured answer from the API. The server has already dropped unknown source IDs. */
+export function toParsed(parts: AnswerParts): ParsedAnswer {
+  return {
+    intro: parts.intro.trim(),
+    points: parts.points.map((p) => ({ text: clean(p.text), sourceIds: p.source_ids })),
+    ideas: parts.ideas.map(clean).filter(Boolean),
+    limits: (parts.limits ?? '').trim(),
+  }
 }
 
 const PUBLISHER_SHORT: [RegExp, string][] = [

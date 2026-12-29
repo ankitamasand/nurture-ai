@@ -5,7 +5,7 @@ import { Icon } from '../components/Icon'
 import { Illustration } from '../components/Illustration'
 import { SourceChip } from '../components/SourceChip'
 import { SourceSheet } from '../components/SourceSheet'
-import { GUIDES, SOURCES, fillName, type GuideDay } from '../lib/content'
+import { GUIDES, SOURCES, fillName, type CuratedSource, type GuideDay } from '../lib/content'
 import { displayName } from '../lib/format'
 import { useStore } from '../lib/useStore'
 
@@ -73,7 +73,7 @@ export function GuideDetail() {
       </div>
       {open && (
         <SourceSheet onClose={() => setOpen(null)}
-          source={{ pub: SOURCES[open.src].pub, publisher: SOURCES[open.src].publisher, title: SOURCES[open.src].title, section: open.section, excerpt: open.excerpt, url: SOURCES[open.src].url }} />
+          source={{ pub: SOURCES[open.src].pub, publisher: SOURCES[open.src].publisher, title: SOURCES[open.src].title, section: open.section, excerpt: open.excerpt, url: SOURCES[open.src].url, attribution: (SOURCES[open.src] as CuratedSource).attribution }} />
       )}
     </main>
   )

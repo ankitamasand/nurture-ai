@@ -22,6 +22,10 @@ export function Profile() {
   function clearConversations() {
     if (window.confirm('Delete all conversations? This can’t be undone.')) dispatch({ type: 'clearThreads' })
   }
+  function signOut() {
+    dispatch({ type: 'signOut' })
+    navigate('/welcome', { replace: true })
+  }
   function resetApp() {
     if (!window.confirm('Delete everything Nurture has saved on this device, including your children’s profiles?')) return
     dispatch({ type: 'resetAll' })
@@ -73,6 +77,11 @@ export function Profile() {
         <button onClick={clearConversations} className="min-h-14 border-b border-line px-4 text-left font-bold">Delete all conversations</button>
         <button onClick={resetApp} className="min-h-14 px-4 text-left font-extrabold text-[#E5484D]">Delete everything and start over</button>
       </div>
+
+      <button onClick={signOut} className="mt-2 flex min-h-14 items-center justify-center rounded-[20px] border-[1.5px] border-line bg-card font-extrabold">
+        Sign out
+      </button>
+      <p className="-mt-1 text-center text-xs text-muted">Your children and conversations stay saved in this browser.</p>
     </main>
   )
 }

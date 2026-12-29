@@ -1,0 +1,710 @@
+[
+  {
+    "id": "faces",
+    "title": "Feelings faces",
+    "cat": "feelings",
+    "mins": 10,
+    "place": "Indoor",
+    "need": "Paper and crayons",
+    "topics": [
+      "feelings"
+    ],
+    "younger": "Use just happy and sad, and make the faces big.",
+    "older": "Add trickier feelings like worried, proud or surprised.",
+    "say": "Show me your angry face! Now show me happy.",
+    "stuck": "If they won’t draw, pull faces in a mirror together instead.",
+    "steps": [
+      "Draw a few simple faces together: happy, sad, angry, scared.",
+      "Take turns pulling a face while the other guesses the feeling.",
+      "Ask: “When did you feel like this today?”"
+    ],
+    "why": "Naming feelings out loud gives children the words for big emotions.",
+    "src": "cdcEmotions",
+    "section": "Step 4: Name",
+    "excerpt": "Name the emotion out loud, with simple, descriptive words, to help your child use words to describe their emotions."
+  },
+  {
+    "id": "reporter",
+    "title": "Sports reporter",
+    "cat": "language",
+    "mins": 10,
+    "place": "Indoor",
+    "need": "Nothing, just their favourite toys",
+    "topics": [
+      "listening"
+    ],
+    "younger": "Use one or two words at a time: “Big tower! Red block!”",
+    "older": "Swap roles: let them be the reporter while you play.",
+    "say": "And the blue car zooms over the bridge… what a jump!",
+    "stuck": "If they stop when they feel watched, play next to them with your own toys and narrate quietly.",
+    "steps": [
+      "Sit close while {n} plays.",
+      "Describe what’s happening like a sports commentator: “And the red block goes on top… it’s so tall!”",
+      "Let {n} lead. Follow along and keep narrating."
+    ],
+    "why": "Describing their play shows you’re interested, holds attention and builds vocabulary.",
+    "src": "cdcComm",
+    "section": "Imitate and describe",
+    "excerpt": "Describe your child’s action like a sports reporter describes what is going on to someone who can’t see the action. Descriptions show your child you are interested in what they are doing, and that they have your full attention."
+  },
+  {
+    "id": "table",
+    "title": "Little helper: set the table",
+    "cat": "confidence",
+    "mins": 5,
+    "place": "Indoor",
+    "need": "Unbreakable plates, spoons, napkins",
+    "topics": [
+      "eating"
+    ],
+    "younger": "Give one item only, like a napkin by each plate.",
+    "older": "Let them count the places and set the whole table.",
+    "say": "Can you put one spoon by every plate?",
+    "stuck": "If it turns into a game, make the job smaller and thank them for the part they did.",
+    "steps": [
+      "Give {n} one real job, like putting a spoon by every plate.",
+      "Show once, then let {n} try without stepping in.",
+      "Thank the effort: “You put a spoon by every plate!”"
+    ],
+    "why": "Real, safe jobs help children feel capable and part of the family routine.",
+    "src": "cdcRoutines",
+    "section": "Create consistent routines",
+    "excerpt": "Another routine could be mealtime. For example, a mealtime routine could include washing hands and setting the table. Tailor tasks to your toddler’s or preschooler’s skill levels, and only assign tasks that are safe for them."
+  },
+  {
+    "id": "colours",
+    "title": "Colour hunt",
+    "cat": "outdoor",
+    "mins": 20,
+    "place": "Outdoor",
+    "need": "Nothing",
+    "topics": [
+      "listening"
+    ],
+    "younger": "Point and name the colour; let them point too.",
+    "older": "Count how many they find, or hunt for two colours at once.",
+    "say": "I spy something green… can you find more green things?",
+    "stuck": "If they lose interest, switch to their favourite colour, or hunt for shapes instead.",
+    "steps": [
+      "Pick a colour together.",
+      "Find as many things that colour as you can outside.",
+      "Name each one: “A green leaf! A green door!”"
+    ],
+    "why": "Describing things together builds vocabulary, including colours and counting.",
+    "src": "cdcComm",
+    "section": "Description example",
+    "excerpt": "Descriptions also encourage language development because you are providing your child with words to describe things, which helps build vocabulary. … you can teach your child how to count, or name colors by using descriptions."
+  },
+  {
+    "id": "breathing",
+    "title": "Smell the flower, blow the candle",
+    "cat": "feelings",
+    "mins": 5,
+    "place": "Anywhere",
+    "need": "Nothing",
+    "topics": [
+      "tantrum",
+      "feelings",
+      "sleep"
+    ],
+    "younger": "Just blow: bubbles or a feather work well.",
+    "older": "Count the breaths together, slowly, up to three.",
+    "say": "Smell the flower… now blow out the candle. Let’s do it together.",
+    "stuck": "If they’re too upset to try, stay close and breathe slowly yourself. They’ll copy you later.",
+    "steps": [
+      "Hold up a pretend flower and breathe in slowly through your nose.",
+      "Hold up a pretend candle and blow it out slowly.",
+      "Do it together three times. Practise when calm, use it when upset."
+    ],
+    "why": "Children learn to calm down by copying you taking slow, deep breaths.",
+    "src": "cdcEmotions",
+    "section": "Pause and calm your emotions",
+    "excerpt": "If you want your child to learn to pause and take deep breaths, use your behavior as an example. … You can also ask your child if they would like to try taking deep breaths with you."
+  },
+  {
+    "id": "dance",
+    "title": "Dance freeze",
+    "cat": "movement",
+    "mins": 10,
+    "place": "Indoor",
+    "need": "Any music",
+    "topics": [
+      "potty"
+    ],
+    "younger": "Keep the stops short and freeze with them.",
+    "older": "Add freeze poses: statue, animal, something silly.",
+    "say": "Dance, dance… and FREEZE!",
+    "stuck": "If stopping is too hard, slow the music down instead of stopping it.",
+    "steps": [
+      "Put on music and dance together.",
+      "When the music stops, everyone freezes.",
+      "Take turns being the one who stops the music."
+    ],
+    "why": "Active free play keeps young children strong and builds motor skills.",
+    "src": "cdcToddlers",
+    "section": "Healthy bodies",
+    "excerpt": "Encourage free play as much as possible. It helps your toddler stay active and strong and helps him develop motor skills."
+  },
+  {
+    "id": "opposites",
+    "title": "Big and small",
+    "cat": "language",
+    "mins": 5,
+    "place": "Anywhere",
+    "need": "Nothing",
+    "topics": [
+      "listening"
+    ],
+    "younger": "Stick to big and small, with lots of stretching.",
+    "older": "Let them choose the opposites to act out.",
+    "say": "I am small… now I am BIG!",
+    "stuck": "If they won’t join in, do it with a teddy: teddy is small, teddy is big.",
+    "steps": [
+      "Crouch down low and say, “I am small.”",
+      "Stretch up tall and say, “I am big!”",
+      "Let {n} copy you, then try fast and slow, quiet and loud."
+    ],
+    "why": "Acting out opposites with your whole body makes new words easy to remember.",
+    "src": "cdcMilestones",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Play games to teach opposites. Get down low and say, “I am small.” Then stand up and say, “I am big.” Do the same thing for fast/slow, quiet/loud."
+  },
+  {
+    "id": "redlight",
+    "title": "Red light, green light",
+    "cat": "movement",
+    "mins": 10,
+    "place": "Anywhere",
+    "need": "Nothing",
+    "topics": [
+      "tantrum",
+      "listening"
+    ],
+    "younger": "Hold their hand and stop together.",
+    "older": "Add “yellow light” for walking slowly.",
+    "say": "Green light… go! Red light… stop!",
+    "stuck": "If they won’t stop, make red light a silly frozen pose to copy.",
+    "steps": [
+      "Say “Green light!” and everyone walks, runs or dances.",
+      "Say “Red light!” and everyone stops still.",
+      "Let {n} be the one calling it, then swap back."
+    ],
+    "why": "Stopping when they’re excited is practice for waiting and calming down, in a game.",
+    "src": "cdcMilestones4",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Teach your child to stop and wait when excited by playing red light, green light, or freeze dance (play music, turn it off, and have everyone freeze when it stops)."
+  },
+  {
+    "id": "snackchoice",
+    "title": "Carrot or apple?",
+    "cat": "confidence",
+    "mins": 5,
+    "place": "Indoor",
+    "need": "Two healthy snacks",
+    "topics": [
+      "eating"
+    ],
+    "younger": "Show the two foods rather than just naming them.",
+    "older": "Let them help pick the two options from the fridge.",
+    "say": "Do you want carrots or an apple?",
+    "stuck": "If they ask for something else, calmly repeat the two choices once, and leave it there.",
+    "steps": [
+      "At snack time, hold up two healthy options.",
+      "Ask: “Do you want carrots or an apple?”",
+      "Go with {n}’s choice, no bargaining. Both are good options."
+    ],
+    "why": "A small choice between two good options gives children some control, which can make mealtimes calmer.",
+    "src": "cdcMilestones",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Give your child simple, healthy food choices. For example, at snack time ask, “Do you want carrots or an apple?”"
+  },
+  {
+    "id": "washveg",
+    "title": "Little chef: wash the veggies",
+    "cat": "confidence",
+    "mins": 10,
+    "place": "Indoor",
+    "need": "A bowl of water, some fruit or vegetables",
+    "topics": [
+      "eating"
+    ],
+    "younger": "Give them one big vegetable, like a potato, to rub and splash.",
+    "older": "Let them tear lettuce or stir a mixture too.",
+    "say": "Can you make the carrots shiny and clean?",
+    "stuck": "If it gets too splashy, move the bowl into the sink, put a towel down and carry on.",
+    "steps": [
+      "Fill a bowl with water and put it where {n} can reach.",
+      "Show how to rub each fruit or vegetable clean.",
+      "Let {n} stir or mix something easy afterwards, and say thank you for the help."
+    ],
+    "why": "Children who help make food get to see, touch and smell it before it reaches the plate.",
+    "src": "cdcMilestones",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Let your child help with making meals. Give him simple tasks, such as washing fruits and vegetables or stirring."
+  },
+  {
+    "id": "calmcorner",
+    "title": "Build a calm corner",
+    "cat": "feelings",
+    "mins": 15,
+    "place": "Indoor",
+    "need": "Cushions, a blanket, a favourite soft toy",
+    "topics": [
+      "tantrum",
+      "feelings"
+    ],
+    "younger": "Keep it tiny: one cushion and their favourite soft toy.",
+    "older": "Let them name the spot and choose what goes in it.",
+    "say": "This is your cosy spot. You can come here when feelings get big.",
+    "stuck": "If they see it as a punishment, spend happy time there too, like reading together.",
+    "steps": [
+      "Pick a cosy spot together and make it soft with cushions and a blanket.",
+      "Let {n} choose a soft toy or a book to keep there.",
+      "Practise going there when calm. When {n} is upset, offer it and stay nearby."
+    ],
+    "why": "A safe place to go when upset helps children calm down, knowing you’re close by.",
+    "src": "cdcMilestones5",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Create a spot in your home for your child to go to when he’s upset. Stay nearby so your child knows he is safe and can come to you for help calming as needed."
+  },
+  {
+    "id": "storytime",
+    "title": "What happens next?",
+    "cat": "language",
+    "mins": 10,
+    "place": "Indoor",
+    "need": "A picture book",
+    "topics": [
+      "sleep",
+      "listening"
+    ],
+    "younger": "Point and name: “Where’s the dog?” instead of open questions.",
+    "older": "Let them tell the story from the pictures.",
+    "say": "What do you think will happen next?",
+    "stuck": "If they want the same book every night, that’s fine. Ask a new question each time.",
+    "steps": [
+      "Read a picture book together, slowly.",
+      "Stop on a page and ask: “What is happening in the picture?”",
+      "Before turning the page, ask: “What do you think will happen next?” Ask for more details."
+    ],
+    "why": "Questions turn reading into a conversation, which builds language and imagination.",
+    "src": "cdcMilestones",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Read with your child. Ask questions, such as “What is happening in the picture?” and/or “What do you think will happen next?” When she gives you an answer, ask for more details."
+  },
+  {
+    "id": "playdough",
+    "title": "Playdough squish",
+    "cat": "movement",
+    "mins": 15,
+    "place": "Indoor",
+    "need": "Playdough in a few colours",
+    "topics": [
+      "feelings"
+    ],
+    "younger": "Big lumps to squish and poke. Stay close, as it isn’t food.",
+    "older": "Make letters, animals or a pretend pizza.",
+    "say": "Can you make a long, long snake?",
+    "stuck": "If they get bored quickly, add tools: a spoon, a cup or a cookie cutter.",
+    "steps": [
+      "Squish, press and pinch the playdough together.",
+      "Roll balls in different colours and count them.",
+      "Make a snake, a pancake, a ball. Let {n} decide what’s next."
+    ],
+    "why": "Squishing and pinching builds the hand and finger muscles children need for writing and buttons.",
+    "src": "cdcMilestones",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Let your child play with playdough by squishing it, pressing it, pinching it, and making balls in different colors. This builds her hand and finger muscles for writing, buttoning, and cutting."
+  },
+  {
+    "id": "copydance",
+    "title": "Copy my moves",
+    "cat": "movement",
+    "mins": 10,
+    "place": "Indoor",
+    "need": "Their favourite songs",
+    "topics": [
+      "listening"
+    ],
+    "younger": "Use big, simple moves: clap, stamp, spin.",
+    "older": "Make a short sequence of moves to remember and copy.",
+    "say": "Your turn to lead. I’ll copy you!",
+    "stuck": "If they’re shy, start by copying them while they sit, then build up.",
+    "steps": [
+      "Put on a song {n} loves.",
+      "Do a silly move and let {n} copy it.",
+      "Swap: now you copy {n}’s moves."
+    ],
+    "why": "Taking turns leading and following is fun practice in paying attention to each other.",
+    "src": "cdcMilestones4",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Play your child’s favorite songs and dance with your child. Take turns copying each other’s moves."
+  },
+  {
+    "id": "ispy",
+    "title": "I spy",
+    "cat": "language",
+    "mins": 5,
+    "place": "Anywhere",
+    "need": "Nothing",
+    "topics": [
+      "listening"
+    ],
+    "younger": "Use colours, and things close by.",
+    "older": "Use first sounds: “something beginning with b”.",
+    "say": "I spy with my little eye something… red!",
+    "stuck": "If guessing gets frustrating, give a big hint, or look at the thing.",
+    "steps": [
+      "Say: “I spy something… red!”",
+      "Let {n} look around and guess. Give hints if needed.",
+      "Swap so {n} picks the next thing."
+    ],
+    "why": "Looking, remembering and guessing builds memory and attention, and works anywhere, even in a queue.",
+    "src": "cdcMilestones5",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Play games that help with memory and attention. For example, play card games, Tic Tac Toe, I Spy, or Hot and Cold."
+  },
+  {
+    "id": "pretendcafe",
+    "title": "Pretend café",
+    "cat": "language",
+    "mins": 20,
+    "place": "Indoor",
+    "need": "Pots, pans and spoons",
+    "topics": [
+      "listening",
+      "eating"
+    ],
+    "younger": "Keep it simple: stir, pour and feed teddy.",
+    "older": "Add a menu, prices or a pretend till.",
+    "say": "Hello chef! One soup, please. Mmm, it’s delicious!",
+    "stuck": "If they want you to just watch, sit back and describe what the chef is doing.",
+    "steps": [
+      "Give {n} pots, pans and a spoon: the café is open!",
+      "Order something: “One soup, please!”",
+      "Eat the pretend food and tell the chef how it tastes."
+    ],
+    "why": "Pretend play builds imagination, and joining in tells your child their ideas matter.",
+    "src": "cdcMilestones4",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Give your child toys or things that encourage his imagination, such as dress-up clothes, pots and pans to pretend cook, or blocks to build with. Join him in pretend play, such as eating the pretend food he cooks."
+  },
+  {
+    "id": "braveteddy",
+    "title": "Brave teddy",
+    "cat": "feelings",
+    "mins": 10,
+    "place": "Indoor",
+    "need": "A favourite stuffed animal",
+    "topics": [
+      "feelings",
+      "sleep"
+    ],
+    "younger": "Keep it short: hug teddy and say teddy keeps them company.",
+    "older": "Let them draw the scary thing, then draw teddy being brave.",
+    "say": "Monsters can feel scary, but they’re not real. Teddy is here with you.",
+    "stuck": "If fears keep growing over weeks, or stop sleep most nights, talk to your child’s doctor.",
+    "steps": [
+      "Ask {n} what feels scary, and listen without rushing.",
+      "Say it plainly: “Monsters can feel scary, even though they aren’t real and can’t hurt you.”",
+      "Practise a brave hug with teddy, ready for when {n} feels scared."
+    ],
+    "why": "Talking about fears and having a simple thing to do helps children feel safer.",
+    "src": "cdcMilestones4",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Comfort your child if he is afraid and talk about his fears. For example, “Monsters can feel scary even though they are not real and can’t hurt you.” Help your child learn things he can do when he is afraid, such as hugging a stuffed animal."
+  },
+  {
+    "id": "naturewalk",
+    "title": "Animal spotting walk",
+    "cat": "outdoor",
+    "mins": 30,
+    "place": "Outdoor",
+    "need": "Comfortable shoes",
+    "topics": [
+      "listening"
+    ],
+    "younger": "Go slowly and stop wherever they want to look.",
+    "older": "Bring a picture list to tick off, or count the birds.",
+    "say": "Listen… can you hear a bird? Where is it?",
+    "stuck": "If they don’t want to walk far, explore one small patch of grass up close.",
+    "steps": [
+      "Go to a park and look for birds, squirrels, bugs or dogs.",
+      "Name each one together and say what it’s doing.",
+      "Back home, find a library book about {n}’s favourite animal."
+    ],
+    "why": "Following what your child already loves makes learning feel like play.",
+    "src": "cdcMilestones5",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Explore things your child likes. For example, if he loves animals, get some library books about animals, look for birds and squirrels in a park, or visit a zoo to learn about animals."
+  },
+  {
+    "id": "childled",
+    "title": "You lead, I follow",
+    "cat": "confidence",
+    "mins": 10,
+    "place": "Indoor",
+    "need": "Blocks, crayons and paper",
+    "topics": [
+      "listening",
+      "tantrum"
+    ],
+    "younger": "Just copy and describe, in short words.",
+    "older": "Add specific praise: “You built that so carefully!”",
+    "say": "You’re putting the red block on top!",
+    "stuck": "If you keep wanting to take charge, sit on your hands and just describe. It gets easier.",
+    "steps": [
+      "Set aside a few minutes and put out blocks or crayons.",
+      "Let {n} choose what to play and how. Copy what they do and say what you see: “You’re putting the red one on top!”",
+      "Hold back on questions, instructions and corrections. {n} is the boss of this game."
+    ],
+    "why": "Letting your child take the lead builds independence and confidence, and gives you time to connect.",
+    "src": "cdcChildLed",
+    "section": "Overview",
+    "excerpt": "Child-led play is an opportunity for your child to take the lead, which helps them become more independent and builds confidence. Participating in child-led play also offers opportunities to strengthen your connection."
+  },
+  {
+    "id": "stickerchart",
+    "title": "Make a sticker chart",
+    "cat": "confidence",
+    "mins": 15,
+    "place": "Indoor",
+    "need": "Paper, crayons and stickers",
+    "topics": [
+      "potty",
+      "sleep",
+      "tantrum"
+    ],
+    "younger": "One behaviour, a sticker straight away, and lots of cheering.",
+    "older": "Let them design the chart and help choose the rewards.",
+    "say": "You stayed in bed! Here’s your sticker.",
+    "stuck": "Make the goal smaller, or pick a reward they really want to earn.",
+    "steps": [
+      "Pick one or two clear things to work on, like “Stay in bed after the story.”",
+      "Draw a simple chart with a picture for each one, and put it on the fridge.",
+      "Each time {n} does it, add a sticker straight away and praise the exact action: “You put your shoes on!”"
+    ],
+    "why": "A chart with pictures shows young children exactly what you’d like them to do, and celebrates each time they do it.",
+    "src": "cdcPraise",
+    "section": "Step 3: Create a chart",
+    "excerpt": "Create a chart that shows your child the behaviors and rewards you have picked. The chart should be made in a way your child will understand, like with pictures and simple words."
+  },
+  {
+    "id": "readysetgo",
+    "title": "Ready, set… go!",
+    "cat": "outdoor",
+    "mins": 10,
+    "place": "Outdoor",
+    "need": "A swing or a ball",
+    "topics": [
+      "listening"
+    ],
+    "younger": "Pause for just a moment before “go”, then cheer.",
+    "older": "Let them say “Ready, set, go!” to you.",
+    "say": "Ready, set… GO!",
+    "stuck": "If they can’t wait, make the pause shorter and build it up slowly.",
+    "steps": [
+      "Pull the swing back, or hold up the ball.",
+      "Say “Ready, set…” and pause.",
+      "Wait for {n} to look at you or try to say it, then shout “Go!”"
+    ],
+    "why": "Waiting for the “go” turns play into a little conversation and builds anticipation.",
+    "src": "cdcMilestones2",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Play with your child outside, by playing “ready, set, go.” For example, pull your child back in a swing. Say “Ready, set....”, then wait and say “Go” when you push the swing."
+  },
+  {
+    "id": "headshoulders",
+    "title": "Head, shoulders, knees and toes",
+    "cat": "language",
+    "mins": 5,
+    "place": "Anywhere",
+    "need": "Nothing",
+    "topics": [
+      "listening"
+    ],
+    "younger": "Sing slowly and help them touch each part.",
+    "older": "Leave out a word each round and do the action instead.",
+    "say": "Head, shoulders, knees and toes…",
+    "stuck": "If they won’t sing, just do the actions. The words come later.",
+    "steps": [
+      "Sing “Head, Shoulders, Knees and Toes” and touch each part.",
+      "Sing it a few more times, a bit faster each time.",
+      "Then touch a body part and pause, to see if {n} sings the word."
+    ],
+    "why": "Songs with actions teach the names of body parts, and the pause invites your child to join in.",
+    "src": "cdcMilestones2",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Sing songs, such as “Head, Shoulders, Knees, and Toes,” to teach names of body parts. After singing it a few times, see if your child sings some of the words when you touch a body part and wait."
+  },
+  {
+    "id": "towers",
+    "title": "Build it, knock it down",
+    "cat": "movement",
+    "mins": 10,
+    "place": "Indoor",
+    "need": "Blocks or boxes",
+    "topics": [
+      "tantrum"
+    ],
+    "younger": "Use big soft blocks or boxes.",
+    "older": "Count the blocks, or try to beat your tallest tower.",
+    "say": "One more block… wobble, wobble… crash!",
+    "stuck": "If they knock it down too soon, give them their own tower to crash while you build another.",
+    "steps": [
+      "Take turns adding one block to a tower.",
+      "Count the blocks together as it grows.",
+      "When it wobbles, let {n} knock it down, and start again!"
+    ],
+    "why": "Taking turns is practice in waiting, and knocking it down is safe, happy chaos.",
+    "src": "cdcMilestones2",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Encourage your child to play with blocks. Take turns building towers and knocking them down."
+  },
+  {
+    "id": "fingerpaint",
+    "title": "Finger painting",
+    "cat": "confidence",
+    "mins": 20,
+    "place": "Indoor",
+    "need": "Finger paint or crayons, paper",
+    "topics": [
+      "feelings"
+    ],
+    "younger": "Use a tray and just a few colours.",
+    "older": "Paint something from today and talk about it.",
+    "say": "Tell me about your painting.",
+    "stuck": "If they don’t like messy hands, give them a brush or a sponge.",
+    "steps": [
+      "Put a few blobs of paint on a big sheet of paper.",
+      "Let {n} spread it, make dots and mix colours freely.",
+      "Hang the picture where {n} can see it."
+    ],
+    "why": "Exploring with paint is creative and calming, and seeing their art on the wall makes children proud.",
+    "src": "cdcMilestones2",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Let your child create simple art projects with you. Give your child crayons or put some finger paint on paper and let her explore by spreading it around and making dots. Hang it on the wall or refrigerator so your child can see it."
+  },
+  {
+    "id": "bathplay",
+    "title": "Bath-time scoop and pour",
+    "cat": "language",
+    "mins": 15,
+    "place": "Indoor",
+    "need": "Plastic cups, spoons, a funnel",
+    "topics": [
+      "sleep"
+    ],
+    "younger": "One cup and one funnel is plenty.",
+    "older": "Ask them to guess which cup holds more, then test it.",
+    "say": "Full… empty! Can you fill it again?",
+    "stuck": "If they won’t get out, give a two-minute warning and let them do the last pour.",
+    "steps": [
+      "Put a few plastic cups, spoons and a funnel in the bath.",
+      "Fill, pour and scoop together. Name what happens: “Full! Empty! Splash!”",
+      "Use it as a calm step before bedtime. Always stay with {n} in the bath."
+    ],
+    "why": "Pouring and scooping is hands-on learning, and a warm bath is a gentle start to the bedtime routine.",
+    "src": "cdcMilestones2",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Let your child play with sand toys or plastic containers, spoons, or a funnel in the tub or in a sandbox."
+  },
+  {
+    "id": "pottydoll",
+    "title": "Teddy uses the potty",
+    "cat": "feelings",
+    "mins": 10,
+    "place": "Indoor",
+    "need": "A potty and a favourite teddy or doll",
+    "topics": [
+      "potty"
+    ],
+    "younger": "Keep it short and silly, and clap for teddy.",
+    "older": "Let them do the whole routine for teddy: sit, wipe, flush, wash hands.",
+    "say": "Teddy sat on the potty! Well done, teddy!",
+    "stuck": "If they’re wary of the potty, leave it out where they can see it for a few days first.",
+    "steps": [
+      "Show {n} how teddy sits on the potty.",
+      "Cheer for teddy: “Teddy tried! Well done, teddy!”",
+      "Ask if {n} would like a turn sitting on the potty too, with no pressure."
+    ],
+    "why": "Acting it out with a toy makes the potty familiar and less scary before you start.",
+    "src": "nhsPotty",
+    "section": "Some things you can do",
+    "excerpt": "use dolls or toys to show how to use the potty"
+  },
+  {
+    "id": "obstacle",
+    "title": "Living-room obstacle course",
+    "cat": "movement",
+    "mins": 15,
+    "place": "Indoor",
+    "need": "Cushions, a blanket, a chair",
+    "topics": [
+      "tantrum"
+    ],
+    "younger": "Two or three simple moves, and stay close.",
+    "older": "Time them, or let them build a course for you.",
+    "say": "Over the cushion, under the chair… you did it!",
+    "stuck": "If it gets too wild, add a calm last stop, like lying on the blanket.",
+    "steps": [
+      "Make a course: climb over cushions, crawl under a chair, jump off a step.",
+      "Go through it together, then time each other.",
+      "Let {n} rearrange it and invent new moves."
+    ],
+    "why": "Moving their whole body helps toddlers burn energy and build balance and co-ordination.",
+    "src": "nhsToddlerPlay",
+    "section": "At home",
+    "excerpt": "There are lots of ways you can get your child moving at home. Have a game of hide-and-seek, see who can do the most star jumps, create an obstacle course or stick some music on and have a dance-off."
+  },
+  {
+    "id": "bubbles",
+    "title": "Big bubble, small bubble",
+    "cat": "language",
+    "mins": 10,
+    "place": "Anywhere",
+    "need": "A bottle of bubble mix",
+    "topics": [
+      "listening",
+      "feelings"
+    ],
+    "younger": "You blow, they chase and pop. Keep the bubble mix away from their mouth.",
+    "older": "Count the bubbles before they pop, or try “high bubble, low bubble”.",
+    "say": "Look, a big bubble! Can you pop the small one?",
+    "stuck": "If the mix runs out or spills, blow pretend bubbles and pop them in the air.",
+    "steps": [
+      "Blow bubbles together: a slow, gentle breath makes a big one, a quick puff makes lots of small ones.",
+      "Point and name them as they float: “Big bubble! Small bubble!”",
+      "Pop them together: big ones with a clap, small ones with one finger."
+    ],
+    "why": "Naming big and small while you play makes these new words easy to remember.",
+    "src": "cdcMilestones",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Play games to teach opposites. Get down low and say, “I am small.” Then stand up and say, “I am big.” Do the same thing for fast/slow, quiet/loud."
+  },
+  {
+    "id": "scribble",
+    "title": "Scribble together",
+    "cat": "feelings",
+    "mins": 10,
+    "place": "Indoor",
+    "need": "One big sheet of paper and crayons in lots of colours",
+    "topics": [
+      "feelings",
+      "listening"
+    ],
+    "younger": "Use chunky crayons and tape the paper to the table or floor so it doesn’t slide.",
+    "older": "Take turns: one of you draws a line, the other turns it into something.",
+    "say": "Let’s make a rainbow mess together! What colour next?",
+    "stuck": "If they want their own space, draw a line down the middle: one side each, then swap sides.",
+    "steps": [
+      "Put one big sheet of paper between you, with a pile of crayons.",
+      "Both scribble at the same time: loops, zigzags, dots, whatever comes. There’s no right way.",
+      "Swap colours, follow each other’s lines, and talk about what you see: “That looks like a snake!”"
+    ],
+    "why": "Drawing side by side is calm time together, and colouring lines and shapes builds hand control.",
+    "src": "cdcMilestones",
+    "section": "More Parenting Tips and Activities",
+    "excerpt": "Give your child an “activity box” with paper, crayons, and coloring books. Color and draw lines and shapes with your child."
+  }
+]

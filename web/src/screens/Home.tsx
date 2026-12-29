@@ -44,9 +44,9 @@ export function Home() {
         </button>
       </div>
 
-      <h1 className="mt-5 text-[27px] font-black leading-tight">What's on your mind today?</h1>
-      <div className="mt-3.5">
-        <AskBox id="home-ask" placeholder={`Ask about ${name}…`} onAsk={go} onVoice={() => setSheet('voice')} />
+      <h1 className="mt-6 text-[32px] font-black leading-[1.1] tracking-tight">What's on your mind today?</h1>
+      <div className="mt-4">
+        <AskBox id="home-ask" placeholder={`Tell me what's going on with ${name}…`} onAsk={go} onVoice={() => setSheet('voice')} />
       </div>
 
       <Link to={`/guide/${guide.id}`} className="mt-4 flex min-h-[84px] items-center gap-3.5 rounded-[22px] bg-brand px-4 py-3.5 text-white">
@@ -65,7 +65,7 @@ export function Home() {
       <h2 className="mb-2.5 mt-6 text-[13px] font-black uppercase tracking-wider text-muted">Ask about</h2>
       <div className="grid grid-cols-2 gap-3">
         {TOPICS.map((t) => (
-          <button key={t.key} onClick={() => go(t.starter(capitalise(name)))}
+          <button key={t.key} onClick={() => go(t.starter(name))}
             className={`flex min-h-[140px] flex-col gap-1.5 rounded-[22px] p-3.5 text-left ${t.tint}`}>
             <Illustration name={`t_${t.key}`} className="size-[54px]" />
             <span className="text-[17px] font-black">{t.title}</span>

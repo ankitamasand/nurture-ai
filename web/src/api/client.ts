@@ -10,12 +10,27 @@ export interface Source {
   excerpt: string
 }
 
+/** The coach's answer as structure: every point carries the IDs of the sources behind it */
+export interface AnswerParts {
+  intro: string
+  points: { text: string; source_ids: string[] }[]
+  ideas: string[]
+  limits: string | null
+  /** Up to 2 questions the parent might ask next, written by the coach. Missing in older replies */
+  follow_ups?: string[]
+}
+
 export interface ChatResponse {
   /** Server-side conversation id: send it back with follow-ups so Nurture remembers the conversation */
   thread_id: string
+  /** Markdown, always present */
   answer: string
+  /** Null for concern/emergency replies, when the coach fell back to free text, and in older saved threads */
+  answer_parts?: AnswerParts | null
   category: Category
   sources: Source[]
+  /** Activities the coach's find_activities tool picked, best first. Missing in older saved threads */
+  activity_ids?: string[]
 }
 
 export class ApiError extends Error {}

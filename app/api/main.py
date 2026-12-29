@@ -27,11 +27,29 @@ class Source(BaseModel):
     excerpt: str
 
 
+# Mirrors the agent's CoachAnswer, kept separate on purpose: this is the contract with the
+# frontend, and the agent's schema should be free to change without breaking it
+class AnswerPoint(BaseModel):
+    text: str
+    source_ids: list[str]
+
+
+class AnswerParts(BaseModel):
+    intro: str
+    points: list[AnswerPoint]
+    ideas: list[str]
+    limits: Optional[str] = None
+    follow_ups: list[str] = []  # questions the parent might ask next, written by the coach
+    follo_ups: list[str] = []
+
+
 class ChatResponse(BaseModel):
     thread_id: str
-    answer: str
+    answer: str  # markdown, always present
+    answer_parts: Optional[AnswerParts] = None  # None for concern/emergency or the free-text fallback
     category: str  # the UI needs this to show the emergency card
     sources: list[Source]
+    activity_ids: list[str] = []  # activities the find_activities tool picked, best first
 
 
 api = FastAPI(title="Nurture AI")
@@ -64,9 +82,11 @@ def chat(request: ChatRequest):
                 "category": "",
                 "context": "",
                 "answer": "",
+                "answer_parts": None,
                 "sources": [],
                 "safety_reason": "",
                 "safety_text": "",
+                "activities": [],  # reset each turn: the checkpointer would otherwise carry the last turn's picks
             },
             config,
         )
@@ -81,6 +101,8 @@ def chat(request: ChatRequest):
     return ChatResponse(
         thread_id=thread_id,
         answer=result["answer"],
+        answer_parts=result.get("answer_parts"),
         category=result["category"],
         sources=result.get("sources", []),
+        activity_ids=[a["id"] for a in result.get("activities") or []],
     )

@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router'
 import { BOOK_THEME_TOPIC, BOOK_THEMES, TOPICS, type Book } from '../lib/content'
-import { capitalise, displayName } from '../lib/format'
+import { displayName } from '../lib/format'
 import { useStore } from '../lib/useStore'
 import { Illustration } from './Illustration'
 import { Sheet } from './Sheet'
@@ -38,7 +38,7 @@ export function BookSheet({ book, onClose }: { book: Book; onClose: () => void }
           className={`h-[52px] flex-1 rounded-2xl font-extrabold ${saved ? 'border-2 border-brand bg-t3 text-accent' : 'border-[1.5px] border-line'}`}>
           {saved ? 'Saved' : 'Save'}
         </button>
-        <button onClick={() => { onClose(); navigate(`/ask/${ask(topic.starter(capitalise(displayName(child))))}`) }}
+        <button onClick={() => { onClose(); navigate(`/ask/${ask(topic.starter(displayName(child)))}`) }}
           className="h-[52px] flex-[1.4] rounded-2xl bg-brand font-black text-white">
           Ask about {BOOK_THEMES[book.theme].toLowerCase()}
         </button>

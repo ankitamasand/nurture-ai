@@ -50,7 +50,14 @@ export function Thread() {
     navigate('/history', { replace: true })
   }
 
-  const suggestions = TOPICS.filter((t) => t.key !== thread.topic).slice(0, 2)
+  // "Ask next": the coach's own follow-up questions when it sent usable ones, otherwise two topic starters
+  const asked = new Set(thread.turns.map((t) => t.question.trim().toLowerCase()))
+  const fromCoach = [...new Set((last?.response?.answer_parts?.follow_ups ?? []).map((q) => q.trim()))]
+    .filter((q) => q.length > 3 && q.length <= 100 && !asked.has(q.toLowerCase()))
+    .slice(0, 2)
+  const suggestions = fromCoach.length
+    ? fromCoach
+    : TOPICS.filter((t) => t.key !== thread.topic).slice(0, 2).map((t) => t.starter(name))
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -75,7 +82,7 @@ export function Thread() {
                 {turn.question}
               </div>
 
-              {turn.status === 'loading' && <ThinkingCard />}
+              {turn.status === 'loading' && <ThinkingCard age={child?.age} topic={thread.topic} />}
 
               {turn.status === 'error' && (
                 <div className="animate-rise flex flex-col items-start gap-2 rounded-[22px_22px_22px_6px] bg-card p-4">
@@ -117,10 +124,10 @@ export function Thread() {
               {isLast && category === 'general' && (
                 <div className="flex flex-col gap-2">
                   <p className="ml-1 mt-1.5 text-[13px] font-extrabold text-muted">Ask next</p>
-                  {suggestions.map((t) => (
-                    <button key={t.key} onClick={() => ask(t.starter(capitalise(name)), thread.id)}
+                  {suggestions.map((q) => (
+                    <button key={q} onClick={() => ask(q, thread.id)}
                       className="min-h-11 self-start rounded-full border-[1.5px] border-line bg-card px-4 py-2.5 text-left text-sm font-bold text-accent hover:border-brand">
-                      {t.starter(capitalise(name))}
+                      {q}
                     </button>
                   ))}
                 </div>

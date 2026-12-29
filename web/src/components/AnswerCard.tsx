@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router'
 import type { ChatResponse, Source } from '../api/client'
-import { ACTIVITIES, BOOKS, TOPICS, type Book, type TopicKey } from '../lib/content'
-import { parseAnswer, shortPublisher } from '../lib/parseAnswer'
+import { ACTIVITIES, ACTIVITY_CATEGORIES, BOOKS, TOPICS, type Book, type TopicKey } from '../lib/content'
+import { parseAnswer, shortPublisher, toParsed } from '../lib/parseAnswer'
 import type { Feedback } from '../lib/store'
 import { Icon } from './Icon'
 import { Illustration } from './Illustration'
@@ -21,13 +21,20 @@ interface Props {
 }
 
 export function AnswerCard({ response, topic, feedback, onFeedback, onOpenSource, onOpenBook, showRelated }: Props) {
-  const parsed = useMemo(() => parseAnswer(response.answer), [response.answer])
+  const parsed = useMemo(
+    () => (response.answer_parts ? toParsed(response.answer_parts) : parseAnswer(response.answer)),
+    [response.answer_parts, response.answer],
+  )
   const byId = useMemo(() => new Map(response.sources.map((s) => [s.id, s])), [response.sources])
   const meta = TOPICS.find((t) => t.key === topic)
   const publishers = [...new Set(response.sources.map((s) => shortPublisher(s.publisher)))]
   const structured = parsed.points.length > 0 || parsed.ideas.length > 0
 
-  const activity = topic ? ACTIVITIES.find((a) => a.topics.includes(topic)) : undefined
+  // Activities the coach's tool picked; unknown ids (e.g. an older app build) are skipped
+  const picked = (response.activity_ids ?? []).map((id) => ACTIVITIES.find((a) => a.id === id)).filter((a) => a !== undefined)
+  // Replies with activity_ids (even an empty list) come from the coach's tool, which decides whether
+  // activities fit. The keyword topic guess is only for older saved replies from before the tool
+  const activity = response.activity_ids === undefined && topic ? ACTIVITIES.find((a) => a.topics.includes(topic)) : undefined
   const book = topic ? BOOKS.find((b) => b.topics.includes(topic)) : undefined
 
   return (
@@ -78,6 +85,24 @@ export function AnswerCard({ response, topic, feedback, onFeedback, onOpenSource
 
       {parsed.limits && <p className="text-sm italic leading-relaxed text-muted">{parsed.limits}</p>}
 
+      {picked.length > 0 && (
+        <div className="flex flex-col gap-2">
+          <p className="text-xs font-black uppercase tracking-wider text-muted">Activities to try</p>
+          {picked.map((a) => (
+            <Link key={a.id} to={`/activity/${a.id}`} className="flex items-center gap-3 rounded-2xl bg-soft p-2 pr-3">
+              <span className={`grid h-[68px] w-[90px] shrink-0 place-items-center overflow-hidden rounded-xl ${ACTIVITY_CATEGORIES[a.cat].tint}`}>
+                <Illustration name={a.id} className="h-[68px] w-[90px]" />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="text-[15px] font-black leading-snug">{a.title}</span>
+                <span className="text-xs font-extrabold text-muted">{a.mins} min · {a.place}</span>
+              </span>
+              <Icon name="chevronRight" size={18} className="shrink-0 text-muted" />
+            </Link>
+          ))}
+        </div>
+      )}
+
       {showRelated && (activity || book) && (
         <div className="flex flex-col gap-2 pt-1">
           <p className="text-xs font-black uppercase tracking-wider text-muted">Also helpful</p>
@@ -102,7 +127,9 @@ export function AnswerCard({ response, topic, feedback, onFeedback, onOpenSource
 
       <div className="flex items-center gap-1 border-t border-line pt-2.5">
         <span className="flex-1 text-[13px] text-muted">
-          {publishers.length ? `From ${publishers.join(' and ')} guidance` : 'No trusted source covered this'}
+          {publishers.length
+            ? `From ${publishers.join(' and ')} guidance${parsed.points.some((p) => !p.sourceIds.length) ? ', plus general tips' : ''}`
+            : parsed.points.length ? 'General parenting guidance' : 'No trusted source covered this'}
         </span>
         {!feedback && (
           <>

@@ -3,6 +3,9 @@ import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router'
 import { TabBar } from './components/TabBar'
 import { useStore } from './lib/useStore'
 import { ActivityDetail } from './screens/ActivityDetail'
+import { ArticleDetail } from './screens/ArticleDetail'
+import { PlayDetail } from './screens/PlayDetail'
+import { Blogs } from './screens/Blogs'
 import { ChildForm } from './screens/ChildForm'
 import { Explore } from './screens/Explore'
 import { GuideDetail } from './screens/GuideDetail'
@@ -60,12 +63,15 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/explore" element={<Explore />} />
           <Route path="/explore/:tab" element={<Explore />} />
+          <Route path="/blogs" element={<Blogs />} />
           <Route path="/history" element={<History />} />
           <Route path="/profile" element={<Profile />} />
         </Route>
         <Route path="/ask/:id" element={<Thread />} />
         <Route path="/activity/:id" element={<ActivityDetail />} />
         <Route path="/guide/:id" element={<GuideDetail />} />
+        <Route path="/blogs/:slug" element={<ArticleDetail />} />
+        <Route path="/play/:id" element={<PlayDetail />} />
         <Route path="/child/new" element={<ChildForm />} />
         <Route path="/child/:id" element={<ChildForm />} />
         <Route path="*" element={<Navigate to="/" replace />} />

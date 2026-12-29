@@ -12,6 +12,7 @@ ALLOWED_DOMAINS = {
     "www.unicef.org",
     "healthychildren.org",
     "www.healthychildren.org",
+    "www.nhs.uk",
 }
 
 # Tried in order; the first match is treated as the page's main content.

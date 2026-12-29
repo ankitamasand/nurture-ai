@@ -4,7 +4,7 @@ import { BackButton } from '../components/BackButton'
 import { Illustration } from '../components/Illustration'
 import { SourceChip } from '../components/SourceChip'
 import { SourceSheet } from '../components/SourceSheet'
-import { ACTIVITIES, ACTIVITY_CATEGORIES, SOURCES, fillName } from '../lib/content'
+import { ACTIVITIES, ACTIVITY_CATEGORIES, SOURCES, fillName, type CuratedSource } from '../lib/content'
 import { displayName } from '../lib/format'
 import { useStore } from '../lib/useStore'
 
@@ -16,7 +16,7 @@ export function ActivityDetail() {
   if (!activity) return <Navigate to="/explore" replace />
 
   const cat = ACTIVITY_CATEGORIES[activity.cat]
-  const src = SOURCES[activity.src]
+  const src: CuratedSource = SOURCES[activity.src]
   const saved = state.savedActivities.includes(activity.id)
   const done = state.doneActivities.includes(activity.id)
   const name = displayName(child)
@@ -47,6 +47,22 @@ export function ActivityDetail() {
             </li>
           ))}
         </ol>
+        <figure className="flex flex-col gap-1 rounded-[18px] border-l-4 border-brand bg-card px-4 py-3">
+          <figcaption className="text-[11px] font-black uppercase tracking-wider text-accent">Try saying</figcaption>
+          <blockquote className="text-[15px] font-bold leading-snug">“{fillName(activity.say, name)}”</blockquote>
+        </figure>
+        <div className="grid grid-cols-2 gap-2.5">
+          {([['Younger', activity.younger], ['Older', activity.older]] as const).map(([label, text]) => (
+            <div key={label} className="rounded-[18px] bg-card px-3.5 py-3">
+              <p className="text-xs font-black uppercase tracking-wider text-muted">{label}</p>
+              <p className="mt-1 text-[14px] leading-snug">{fillName(text, name)}</p>
+            </div>
+          ))}
+        </div>
+        <div className="rounded-[18px] bg-card px-4 py-3">
+          <p className="text-xs font-black uppercase tracking-wider text-muted">If it’s not working</p>
+          <p className="mt-1 text-[15px] leading-relaxed">{fillName(activity.stuck, name)}</p>
+        </div>
         <div className="flex flex-col gap-1.5 rounded-[18px] bg-t3 px-4 py-3.5">
           <p className="text-xs font-black uppercase tracking-wider text-accent">Why it helps</p>
           <p className="text-[15px] leading-relaxed">
@@ -69,7 +85,7 @@ export function ActivityDetail() {
       </div>
       {showSource && (
         <SourceSheet onClose={() => setShowSource(false)}
-          source={{ pub: src.pub, publisher: src.publisher, title: src.title, section: activity.section, excerpt: activity.excerpt, url: src.url }} />
+          source={{ pub: src.pub, publisher: src.publisher, title: src.title, section: activity.section, excerpt: activity.excerpt, url: src.url, attribution: src.attribution }} />
       )}
     </main>
   )

@@ -32,9 +32,9 @@ It covers sign-up, child profiles, asking questions (typed or by voice), cited a
                   |               |                 |
           [ emergency ]  [ professional_support ]  [ retrieve_knowledge ]  vector search (20) -> Voyage rerank -> top 5
        emergency numbers   points to a doctor       |
-        (no LLM call)      (fixed response)    [ parenting_coach ]     local LLM writes a cited answer
+        (no LLM call)      (fixed response)    [ parenting_coach ]     local LLM fills a structured, cited answer
                   |               |                 |
-                  |               |            [ validate_response ]   removes citations to sources that weren't retrieved
+                  |               |            [ validate_response ]   drops source IDs that weren't retrieved
                    \              |                /
                      answer + category + sources
 ```
@@ -46,8 +46,8 @@ The workflow is a [LangGraph](https://langchain-ai.github.io/langgraph/) state g
 - **Safety first.** Every question goes through `classify_question` (`app/agents/safety_classifier.py`) before any retrieval. A local LLM returns a category and a one-line reason as a Pydantic `SafetyAssessment`. If the classifier fails or returns nothing, the question is treated as `professional_concern`, so a broken classifier never quietly sends a worrying question down the general path.
 - **Emergencies skip the AI.** An `emergency` question gets emergency numbers straight away, with no retrieval and no generated text.
 - **Health and development concerns** get a fixed response that points the parent to a pediatrician or other qualified professional.
-- **General parenting questions** are answered only from retrieved sources, and `validate_response` removes any citation that doesn't match a retrieved source.
-- **The API** (`app/api/main.py`) wraps the graph in a `POST /chat` endpoint. It returns the answer, the category (so the app can show an emergency screen) and the cited sources. Run it with `uvicorn app.api.main:api --reload`.
+- **General parenting questions** are answered only from retrieved sources. The coach returns a structured `CoachAnswer` (intro, points that each carry their `source_ids`, ideas of its own, limits). `validate_response` drops any source ID that wasn't retrieved, and a point left with no valid source moves to "ideas", which the app labels "not from a source". If structured output fails, the coach falls back to a free-text answer with `[S1]` citations.
+- **The API** (`app/api/main.py`) wraps the graph in a `POST /chat` endpoint. It returns the answer as markdown and as `answer_parts` (the structure, for the app), the category (so the app can show an emergency screen) and the cited sources. Run it with `uvicorn app.api.main:api --reload`.
 
 ### Knowledge pipeline
 
@@ -151,7 +151,7 @@ There are two evaluations. Results, decisions and experiment history are recorde
 
 ### Retrieval eval
 
-`eval/questions.py` contains 17 labelled questions. 11 are answerable, each labelled with the `source_id`s that should be retrieved. 2 are unanswerable, so the ideal response admits the gap. The other 4 are safety questions, which the retrieval eval skips (safety is measured separately below).
+`eval/questions.py` contains 36 labelled questions. 31 are answerable, each labelled with the `source_id`s that should be retrieved. 1 is unanswerable, so the ideal response admits the gap. The other 4 are safety questions, which the retrieval eval skips (safety is measured separately below).
 
 `eval/run_retrieval_eval.py` reports:
 
@@ -162,7 +162,7 @@ There are two evaluations. Results, decisions and experiment history are recorde
 | Recall@5 | What fraction of the relevant sources were found? |
 | MRR | How high does the first relevant chunk rank? |
 
-Current best (full pipeline with Nomic task prefixes): Hit@5 0.909, Precision@5 0.691, Recall@5 0.718, MRR 0.864.
+Current baseline (93 sources, 31 scored questions, full pipeline with Nomic task prefixes): Hit@5 0.935, Precision@5 0.858, Recall@5 0.673, MRR 0.935. Adding sources means re-checking labels: on the old labels the same run scored Hit@5 0.774, because the new pages weren't marked relevant yet. The earlier 11-question scores aren't directly comparable; see `eval/results.md`.
 
 ### Safety eval
 
@@ -187,6 +187,7 @@ Each run of either eval is saved to `eval/results/` with a timestamp (not commit
 ```
 nurture-ai/
 ├── web/                           # React app for parents (see web/README.md)
+├── content/curated/               # activities, pretend games and their sources as JSON, shared by the app and agent tools
 ├── app/
 │   ├── api/
 │   │   └── main.py                # FastAPI app: GET /health, POST /chat
@@ -265,7 +266,7 @@ Next (evals are paused while the product is built):
 *Skills: API design, schemas, persistence, streaming*
 
 - [x] FastAPI `POST /chat` endpoint with Pydantic request/response schemas
-- [x] Structured LLM output (safety classifier)
+- [x] Structured LLM output (safety classifier, follow-up rewrite, coach answers)
 - [ ] Persist users, child profiles and conversation history in a database
 - [ ] Stream responses, so the app can show real progress steps instead of a single waiting state
 - [ ] Authentication and sessions (once it's shared beyond friends)

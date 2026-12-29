@@ -1,0 +1,488 @@
+{
+  "intro": {
+    "title": "Games we play at home",
+    "text": "I’m a mother of a 3-year-old, and these are the games my daughter and I play. They’re long, silly, and full of stories, and she asks for them every day. Take them, change them, and make them your own."
+  },
+  "games": [
+    {
+      "id": "p_supermarket",
+      "title": "Supermarket checkout",
+      "theme": "shops",
+      "mins": 30,
+      "ages": "3–6",
+      "childRole": "The shopper",
+      "yourRole": "The cashier, then the customer service desk",
+      "need": "A basket or toy trolley, things from the kitchen cupboard, paper money or coins, a pretend card",
+      "scenes": [
+        "Set up a shop on a low shelf: tins, fruit and toys, each with a price sticker (1, 2 or 5).",
+        "{n} fills the trolley with anything from the shelves and wheels it to the till.",
+        "Scan each item with a big “Beep!”, add it up together, then ask: “Cash or card?”",
+        "Offer a deal (“Two apples for the price of one!”) and let {n} haggle for a better price.",
+        "Later, {n} comes back to return something. Ask why, check the receipt, and give a refund."
+      ],
+      "lines": [
+        "Beep! That’s three coins. Would you like a bag?",
+        "This one is on offer today: two for the price of one!",
+        "Do you have your receipt? No problem, here’s your money back."
+      ],
+      "bigger": "Add a picture shopping list, a loyalty card that gets a stamp every visit, or swap so {n} is the cashier and gives you change.",
+      "builds": [
+        "Counting and money",
+        "Talking to grown-ups",
+        "Confidence in real shops"
+      ],
+      "story": "We even play returns, refunds and discounts, and she negotiates the price with me. It has built so much confidence: now she asks real shopkeepers for what we want herself."
+    },
+    {
+      "id": "p_fruitshop",
+      "title": "Fruit and veg stall",
+      "theme": "shops",
+      "mins": 20,
+      "ages": "3–6",
+      "childRole": "The stall keeper",
+      "yourRole": "A customer (with lots of questions)",
+      "need": "Real or toy fruit and vegetables, a kitchen scale, paper bags, a sign",
+      "scenes": [
+        "Make a stall with a sign and line up the fruit and vegetables.",
+        "Ask for something specific: “Three bananas and some tomatoes, please.”",
+        "{n} counts the bananas out loud and puts the tomatoes on the scale.",
+        "Read the number on the scale together, pack the bag and pay.",
+        "Swap: now you run the stall and {n} is the fussy customer."
+      ],
+      "lines": [
+        "Can I have three bananas, please?",
+        "Which is heavier, the potato or the tomato?",
+        "Are these fresh? They look delicious!"
+      ],
+      "bigger": "Guess first, then weigh: which is heavier, the apple or the onion? Was your guess right?",
+      "builds": [
+        "Counting",
+        "Heavier and lighter",
+        "Names of fruit and vegetables"
+      ]
+    },
+    {
+      "id": "p_chocolates",
+      "title": "The chocolate seller",
+      "theme": "shops",
+      "mins": 20,
+      "ages": "3–6",
+      "childRole": "The chocolate seller",
+      "yourRole": "A customer looking for a special treat",
+      "need": "Paper “chocolates” in coloured wrappers (or toy sweets), a tray, a money box",
+      "scenes": [
+        "Make chocolates together: scrunch paper, wrap it, and colour the wrappers.",
+        "Give each one a faraway home: “This one came all the way from Switzerland!”",
+        "Set prices and open the shop.",
+        "Ask where each chocolate is from, choose one and ask for it to be gift-wrapped.",
+        "At closing time, count the money in the box together."
+      ],
+      "lines": [
+        "Which chocolate came from the furthest away?",
+        "Could you wrap it as a present, please?",
+        "I only have two coins. Do you have a smaller one?"
+      ],
+      "bigger": "Find the countries on a map or globe, and draw a flag for each chocolate.",
+      "builds": [
+        "Imagination",
+        "Money",
+        "Talking about places"
+      ]
+    },
+    {
+      "id": "p_cakeshop",
+      "title": "The cake shop",
+      "theme": "shops",
+      "mins": 30,
+      "ages": "3–6",
+      "childRole": "The baker",
+      "yourRole": "A customer ordering a special cake",
+      "need": "Playdough or paper, toy bowls and spoons, buttons or beads for decorating",
+      "scenes": [
+        "Place a custom order: “A birthday cake for my teddy, chocolate, with three candles and a star.”",
+        "{n} draws or repeats the order so the baker remembers it.",
+        "Bake it in order: first mix, then bake, finally decorate.",
+        "Deliver the cake. The customer checks: does it match the order?",
+        "Pay, say thank you, and order the next one with a tricky new request."
+      ],
+      "lines": [
+        "What flavour would you like, and how many candles?",
+        "First we mix, then we bake, and finally we decorate!",
+        "Is this the cake you ordered?"
+      ],
+      "bigger": "Take orders by phone with a delivery address, or let {n} order a cake from you with very fussy requests.",
+      "builds": [
+        "Listening and remembering",
+        "First, next, last",
+        "Creativity"
+      ]
+    },
+    {
+      "id": "p_restaurant",
+      "title": "Chef on the phone",
+      "theme": "shops",
+      "mins": 25,
+      "ages": "3–6",
+      "childRole": "A hungry customer who phones in",
+      "yourRole": "The chef",
+      "need": "A toy phone (a block works), pots and pans, a menu drawn on paper",
+      "scenes": [
+        "Draw a menu together with pictures of the food.",
+        "Ring ring! {n} phones the restaurant and orders.",
+        "Repeat the order back to check it, then cook with lots of sizzling sound effects.",
+        "Deliver it: “Your order is here, careful, it’s hot!”",
+        "The customer tastes it and gives the chef stars. Then swap roles."
+      ],
+      "lines": [
+        "Hello, Cosy Café! What would you like today?",
+        "So that’s one pizza and two juices. Is that right?",
+        "Careful, it’s hot! Enjoy your meal."
+      ],
+      "bigger": "Add prices to the menu and add up the bill together, or take two orders at once.",
+      "builds": [
+        "Listening",
+        "Phone manners",
+        "Remembering details"
+      ]
+    },
+    {
+      "id": "p_gallery",
+      "title": "Artist’s gallery",
+      "theme": "shops",
+      "mins": 40,
+      "ages": "3–6",
+      "childRole": "The artist",
+      "yourRole": "A gallery visitor and buyer",
+      "need": "Crayons or paints, paper, tape, small price tags",
+      "scenes": [
+        "Draw “good things”: things that make you happy, your family, a sunny day.",
+        "Colour them in carefully and give each one a name.",
+        "Tape them on a wall to make a gallery, with a price tag on each.",
+        "Walk around as a visitor. Ask about each picture, then choose one to buy.",
+        "Ask the artist to sign it before you take it home."
+      ],
+      "lines": [
+        "Tell me about this one. What’s happening here?",
+        "How much is this beautiful painting?",
+        "Could the artist sign it for me, please?"
+      ],
+      "bigger": "Pick a theme for the exhibition (animals, our family, what we did today), or invite other family members to visit.",
+      "builds": [
+        "Creativity",
+        "Talking about ideas",
+        "Pride in their work"
+      ]
+    },
+    {
+      "id": "p_detective",
+      "title": "Police detective",
+      "theme": "helpers",
+      "mins": 30,
+      "ages": "3–6",
+      "childRole": "The person who phones the police",
+      "yourRole": "The police officer who investigates",
+      "need": "A toy phone, a notebook, a torch or magnifying glass, a hat",
+      "scenes": [
+        "Ring ring! {n} calls the police and explains what happened. Listen to the whole story without hurrying.",
+        "Ask questions like a real officer: what happened, where, and what did the robber look like?",
+        "Write it in your notebook, then search the house for clues.",
+        "Find the “robber” (a teddy is perfect) and return the stolen treasure.",
+        "Thank the caller for being so brave and helpful."
+      ],
+      "lines": [
+        "Police here. Tell me exactly what happened.",
+        "What did the robber look like? Which way did they go?",
+        "Case closed! Thank you for calling us."
+      ],
+      "bigger": "Hide real clues beforehand (a footprint, a dropped glove) that lead to the missing treasure.",
+      "builds": [
+        "Telling a story in order",
+        "Describing details",
+        "Knowing who to ask for help"
+      ]
+    },
+    {
+      "id": "p_traffic",
+      "title": "Traffic police checkpoint",
+      "theme": "helpers",
+      "mins": 20,
+      "ages": "3–6",
+      "childRole": "The traffic police officer",
+      "yourRole": "Riders on pretend bikes",
+      "need": "A whistle or bell, a cap, chairs or cushions as bikes, paper “tickets” and stickers",
+      "scenes": [
+        "Make a road with cushions and a checkpoint.",
+        "Ride up one by one. The officer blows the whistle and checks: helmet on?",
+        "A rider without a helmet gets a friendly ticket and has to put one on.",
+        "Safe riders get a “safe rider” sticker.",
+        "Swap: now you’re the officer and {n} rides."
+      ],
+      "lines": [
+        "Stop, please! Where’s your helmet?",
+        "Helmet on. Now you can go. Ride safely!",
+        "Well done, safe rider. Here’s your sticker!"
+      ],
+      "bigger": "Add traffic lights and a zebra crossing, and practise stopping and looking both ways.",
+      "builds": [
+        "Safety rules",
+        "Speaking up",
+        "Confidence"
+      ]
+    },
+    {
+      "id": "p_school",
+      "title": "School",
+      "theme": "helpers",
+      "mins": 30,
+      "ages": "3–6",
+      "childRole": "The teacher",
+      "yourRole": "A student (and sometimes the cheeky one)",
+      "need": "Teddies as classmates, paper, crayons, a board or a big sheet of paper",
+      "scenes": [
+        "Line up the teddies and take the register: the teacher calls each name.",
+        "The teacher teaches something they know: colours, letters, a song.",
+        "Be the student who forgets to put their hand up, so the teacher can explain the rule.",
+        "Break time: snacks for the whole class.",
+        "The teacher gives out stars at the end of the day."
+      ],
+      "lines": [
+        "Good morning, teacher!",
+        "Can you show us that again, please?",
+        "Please may I go to the toilet?"
+      ],
+      "bigger": "Swap: you’re the teacher and teach something new, like a rhyme or counting to twenty.",
+      "builds": [
+        "Explaining things",
+        "Rules and taking turns",
+        "Getting ready for school"
+      ]
+    },
+    {
+      "id": "p_furniture",
+      "title": "Furniture designer",
+      "theme": "helpers",
+      "mins": 30,
+      "ages": "3–6",
+      "childRole": "The furniture designer, with the measuring tape",
+      "yourRole": "The customer, then the installer’s helper",
+      "need": "A soft measuring tape, paper and a pencil, cardboard boxes or cushions, a toy screwdriver (a spoon works)",
+      "scenes": [
+        "The customer phones: “I need a new shelf for my room. Can you design one?”",
+        "Visit the room together and measure the space: how wide is the wall? How tall should the shelf be?",
+        "Write the numbers down and draw the design, saying the words: “The width is… the height is…”",
+        "Build it from boxes or cushions, checking the measurements as you go.",
+        "Install it with pretend screws (twist, twist, twist!) and let the customer check it fits."
+      ],
+      "lines": [
+        "How wide is it? Let’s measure the width.",
+        "And how tall? That’s the height.",
+        "Twist, twist, twist… all screwed in. Does it fit?"
+      ],
+      "bigger": "Measure lots of things and compare: which is wider, the door or the window? Is teddy taller than the chair?",
+      "builds": [
+        "Width and height",
+        "Measuring and numbers",
+        "Planning a design"
+      ],
+      "story": "Most of this game is about measuring. She now understands width and height, and uses the words herself.",
+      "note": "Use a soft cloth tape, as metal tapes can snap back. Keep real screws and tools out of reach."
+    },
+    {
+      "id": "p_farm",
+      "title": "Farm day",
+      "theme": "adventures",
+      "mins": 30,
+      "ages": "2–6",
+      "childRole": "The farmer",
+      "yourRole": "The farm helper",
+      "need": "A blanket as a field, blocks or pegs as seeds, toy animals, a watering can (empty is fine)",
+      "scenes": [
+        "Plough the field: drag a box across the blanket to make rows.",
+        "Plant seeds one by one, counting each row.",
+        "Water them, then pretend night falls… and the sun comes up!",
+        "The crops have grown: harvest them into baskets.",
+        "Feed the animals and sell the harvest at the market."
+      ],
+      "lines": [
+        "First we plough, then we plant, and finally we water.",
+        "How many seeds in this row?",
+        "Look! It grew overnight!"
+      ],
+      "bigger": "Plant a real seed in a cup and check on it together every day.",
+      "builds": [
+        "First, next, last",
+        "Counting",
+        "Patience"
+      ]
+    },
+    {
+      "id": "p_monsters",
+      "title": "Monsters attack the farm!",
+      "theme": "adventures",
+      "mins": 20,
+      "ages": "3–6",
+      "childRole": "The brave farmer",
+      "yourRole": "The fellow defender (and sometimes the monster)",
+      "need": "Soft swords (rolled-up paper or pool noodles), a pillow monster, a blanket fort",
+      "scenes": [
+        "Sound the alarm: monsters are coming for the farm!",
+        "Make a plan together: who guards which side?",
+        "Build a fort from cushions and blankets.",
+        "Charge! Chase the pillow monsters away with your swords.",
+        "Celebrate, then fix the farm together."
+      ],
+      "lines": [
+        "Quick, the monsters are at the gate! What’s our plan?",
+        "Ready… charge!",
+        "We did it! The farm is safe."
+      ],
+      "bigger": "Make the monster tricky: it only runs away if you answer its riddle.",
+      "builds": [
+        "Feeling brave",
+        "Planning",
+        "Burning energy"
+      ],
+      "note": "Use soft swords, and battle the pillow monsters, not each other."
+    },
+    {
+      "id": "p_army",
+      "title": "Build an army",
+      "theme": "adventures",
+      "mins": 30,
+      "ages": "3–6",
+      "childRole": "The general",
+      "yourRole": "The second-in-command",
+      "need": "Blocks, toy figures or cushions, paper flags, soft balls",
+      "scenes": [
+        "Build a base from blocks or cushions.",
+        "Gather the army (toy figures) and give each one a job.",
+        "Draw a map and a flag for your side.",
+        "Plan the attack: who goes first, who goes second?",
+        "Knock down the enemy tower with soft balls, then sign a peace deal over a snack."
+      ],
+      "lines": [
+        "General, how many soldiers do we have?",
+        "Who goes first, and who goes second?",
+        "Tower down! Time for a peace deal."
+      ],
+      "bigger": "Put the enemy base in another room and give directions to reach it.",
+      "builds": [
+        "Planning",
+        "Counting",
+        "Teamwork"
+      ]
+    },
+    {
+      "id": "p_dino",
+      "title": "Dinosaur chase",
+      "theme": "adventures",
+      "mins": 15,
+      "ages": "2–6",
+      "childRole": "A dinosaur",
+      "yourRole": "Another dinosaur",
+      "need": "Space to run, a cushion “cave” as the safe spot",
+      "scenes": [
+        "Each pick a dinosaur and practise its roar.",
+        "One dinosaur hunts; the other runs.",
+        "The cave (the sofa) is safe: no catching there.",
+        "Caught? Swap roles.",
+        "Finish with a sleepy dinosaur nap to calm down."
+      ],
+      "lines": [
+        "ROAR! I’m a hungry T. rex!",
+        "Safe in the cave!",
+        "Shh… the dinosaurs are sleeping now."
+      ],
+      "bigger": "Find a dinosaur book at the library and pick a new dinosaur for each game.",
+      "builds": [
+        "Running and dodging",
+        "Taking turns",
+        "Calming down after"
+      ]
+    },
+    {
+      "id": "p_catmouse",
+      "title": "Cat and mouse: count your steps",
+      "theme": "adventures",
+      "mins": 15,
+      "ages": "3–6",
+      "childRole": "The mouse (who gives directions)",
+      "yourRole": "The cat",
+      "need": "A table to hide under, a little space to walk",
+      "scenes": [
+        "The mouse hides under the table while the cat closes their eyes.",
+        "The mouse gives the cat directions: “Three steps straight, two steps left.”",
+        "The cat counts each step out loud and follows exactly.",
+        "When the cat gets close, the mouse squeaks and runs!",
+        "Swap: now {n} is the cat and you give the directions."
+      ],
+      "lines": [
+        "Here comes Claude the cat… how many steps?",
+        "Three steps straight… now two to the left!",
+        "Gotcha, little mouse!"
+      ],
+      "bigger": "Put a sticker on the right hand to help tell left from right, and add turns like “turn around”.",
+      "builds": [
+        "Left and right",
+        "Counting steps",
+        "Giving clear instructions"
+      ]
+    },
+    {
+      "id": "p_space",
+      "title": "Trip around the planets",
+      "theme": "adventures",
+      "mins": 20,
+      "ages": "3–6",
+      "childRole": "The astronaut",
+      "yourRole": "The co-pilot",
+      "need": "Cushions as planets, a blanket rocket, a torch",
+      "scenes": [
+        "Build a rocket from a blanket and count down: 10, 9, 8… blast off!",
+        "Land on a hot planet. Phew! Fan yourselves and take off your coats.",
+        "Fly to an icy planet. Brr! Shiver, and wrap up warm.",
+        "Visit a planet with rings: walk around it carefully.",
+        "Fly home to Earth. “Back home, where it’s just right.”"
+      ],
+      "lines": [
+        "3, 2, 1… blast off!",
+        "Phew, it’s so hot here! Where shall we go next?",
+        "Back home on Earth, our home."
+      ],
+      "bigger": "Look at the moon and stars together tonight, or find a picture book about the planets.",
+      "builds": [
+        "Opposites: hot and cold",
+        "Counting down",
+        "Curiosity"
+      ]
+    },
+    {
+      "id": "p_pirates",
+      "title": "Pirate treasure hunt",
+      "theme": "adventures",
+      "mins": 30,
+      "ages": "3–6",
+      "childRole": "The pirate captain, in charge of the map",
+      "yourRole": "The first mate",
+      "need": "Paper and crayons for a map, a box or bag as the treasure chest, small “treasure” (coins, stickers, shiny things), a blanket as the ship",
+      "scenes": [
+        "While {n} isn’t looking, hide the treasure chest. Draw a simple map with a picture of each room and a big X.",
+        "Climb aboard the ship (the blanket), put on pirate hats and set sail: “Ahoy!”",
+        "Follow the map one stop at a time: past sofa island, around the table rocks, across the kitchen sea.",
+        "Find the X, dig for the chest and open it together.",
+        "Share out the treasure. Then hide it again so {n} can draw the map for you."
+      ],
+      "lines": [
+        "Ahoy, captain! Which way does the map say?",
+        "Land ahoy! Is that sofa island?",
+        "X marks the spot… dig, dig, dig!"
+      ],
+      "bigger": "Hide a clue at each stop (a picture of the next place), or add directions and counting: “Five steps forward, then turn left.”",
+      "builds": [
+        "Reading a simple map",
+        "Following directions",
+        "Teamwork"
+      ]
+    }
+  ]
+}

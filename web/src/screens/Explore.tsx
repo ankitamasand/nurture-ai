@@ -4,10 +4,12 @@ import { BookSheet } from '../components/BookSheet'
 import { Illustration } from '../components/Illustration'
 import { ACTIVITIES, ACTIVITY_CATEGORIES, BOOK_THEMES, BOOKS, GUIDES, MILESTONES, type Book, type BookTheme } from '../lib/content'
 import { capitalise, displayName } from '../lib/format'
+import { PLAY_THEMES, PRETEND_GAMES, PRETEND_INTRO, type PlayTheme } from '../lib/pretend'
 import { useStore } from '../lib/useStore'
 
 const TABS = [
   ['activities', 'Activities'],
+  ['pretend', 'Pretend'],
   ['guides', 'Guides'],
   ['books', 'Books'],
   ['milestones', 'Milestones'],
@@ -53,6 +55,40 @@ function Activities() {
         ))}
       </div>
     </>
+  )
+}
+
+function Pretend() {
+  const { state } = useStore()
+  return (
+    <div className="mt-4 flex flex-col gap-5">
+      <div className="rounded-[22px] bg-hero p-4">
+        <p className="text-[17px] font-black">{PRETEND_INTRO.title}</p>
+        <p className="mt-1.5 text-[14px] leading-relaxed text-muted2">{PRETEND_INTRO.text}</p>
+      </div>
+      {(Object.keys(PLAY_THEMES) as PlayTheme[]).map((theme) => (
+        <section key={theme}>
+          <h2 className="text-[17px] font-black">{PLAY_THEMES[theme].label}</h2>
+          <p className="text-[13px] text-muted">{PLAY_THEMES[theme].sub}</p>
+          <div className="mt-2.5 grid grid-cols-2 gap-3">
+            {PRETEND_GAMES.filter((g) => g.theme === theme).map((g) => (
+              <Link key={g.id} to={`/play/${g.id}`} className="flex flex-col overflow-hidden rounded-[20px] bg-card shadow-card">
+                <span className={`relative flex h-[110px] items-center justify-center ${PLAY_THEMES[theme].tint}`}>
+                  <Illustration name={g.id} className="h-[110px] w-40" />
+                  {state.doneActivities.includes(g.id) && (
+                    <span className="absolute right-2 top-2 rounded-full bg-[#2E8A5F] px-2.5 py-1 text-[11px] font-black text-white">Done</span>
+                  )}
+                </span>
+                <span className="flex flex-col gap-0.5 px-3 pb-3 pt-2.5">
+                  <span className="text-[15px] font-black leading-tight">{g.title}</span>
+                  <span className="text-xs leading-snug text-muted">{g.mins} min · Ages {g.ages}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
   )
 }
 
@@ -194,16 +230,17 @@ export function Explore() {
       <div className="mt-3.5 h-[120px] shrink-0 overflow-hidden rounded-[22px] bg-t4">
         <Illustration name="explore" className="h-[120px] w-full" />
       </div>
-      <nav aria-label="Explore sections" className="mt-4 grid grid-cols-4 gap-1 rounded-[18px] bg-card p-1">
+      <nav aria-label="Explore sections" className="mt-4 grid grid-cols-5 gap-1 rounded-[18px] bg-card p-1">
         {TABS.map(([key, label]) => (
           <NavLink key={key} to={`/explore/${key}`} replace
-            className={() => `grid h-10 place-items-center rounded-[14px] text-[13px] ${current === key ? 'bg-brand font-black text-white' : 'font-extrabold text-muted'}`}
+            className={() => `grid h-10 place-items-center rounded-[14px] text-[12.5px] ${current === key ? 'bg-brand font-black text-white' : 'font-extrabold text-muted'}`}
             aria-current={current === key ? 'page' : undefined}>
             {label}
           </NavLink>
         ))}
       </nav>
       {current === 'activities' && <Activities />}
+      {current === 'pretend' && <Pretend />}
       {current === 'guides' && <Guides />}
       {current === 'books' && <Books />}
       {current === 'milestones' && <Milestones />}
