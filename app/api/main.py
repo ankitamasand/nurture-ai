@@ -87,6 +87,8 @@ def chat(request: ChatRequest):
                 "safety_reason": "",
                 "safety_text": "",
                 "activities": [],  # reset each turn: the checkpointer would otherwise carry the last turn's picks
+                "retry_feedback": "",  # same reason: a retry count must not leak into the next question
+                "retries": 0,
             },
             config,
         )

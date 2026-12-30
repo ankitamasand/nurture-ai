@@ -37,7 +37,10 @@ def validate_citations(answer: str, sources: list[dict]):
         "valid_citations": sorted(cited_ids & valid_source_ids),
     }
 def _numbers(text: str) -> set:
-    return set(NUMBER.findall(text)) | {w.lower() for w in NUMBER_WORD.findall(text)}
+    words = {m.group(1).lower() for m in NUMBER_WORD.finditer(text)
+             # "One day, a dragon..." is a story opening, not a claim about one day
+             if not (m.group(1).lower() == "one" and re.match(r"\s+day\b", text[m.end():]))}
+    return set(NUMBER.findall(text)) | words
 
 def check_answer(parts: dict, sources: list[dict], child_age: str = "", activities: list[dict] = ()) -> dict:
     """Drop any point that breaks a rule. A number must appear in a source the point cites,
@@ -49,7 +52,10 @@ def check_answer(parts: dict, sources: list[dict], child_age: str = "", activiti
     points, dropped = [], []
 
     for point in parts.get("points") or []:
-        text = re.sub(r"\[S\d+\]", "", point.get("text", "")).strip()
+        text = re.sub(r"\[S\d+\]", "", point.get("text", ""))
+        # Source labels the model wrote as plain words ("try S5's game", "from S2"): the chips show sources
+        text = re.sub(r"\b(?:from |in |see )?S\d+(?:'s)?\b\s?", "", text)
+        text = re.sub(r"\s{2,}", " ", text).strip()
         ids = [sid for sid in dict.fromkeys(point.get("source_ids") or []) if sid in by_id]
         if not text:
             continue

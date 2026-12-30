@@ -1,0 +1,55 @@
+[
+  {
+    "kind": "author",
+    "query": "Julia Donaldson",
+    "note": "She reads all of them. Too many to review one by one: rank and pick the picture books"
+  },
+  {
+    "kind": "series",
+    "query": "What the Ladybird Heard",
+    "author": "Julia Donaldson",
+    "note": "The full series"
+  },
+  {
+    "kind": "title",
+    "query": "Sharing a Shell",
+    "author": "Julia Donaldson"
+  },
+  {
+    "kind": "title",
+    "query": "The Gruffalo",
+    "author": "Julia Donaldson"
+  },
+  {
+    "kind": "title",
+    "query": "The Magic Paintbrush",
+    "author": "Julia Donaldson"
+  },
+  {
+    "kind": "title",
+    "query": "The Cherry Tree",
+    "author": null,
+    "note": "Author unknown: 183 matches, none clearly a picture book. Ask for the author or a cover photo"
+  },
+  {
+    "kind": "series",
+    "query": "Elephant & Piggie",
+    "author": "Mo Willems"
+  },
+  {
+    "kind": "series",
+    "query": "Fairytale Hairdresser",
+    "author": "Abie Longstaff"
+  },
+  {
+    "kind": "series",
+    "query": "Paddington",
+    "author": "Michael Bond",
+    "note": "The picture-book editions, not the chapter books for older children"
+  },
+  {
+    "kind": "title",
+    "query": "The Enormous Crocodile",
+    "author": "Roald Dahl"
+  }
+]

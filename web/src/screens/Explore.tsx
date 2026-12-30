@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate, useParams } from 'react-router'
 import { BookSheet } from '../components/BookSheet'
+import { BookCover } from '../components/BookCover'
 import { Illustration } from '../components/Illustration'
 import { ACTIVITIES, ACTIVITY_CATEGORIES, BOOK_THEMES, BOOKS, GUIDES, MILESTONES, type Book, type BookTheme } from '../lib/content'
 import { capitalise, displayName } from '../lib/format'
@@ -124,15 +125,17 @@ function Books() {
   const [open, setOpen] = useState<Book | null>(null)
   const age = child?.age ?? 3
   const shown = BOOKS.filter((b) => theme === 'all' || b.theme === theme)
+  // Only themes the shelf actually has, so no chip leads to an empty list
+  const themes = (Object.keys(BOOK_THEMES) as BookTheme[]).filter((t) => BOOKS.some((b) => b.theme === t))
   return (
     <>
-      <Chips options={[['all', 'All'], ...(Object.entries(BOOK_THEMES) as [BookTheme, string][])]} value={theme} onChange={setTheme} />
+      <Chips options={[['all', 'All'], ...themes.map((t) => [t, BOOK_THEMES[t]] as [BookTheme, string])]} value={theme} onChange={setTheme} />
       <div className="mt-3.5 grid grid-cols-2 gap-3.5">
         {shown.map((b) => (
           <button key={b.id} onClick={() => setOpen(b)} className="flex flex-col gap-2 text-left">
             <span className="flex h-[190px] flex-col justify-between rounded-[6px_16px_16px_6px] py-2.5 pl-4 pr-2.5 shadow-[inset_6px_0_0_rgba(0,0,0,0.12),0_6px_14px_var(--shadow)]"
               style={{ background: b.cover }}>
-              <Illustration name={`b_${b.id}`} className="h-[104px] w-[116px] self-center" />
+              <BookCover book={b} className="h-[120px] w-[116px] self-center rounded-[3px]" />
               <span className="text-[15px] font-black leading-tight text-white">{b.title}</span>
             </span>
             <span className="flex flex-col gap-0.5">

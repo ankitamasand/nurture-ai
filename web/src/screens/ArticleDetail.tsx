@@ -41,9 +41,9 @@ function BlockView({ block }: { block: Block }) {
       return <blockquote className="border-l-4 border-line pl-3 text-[16px] italic leading-relaxed"><Inline text={block.text} /></blockquote>
     case 'illo':
       return (
-        <figure className="flex flex-col items-center gap-2 rounded-[20px] bg-card p-3">
-          <Illustration name={block.name} className="h-[150px] w-[200px]" />
-          <figcaption className="text-center text-[13px] leading-snug text-muted">{block.caption}</figcaption>
+        <figure className="my-1 flex flex-col overflow-hidden rounded-[20px] bg-card shadow-card">
+          <Illustration name={block.name} className="block h-auto max-h-[230px] w-full" />
+          <figcaption className="px-4 py-3 text-center text-[14px] leading-snug text-muted">{block.caption}</figcaption>
         </figure>
       )
   }

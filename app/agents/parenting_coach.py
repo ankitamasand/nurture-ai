@@ -40,7 +40,7 @@ class CoachAnswer(BaseModel):
         )
     )
     points: list[AnswerPoint] = Field(
-        description="2-5 practical suggestions. Cite a source only when it truly fits; otherwise leave source_ids empty."
+        description="Exactly 3 practical suggestions. Cite a source only when it truly fits; otherwise leave source_ids empty."
     )
     # Required, no default: with a default the 4B model skips the field every time
     follow_ups: list[str] = Field(
@@ -76,6 +76,8 @@ class ParentingState(TypedDict):
     safety_reason: str
     safety_text: str
     activities: list[dict] # filled by the use_tools node, [] when no tool ran
+    retry_feedback: str  # why the guardrail rejected the last draft; "" when there's nothing to fix
+    retries: int  # coach retries used this turn (at most MAX_RETRIES)
 
 
 class StandaloneQuestion(BaseModel):
@@ -213,14 +215,27 @@ def validate_response(state: ParentingState):
         for text, reason in result["dropped"]:
             print(f"[Guardrail] dropped ({reason}): {text}")
         parts = result["parts"]
+        if not parts["points"] and state.get("retries", 0) < MAX_RETRIES:
+            # Every point failed: send the coach back once with the reasons, instead of giving up.
+            # No "messages" here: a rejected draft must never enter the conversation history.
+            reasons = "; ".join(sorted({reason for _, reason in result["dropped"]}))
+            print(f"[Guardrail] every point dropped, asking the coach again ({reasons})")
+            return {
+                "retries": state.get("retries", 0) + 1,
+                "retry_feedback": (
+                    f"Your previous answer was removed ({reasons}). Write it again without clock times, "
+                    "durations or other numbers unless a source you cite states them."
+                ),
+            }
         if not parts["points"]:
-            parts["limits"] = FALLBACK_LIMITS  # every point failed a check: say so honestly
+            parts["limits"] = FALLBACK_LIMITS  # every point failed a check, even after a retry: say so honestly
         answer = render_markdown(parts)
         return {
             "answer_parts": parts,
             "answer": answer,
             "sources": result["sources"],  # only sources a kept point actually used
             "messages": [AIMessage(answer)],
+            "retry_feedback": "",
         }
 
     result = validate_citations(state["answer"], state["sources"])  # free-text fallback
@@ -228,7 +243,16 @@ def validate_response(state: ParentingState):
         "answer": result["answer"],
         "sources": result["sources"],
         "messages": [AIMessage(result["answer"])],
+        "retry_feedback": "",
     }
+
+
+MAX_RETRIES = 1  # each retry is another full coach call: one is worth it, more rarely help
+
+
+def after_validate(state: ParentingState) -> str:
+    """validate_response sets retry_feedback only when it wants another attempt."""
+    return "retry" if state.get("retry_feedback") else "done"
 
 
 CONDENSE_PROMPT = """
@@ -308,13 +332,12 @@ NEVER
 If the question touches health, safety or development, suggest talking to a pediatrician.
 
 FIELDS
-- intro: one short sentence, written fresh from the parent's own words.
-  If the parent describes a struggle, it is required: name their situation with their details
-  and say it's hard, without guessing feelings they didn't mention.
-  If they ask something practical, frame the answer in one plain sentence about their child's age
-  or their question. Leave it empty only if nothing natural fits.
+- intro: one short sentence. Start with the child or the situation, not with "You".
+  Don't restate the question: add something the parent didn't say.
+  If the parent describes a struggle, it is required: say it's hard, without guessing feelings they didn't mention.
+  If they ask something practical, frame the answer in one plain sentence about their child's age.
   Never start with "It's common" or "It sounds like". Never greet or mention Nurture or the sources.
-- points: each one is a concrete thing to do. Never put the intro sentence or reassurance in points.
+- points: exactly 3. Each one is a concrete thing to do. Never put the intro sentence or reassurance in points.
   If the parent asks how to do one of the listed activities, use that activity's steps.
 - follow_ups: always 2 short questions this parent might ask next about the same situation,
   in their voice, under 70 characters each.
@@ -364,6 +387,8 @@ def generate_parenting_response(state: ParentingState):
         else ""
     )
     question = state["search_query"] or state["question"]  # the standalone version
+    # Set only on a retry, after the guardrail rejected every point of the first draft
+    feedback = f"\n\nIMPORTANT: {state['retry_feedback']}" if state.get("retry_feedback") else ""
     # Activities the tool picked. The steps come from the curated file, so "how do I play X?"
     # is answered with our steps instead of a game the model makes up.
     picked = [ACTIVITY_BY_ID[a["id"]] for a in state.get("activities") or [] if a["id"] in ACTIVITY_BY_ID]
@@ -385,6 +410,7 @@ def generate_parenting_response(state: ParentingState):
             f"Parent's question: {question}\n\n"
             f"<sources>\n{state['context']}\n</sources>"
             f"{activities_block}"
+            f"{feedback}"
         )
     )
 
@@ -447,7 +473,7 @@ builder.add_conditional_edges(
 builder.add_edge("retrieve_knowledge", "use_tools")
 builder.add_edge("use_tools", "parenting_coach")
 builder.add_edge("parenting_coach", "validate_response")
-builder.add_edge("validate_response", END)
+builder.add_conditional_edges("validate_response", after_validate, {"retry": "parenting_coach", "done": END})
 builder.add_edge("professional_support", END)
 builder.add_edge("emergency", END)
 

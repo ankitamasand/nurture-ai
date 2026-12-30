@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, type ReactNode } from 'react'
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router'
 import { TabBar } from './components/TabBar'
 import { useStore } from './lib/useStore'
@@ -14,6 +14,11 @@ import { Home } from './screens/Home'
 import { Profile } from './screens/Profile'
 import { Thread } from './screens/Thread'
 import { Welcome } from './screens/Welcome'
+
+// Dev-only tool for approving books onto the shelf; not part of the production bundle
+const BookReview = import.meta.env.DEV
+  ? lazy(() => import('./screens/BookReview').then((m) => ({ default: m.BookReview })))
+  : null
 
 function Column({ children }: { children: ReactNode }) {
   return <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-bg sm:shadow-[0_0_60px_rgba(42,37,71,0.12)]">{children}</div>
@@ -40,7 +45,12 @@ function ScrollToTop() {
 
 export default function App() {
   const { state } = useStore()
+  const { pathname } = useLocation()
   const ready = state.onboarded && state.children.length > 0
+
+  if (BookReview && pathname === '/review/books') {
+    return <Suspense fallback={null}><BookReview /></Suspense>
+  }
 
   if (!ready) {
     return (

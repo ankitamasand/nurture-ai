@@ -33,9 +33,7 @@ export function Blogs() {
       <div className="mt-4 flex flex-col gap-3">
         {list.map((a) => (
           <Link key={a.slug} to={`/blogs/${a.slug}`} className="flex flex-col overflow-hidden rounded-[22px] bg-card shadow-card">
-            <span className="flex h-[150px] items-center justify-center overflow-hidden bg-t4">
-              <Illustration name={a.illustration} className="h-[150px] w-auto" />
-            </span>
+            <Illustration name={a.illustration} className="block h-auto w-full" />
             <span className="flex flex-col gap-1.5 px-4 pb-4 pt-3.5">
               <span className="text-[17px] font-black leading-snug">{a.title}</span>
               <span className="text-[14px] leading-snug text-muted">{a.summary}</span>

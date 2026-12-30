@@ -3,6 +3,7 @@
 // Activities and sources are JSON in /content/curated, so the backend's agent tools read the same data.
 
 import activitiesData from '../../../content/curated/activities.json'
+import booksData from '../../../content/curated/books.json'
 import sourcesData from '../../../content/curated/sources.json'
 import { capitalise } from './format'
 
@@ -150,7 +151,7 @@ export const GUIDES: Guide[] = [
 
 // ---------- Books ----------
 
-export type BookTheme = 'feelings' | 'bedtime' | 'changes' | 'confidence' | 'potty'
+export type BookTheme = 'feelings' | 'bedtime' | 'changes' | 'confidence' | 'potty' | 'friendship' | 'animals' | 'funny' | 'rhyme' | 'fairytales'
 
 export const BOOK_THEMES: Record<BookTheme, string> = {
   feelings: 'Feelings',
@@ -158,6 +159,11 @@ export const BOOK_THEMES: Record<BookTheme, string> = {
   changes: 'Big changes',
   confidence: 'Confidence',
   potty: 'Potty',
+  friendship: 'Friendship',
+  animals: 'Animals',
+  funny: 'Funny',
+  rhyme: 'Rhymes',
+  fairytales: 'Fairy tales',
 }
 
 export interface Book {
@@ -169,9 +175,14 @@ export interface Book {
   cover: string
   why: string
   topics: TopicKey[]
+  /** Open Library cover image (books.json only); the older list uses drawn illustrations */
+  coverUrl?: string
+  /** What a real child loves about it, in the parent's words */
+  familyNote?: string
 }
 
-export const BOOKS: Book[] = [
+// The first, hand-written shelf. Shown until content/curated/books.json has approved books
+const LEGACY_BOOKS: Book[] = [
   { id: 'colormonster', title: 'The Color Monster', author: 'Anna Llenas', theme: 'feelings', ages: [2, 6], cover: '#C98A12', topics: ['feelings'], why: 'A monster whose feelings are all mixed up sorts them out by colour. A gentle way to start naming emotions together.' },
   { id: 'bombaloo', title: 'Sometimes I’m Bombaloo', author: 'Rachel Vail', theme: 'feelings', ages: [3, 6], cover: '#C2452F', topics: ['tantrum'], why: 'Katie loses her temper and turns into “Bombaloo”. Shows that big anger is normal, and that it passes.' },
   { id: 'llama', title: 'Llama Llama Red Pajama', author: 'Anna Dewdney', theme: 'bedtime', ages: [2, 5], cover: '#B5334F', topics: ['sleep'], why: 'Baby Llama panics when Mama leaves the room at bedtime, and learns she is always close by.' },
@@ -182,13 +193,51 @@ export const BOOKS: Book[] = [
   { id: 'poops', title: 'Everyone Poops', author: 'Taro Gomi', theme: 'potty', ages: [2, 4], cover: '#2F7FA5', topics: ['potty'], why: 'A matter-of-fact picture book that makes the potty feel ordinary rather than scary.' },
 ]
 
-export const BOOK_THEME_TOPIC: Record<BookTheme, TopicKey> = {
+export const BOOK_THEME_TOPIC: Partial<Record<BookTheme, TopicKey>> = {
   feelings: 'feelings',
   bedtime: 'sleep',
   changes: 'listening',
   confidence: 'feelings',
   potty: 'potty',
+  friendship: 'feelings',
 }
+
+/** One entry of content/curated/books.json: looked up in Open Library, approved by a person */
+interface CuratedBook {
+  id: string
+  title: string
+  authors: string[]
+  year?: number
+  olid: string
+  isbn?: string
+  cover_id?: number
+  series?: string
+  themes: BookTheme[]
+  ages: [number, number]
+  topics: TopicKey[]
+  why: string
+  family_note?: string
+}
+
+const SPINES = ['#C98A12', '#C2452F', '#2A7D56', '#4459BD', '#6E4FBF', '#C2622A', '#2F7FA5', '#B5334F']
+
+function toBook(b: CuratedBook, i: number): Book {
+  return {
+    id: b.id,
+    title: b.title,
+    author: b.authors.join(' & '),
+    theme: b.themes[0] ?? 'funny',
+    ages: b.ages,
+    cover: SPINES[i % SPINES.length], // shown behind the cover image, and when there's no image
+    why: b.why,
+    topics: b.topics,
+    coverUrl: b.cover_id ? `https://covers.openlibrary.org/b/id/${b.cover_id}-M.jpg` : undefined,
+    familyNote: b.family_note,
+  }
+}
+
+const curatedBooks = booksData as CuratedBook[]
+export const BOOKS: Book[] = curatedBooks.length ? curatedBooks.map(toBook) : LEGACY_BOOKS
 
 // ---------- Milestones (CDC "Learn the Signs. Act Early.", by 3 years) ----------
 

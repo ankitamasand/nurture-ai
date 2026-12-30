@@ -33,9 +33,11 @@ export function AnswerCard({ response, topic, feedback, onFeedback, onOpenSource
   // Activities the coach's tool picked; unknown ids (e.g. an older app build) are skipped
   const picked = (response.activity_ids ?? []).map((id) => ACTIVITIES.find((a) => a.id === id)).filter((a) => a !== undefined)
   // Replies with activity_ids (even an empty list) come from the coach's tool, which decides whether
-  // activities fit. The keyword topic guess is only for older saved replies from before the tool
-  const activity = response.activity_ids === undefined && topic ? ACTIVITIES.find((a) => a.topics.includes(topic)) : undefined
-  const book = topic ? BOOKS.find((b) => b.topics.includes(topic)) : undefined
+  // activities fit. The keyword topic guess is only for older saved replies from before the tool.
+  // Books follow the same rule until they have their own tool: a keyword match is too loose
+  const legacy = response.activity_ids === undefined
+  const activity = legacy && topic ? ACTIVITIES.find((a) => a.topics.includes(topic)) : undefined
+  const book = legacy && topic ? BOOKS.find((b) => b.topics.includes(topic)) : undefined
 
   return (
     <div className="animate-rise flex flex-col gap-3 rounded-[22px_22px_22px_6px] bg-card p-4 shadow-card">

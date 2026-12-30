@@ -27,3 +27,32 @@ Text may contain `{n}` for the child's name. Replace it with the name, or with "
 ## `sources.json`
 
 The pages the activities cite, keyed by `src`. `registry_id` is the same page's id in `app/knowledge/source_registry.py`, so a citation from an activity and one from retrieval point to the same page. NHS entries include the `attribution` text that the Open Government Licence requires.
+
+## `book_seeds.json`
+
+The input to the book pipeline: books a real family reads, as typed by the parent. Not shown anywhere. `kind` is `title` (one book), `series` (every book in it) or `author` (rank their books and review the best). `author` and `note` help the lookup when a title is ambiguous.
+
+## `books.json`
+
+Approved books only: every entry was looked up in Open Library and approved by a person. Starts empty.
+
+How books get here:
+
+1. `book_seeds.json` lists the family's books (authors, series, titles).
+2. `python -m app.books.lookup` finds them in Open Library → `data/book_candidates.json`.
+3. `python -m app.books.classify` drafts themes and a one-line summary with the local LLM → `data/book_classified.json`. Ages and topics from the model are not trusted: ages come from page count, topics start empty.
+4. With the web dev server running, open `http://localhost:5173/review/books`: approve, edit or reject each draft, then **Save**. Only approved books are written here.
+
+| Field | Meaning |
+|---|---|
+| `id` | Stable slug, e.g. `gruffalo` |
+| `title`, `authors`, `year` | From the Open Library record, never written by the LLM |
+| `olid` | Open Library work id, e.g. `/works/OL...W` |
+| `isbn` | One ISBN for the edition we link to |
+| `cover_id` | Open Library cover id: the image is `https://covers.openlibrary.org/b/id/<cover_id>-M.jpg` (linked, not copied) |
+| `series` | Optional, e.g. `Elephant & Piggie` |
+| `themes` | e.g. `feelings`, `bedtime`, `friendship`, `animals`, `funny`, `rhyme`, `fairytales` |
+| `ages` | `[min, max]`, e.g. `[2, 6]` |
+| `topics` | Coach topics this book helps with: `tantrum`, `feelings`, `sleep`, `eating`, `potty`, `listening` |
+| `why` | One line on why a parent would read it. Drafted by the LLM, checked by a person |
+| `family_note` | Optional: what a real child loves about it, in the parent's words |
