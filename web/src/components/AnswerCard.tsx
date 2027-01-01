@@ -4,6 +4,7 @@ import type { ChatResponse, Source } from '../api/client'
 import { ACTIVITIES, ACTIVITY_CATEGORIES, BOOKS, TOPICS, type Book, type TopicKey } from '../lib/content'
 import { parseAnswer, shortPublisher, toParsed } from '../lib/parseAnswer'
 import type { Feedback } from '../lib/store'
+import { BookCover } from './BookCover'
 import { Icon } from './Icon'
 import { Illustration } from './Illustration'
 import { SourceChip } from './SourceChip'
@@ -36,6 +37,8 @@ export function AnswerCard({ response, topic, feedback, onFeedback, onOpenSource
   // activities fit. The keyword topic guess is only for older saved replies from before the tool.
   // Books follow the same rule until they have their own tool: a keyword match is too loose
   const legacy = response.activity_ids === undefined
+  // Books the recommend_books tool picked, from the curated shelf (books.json)
+  const pickedBooks = (response.book_ids ?? []).map((id) => BOOKS.find((b) => b.id === id)).filter((b) => b !== undefined)
   const activity = legacy && topic ? ACTIVITIES.find((a) => a.topics.includes(topic)) : undefined
   const book = legacy && topic ? BOOKS.find((b) => b.topics.includes(topic)) : undefined
 
@@ -105,6 +108,24 @@ export function AnswerCard({ response, topic, feedback, onFeedback, onOpenSource
         </div>
       )}
 
+      {pickedBooks.length > 0 && (
+        <div className="flex flex-col gap-2">
+          <p className="text-xs font-black uppercase tracking-wider text-muted">Books to read together</p>
+          {pickedBooks.map((b) => (
+            <button key={b.id} onClick={() => onOpenBook(b)} className="flex items-center gap-3 rounded-2xl bg-soft p-2 pr-3 text-left">
+              <span className="grid h-[68px] w-[52px] shrink-0 place-items-center rounded-[3px_8px_8px_3px]" style={{ background: b.cover }}>
+                <BookCover book={b} className="h-[62px] w-[46px] rounded-[2px]" />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="text-[15px] font-black leading-snug">{b.title}</span>
+                <span className="text-xs font-extrabold text-muted">by {b.author} · ages {b.ages[0]}–{b.ages[1]}</span>
+              </span>
+              <Icon name="chevronRight" size={18} className="shrink-0 text-muted" />
+            </button>
+          ))}
+        </div>
+      )}
+
       {showRelated && (activity || book) && (
         <div className="flex flex-col gap-2 pt-1">
           <p className="text-xs font-black uppercase tracking-wider text-muted">Also helpful</p>
@@ -119,7 +140,7 @@ export function AnswerCard({ response, topic, feedback, onFeedback, onOpenSource
           {book && (
             <button onClick={() => onOpenBook(book)} className="flex min-h-[52px] items-center gap-2.5 rounded-2xl bg-soft px-3 py-2 text-left">
               <span className="mx-2.5 grid h-[46px] w-10 shrink-0 place-items-center rounded-[3px_8px_8px_3px]" style={{ background: book.cover }}>
-                <Illustration name={`b_${book.id}`} className="h-8 w-9" />
+                <BookCover book={book} className="h-[42px] w-8 rounded-[2px]" />
               </span>
               <span className="flex flex-col"><span className="text-xs font-extrabold text-muted">Book · by {book.author}</span><span className="text-sm font-black">{book.title}</span></span>
             </button>

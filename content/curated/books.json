@@ -10,14 +10,16 @@
     "isbn": "9781855968318",
     "cover_id": 8561698,
     "themes": [
-      "animals"
+      "animals",
+      "funny",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A mouse explores the forest to find a creature called the Gruffalo, which is a large, scary monster that the mouse must outsmart to survive."
+    "why": "A clever mouse scares off a fox, an owl and a snake with tales of a terrible Gruffalo, then meets a real one and has to think fast."
   },
   {
     "id": "the-gruffalos-child",
@@ -30,14 +32,15 @@
     "isbn": "9781447236986",
     "cover_id": 575575,
     "themes": [
-      "animals"
+      "animals",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A mouse named the Gruffalo's child goes out to find the Big Bad Mouse she has heard so much about. The story follows her journey to find the mouse, encountering various animals along the way."
+    "why": "The Gruffalo's Child ignores her dad's warning and goes into the deep dark wood to find the Big Bad Mouse, who turns out to be a clever little mouse."
   },
   {
     "id": "room-on-the-broom",
@@ -51,16 +54,16 @@
     "isbn": "0230768660",
     "cover_id": 10839950,
     "themes": [
-      "animals",
       "friendship",
-      "funny"
+      "animals",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A witch and her cat are flying on a broomstick when they lose their hat, bow, and wand. Three animals find the items and offer to help the witch, but they need a ride on the broomstick. The story ends"
+    "why": "A kind witch makes room on her broom for every animal who finds something she dropped, and together they save her from a hungry dragon."
   },
   {
     "id": "the-snail-and-the-whale",
@@ -74,7 +77,8 @@
     "cover_id": 575537,
     "themes": [
       "animals",
-      "friendship"
+      "friendship",
+      "rhyme"
     ],
     "ages": [
       2,
@@ -94,15 +98,15 @@
     "isbn": "9789655171228",
     "cover_id": 6563275,
     "themes": [
-      "animals",
-      "changes"
+      "friendship",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "George the giant buys new clothes but gives them away to animals in need."
+    "why": "George the giant finally buys smart new clothes, then gives them away piece by piece to animals who need them more."
   },
   {
     "id": "a-squash-and-a-squeeze",
@@ -117,15 +121,16 @@
     "isbn": "9783407795571",
     "cover_id": 754212,
     "themes": [
+      "funny",
       "animals",
-      "fairytales"
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "An old lady and her animals help her to realize her house is bigger than she thought."
+    "why": "An old lady thinks her house is too small, so a wise old man has her bring in all her animals; once they leave, it feels huge."
   },
   {
     "id": "stick-man",
@@ -139,15 +144,15 @@
     "isbn": "9781407181134",
     "cover_id": 8761751,
     "themes": [
-      "fairytales",
-      "animals"
+      "rhyme",
+      "changes"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "Stick Man is a character who gets moved around by different people and objects, ending up far from his family tree. He is eventually saved by Santa Claus who ensures he and his family have a joyful圣诞节"
+    "why": "Stick Man is carried further and further from his family tree, and gets home for Christmas with a little help from Santa."
   },
   {
     "id": "what-the-ladybird-heard",
@@ -160,14 +165,16 @@
     "isbn": "9781845029579",
     "cover_id": 9610079,
     "themes": [
-      "animals"
+      "animals",
+      "funny",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A ladybug helps stop a group of robbers from stealing a cow by listening to animal sounds."
+    "why": "A tiny ladybird hears two robbers plotting to steal the farmer's prize cow, and helps the farm animals trick them."
   },
   {
     "id": "charlie-cooks-favourite-book",
@@ -180,14 +187,15 @@
     "isbn": "1447276787",
     "cover_id": 575603,
     "themes": [
-      "animals"
+      "rhyme",
+      "funny"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A circular tale where each character reads about the next, starting and ending with Charlie Cook."
+    "why": "Charlie Cook reads a book about a pirate, who reads about someone else, and so on, in a circle of stories that ends back with Charlie."
   },
   {
     "id": "the-highway-rat",
@@ -201,14 +209,15 @@
     "cover_id": 8769190,
     "themes": [
       "animals",
-      "rhyme"
+      "rhyme",
+      "funny"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A rat steals food from travelers, including a rabbit's clover and a spider's flies, and is introduced to a clever duck who helps him."
+    "why": "A greedy rat rides along the highway stealing every traveller's food, until a clever duck tricks him."
   },
   {
     "id": "superworm",
@@ -243,14 +252,15 @@
     "cover_id": 9392274,
     "themes": [
       "animals",
-      "funny"
+      "funny",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "Two robbers, Hefty Hugh and Lanky Len, steal eggs from a fat red hen and plan to rob her. They are outsmarted by a ladybird."
+    "why": "Robbers Hefty Hugh and Lanky Len are back to steal the fat red hen, but they haven't counted on one tiny, very quiet ladybird."
   },
   {
     "id": "sharing-a-shell",
@@ -264,14 +274,17 @@
     "cover_id": 1751251,
     "themes": [
       "friendship",
-      "confidence"
+      "feelings",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
-    "topics": [],
-    "why": "A tiny hermit crab initially refuses to share his shell but learns to share it with other crabs when he realizes he needs their help."
+    "topics": [
+      "feelings"
+    ],
+    "why": "A little hermit crab doesn't want to share his new shell with an anemone and a bristleworm, until he finds friends make it a better home."
   },
   {
     "id": "tiddler",
@@ -284,14 +297,15 @@
     "isbn": "9789944880879",
     "cover_id": 10550899,
     "themes": [
-      "animals"
+      "animals",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A rhyming story about a small fish named Tiddler who goes on a journey to find his home. The book is designed to be read aloud with interactive elements."
+    "why": "Tiddler is a small fish who always tells tall tales about why he's late, until one day his own story helps him find his way home."
   },
   {
     "id": "foxs-socks",
@@ -305,14 +319,15 @@
     "isbn": "9781560213796",
     "cover_id": 13257818,
     "themes": [
-      "animals"
+      "animals",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A rhyming story about a fox who loses his socks and tries to find them, with a playful and simple plot that is engaging for young children."
+    "why": "Fox has lost his socks: lift the flaps around his house to help him find them."
   },
   {
     "id": "a-gold-star-for-zog",
@@ -325,16 +340,16 @@
     "isbn": "9781407130019",
     "cover_id": 8107632,
     "themes": [
-      "animals",
       "friendship",
-      "funny"
+      "confidence",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "Zog is a dragon who learns skills at a school and helps a little girl with her dreams, leading to friendship and new adventures."
+    "why": "Zog is the keenest dragon at dragon school but keeps crashing, and each year a kind girl patches him up until he helps her dream come true."
   },
   {
     "id": "tyrannosaurus-drip",
@@ -348,14 +363,15 @@
     "cover_id": 13257873,
     "themes": [
       "animals",
-      "funny"
+      "funny",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A rhyming story about a T. rex who gets frustrated with his own size and tries to be like a smaller dinosaur, but ends up having a tantrum and realizing he's okay as he is."
+    "why": "A little plant-eating dinosaur hatches in a T. rex nest, and ends up outwitting his big fierce family."
   },
   {
     "id": "tabby-mctat-the-musical-cat",
@@ -389,14 +405,16 @@
     "isbn": "6053328650",
     "cover_id": 12390435,
     "themes": [
-      "fairytales"
+      "fairytales",
+      "confidence",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A princess meets a wizard who helps her solve a problem with her family."
+    "why": "When a wizard captures Princess Eliza on her birthday, she has to use her wits and some fairy magic to escape."
   },
   {
     "id": "rabbits-nap",
@@ -409,14 +427,15 @@
     "isbn": "8426143784",
     "cover_id": 10550295,
     "themes": [
-      "rhyme"
+      "animals",
+      "funny"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A rhyming story about a rabbit taking a nap and the adventures that follow."
+    "why": "Rabbit just wants a nap, but his noisy friends keep waking him: lift the flaps to see who's there."
   },
   {
     "id": "one-ted-falls-out-bed",
@@ -430,15 +449,17 @@
     "isbn": "9781509878925",
     "cover_id": 10551164,
     "themes": [
-      "animals",
-      "bedtime"
+      "bedtime",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
-    "topics": [],
-    "why": "A teddy bear falls out of bed and goes on an adventure before returning to his bed."
+    "topics": [
+      "sleep"
+    ],
+    "why": "When a teddy falls out of bed, he has a busy night of play before finally getting back where he started."
   },
   {
     "id": "sugarlump-and-the-unicorn",
@@ -451,15 +472,15 @@
     "isbn": "9781509863679",
     "cover_id": 10549853,
     "themes": [
-      "animals",
-      "funny"
+      "fairytales",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A picture book about a unicorn who wishes for a merry-go-round horse and a rocking horse, leading to a playful adventure with toy horses."
+    "why": "A rocking horse wishes it could be a real horse, and a unicorn's well-meant magic takes it on a long way round back home."
   },
   {
     "id": "zog-and-the-flying-doctors",
@@ -472,14 +493,16 @@
     "isbn": "9780702303968",
     "cover_id": 11288594,
     "themes": [
-      "fairytales"
+      "fairytales",
+      "confidence",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "Zog the dragon, Princess Pearl, and Sir Gadabout form a team of flying doctors who treat the kingdoms subjects. Princess Pearl's uncle, the king, initially disapproves of her and locks her in the cast"
+    "why": "Zog, Princess Pearl and Sir Gadabout fly around as doctors, and when the king falls ill, only Pearl and her friends can cure him."
   },
   {
     "id": "singing-mermaid",
@@ -492,14 +515,16 @@
     "isbn": "1447284631",
     "cover_id": 10124793,
     "themes": [
-      "fairytales"
+      "fairytales",
+      "friendship",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A rhyming picture book about a mermaid who sings to help her friends find their way home."
+    "why": "A mermaid is tricked into leaving her rock to sing in a circus, and her seal friend helps her get back to the sea."
   },
   {
     "id": "night-monkey-day-monkey",
@@ -512,15 +537,15 @@
     "isbn": "9786053411161",
     "cover_id": 10549573,
     "themes": [
-      "animals",
-      "friendship"
+      "friendship",
+      "animals"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "Two monkeys, one active during the day and one at night, share a friendship despite their different schedules."
+    "why": "One monkey is awake by day and the other by night; at first they don't understand each other's world, then they become friends."
   },
   {
     "id": "the-rhyming-rabbit",
@@ -533,14 +558,16 @@
     "isbn": "1509863699",
     "cover_id": 12390277,
     "themes": [
-      "rhyme"
+      "rhyme",
+      "friendship",
+      "animals"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A rhyming story about a rabbit who learns to rhyme with other animals."
+    "why": "A rabbit who loves making up rhymes can't find anyone to share them with, until he meets a friend who loves them too."
   },
   {
     "id": "the-paper-dolls",
@@ -553,15 +580,15 @@
     "isbn": "6053321389",
     "cover_id": 10395361,
     "themes": [
-      "funny",
-      "changes"
+      "changes",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A string of paper dolls go on a fantastical adventure through the house and out into the garden. They soon escape the clutches of the toy dinosaur and the snapping jaws of the oven-glove crocodile,但 a"
+    "why": "A string of paper dolls dance through the house and garden, escaping a toy dinosaur and an oven-glove crocodile, until real scissors appear."
   },
   {
     "id": "spinderella",
@@ -574,14 +601,15 @@
     "isbn": "9781405279888",
     "cover_id": 10549314,
     "themes": [
-      "fairytales"
+      "fairytales",
+      "funny"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "Spinderella and her seven spider siblings want to play soccer, but they need to learn about numbers and soccer rules with the help of their Hairy Godmother."
+    "why": "Spinderella and her Hairy Godmother convince her spider brothers and sisters that counting matters, especially in football."
   },
   {
     "id": "the-ugly-five",
@@ -595,6 +623,7 @@
     "cover_id": 8540469,
     "themes": [
       "animals",
+      "feelings",
       "rhyme"
     ],
     "ages": [
@@ -602,7 +631,7 @@
       6
     ],
     "topics": [],
-    "why": "A group of five ugly animals in a grassland setting count their way through a rhyming story."
+    "why": "Five animals everyone calls ugly sing their way across the savannah, and their babies think they're beautiful."
   },
   {
     "id": "the-giant-jumparee",
@@ -615,14 +644,15 @@
     "isbn": "043304991X",
     "cover_id": 11288444,
     "themes": [
-      "animals"
+      "animals",
+      "funny"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A baby frog scares the other animals."
+    "why": "A booming voice from Rabbit's burrow scares every animal away, but the giant turns out to be very small."
   },
   {
     "id": "what-the-ladybird-heard-on-holiday",
@@ -637,6 +667,7 @@
     "series": "What the Ladybird Heard",
     "themes": [
       "animals",
+      "funny",
       "rhyme"
     ],
     "ages": [
@@ -644,7 +675,7 @@
       6
     ],
     "topics": [],
-    "why": "A ladybird goes on a holiday and hears different animals telling stories about their adventures. The book uses rhymes to make the story fun and easy for young children to follow."
+    "why": "Robbers Hefty Hugh and Lanky Len are plotting again while the farm animals are on holiday in the city, and the tiny ladybird who never says a word helps the animals foil them."
   },
   {
     "id": "what-the-ladybird-heard-at-the-seaside",
@@ -658,36 +689,16 @@
     "cover_id": 10156296,
     "series": "What the Ladybird Heard",
     "themes": [
-      "bedtime"
+      "animals",
+      "funny",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A ladybird goes to the seaside and hears a story about the sea, which helps her fall asleep."
-  },
-  {
-    "id": "what-the-ladybird-heard-play",
-    "title": "What the Ladybird Heard Play",
-    "authors": [
-      "Julia Donaldson",
-      "Lydia Monks"
-    ],
-    "year": 2016,
-    "olid": "/works/OL21132327W",
-    "isbn": "9781529064858",
-    "cover_id": 11288457,
-    "series": "What the Ladybird Heard",
-    "themes": [
-      "animals"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "A ladybird hears a play and follows the sounds to find a group of animals playing. The story is a simple, rhythmic tale that follows the ladybird's journey to join the animals."
+    "why": "Robbers Hefty Hugh and Lanky Len are plotting again at the seaside, and the tiny ladybird who never says a word helps the animals foil them."
   },
   {
     "id": "what-the-ladybird-heard-at-christmas",
@@ -702,14 +713,16 @@
     "cover_id": 14803220,
     "series": "What the Ladybird Heard",
     "themes": [
-      "animals"
+      "animals",
+      "funny",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A ladybird hears a Christmas story from a group of animals, including a squirrel, a rabbit, and a bird, who are preparing for Christmas. The story is told in a rhythmic, repetitive style with a focus"
+    "why": "Robbers Hefty Hugh and Lanky Len are plotting again at Christmas, and the tiny ladybird who never says a word helps the animals foil them."
   },
   {
     "id": "what-the-ladybug-heard-at-the-zoo",
@@ -724,6 +737,7 @@
     "series": "What the Ladybird Heard",
     "themes": [
       "animals",
+      "funny",
       "rhyme"
     ],
     "ages": [
@@ -731,71 +745,7 @@
       6
     ],
     "topics": [],
-    "why": "A ladybug hears a story about animals at the zoo, and the story involves a group of animals with a theme of adventure and fun."
-  },
-  {
-    "id": "whos-at-the-zoo-a-what-the-ladybird-heard-book",
-    "title": "Who's at the Zoo? a What the Ladybird Heard Book",
-    "authors": [
-      "Julia Donaldson"
-    ],
-    "year": 2021,
-    "olid": "/works/OL25273605W",
-    "isbn": "9781035065400",
-    "cover_id": 15284803,
-    "series": "What the Ladybird Heard",
-    "themes": [
-      "animals"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "A ladybird hears a story about animals at the zoo and learns about different animals and their habitats."
-  },
-  {
-    "id": "what-the-ladybird-heard-animal-noises",
-    "title": "What the Ladybird Heard Animal Noises",
-    "authors": [
-      "Julia Donaldson"
-    ],
-    "year": 2001,
-    "olid": "/works/OL24151855W",
-    "isbn": "9781447283485",
-    "cover_id": 9376982,
-    "series": "What the Ladybird Heard",
-    "themes": [
-      "animals"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "A ladybird hears animal noises and follows the sounds to find out what's happening. The book is a playful, rhythmic story that introduces children to different animal sounds and behaviors."
-  },
-  {
-    "id": "whos-at-the-seaside",
-    "title": "Who's at the Seaside?",
-    "authors": [
-      "Julia Donaldson",
-      "Lydia Monks"
-    ],
-    "year": 2023,
-    "olid": "/works/OL29330332W",
-    "isbn": "1529096138",
-    "cover_id": null,
-    "series": "What the Ladybird Heard",
-    "themes": [
-      "bedtime"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "A bedtime story about a child going to the seaside with their parents, where they see the sea and the moon, and then go home to sleep."
+    "why": "Robbers Hefty Hugh and Lanky Len are plotting again at the zoo, and the tiny ladybird who never says a word helps the animals foil them."
   },
   {
     "id": "the-magic-paintbrush",
@@ -809,14 +759,15 @@
     "isbn": "9781509830466",
     "cover_id": 10550250,
     "themes": [
-      "fairytales"
+      "fairytales",
+      "rhyme"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A child uses a magic paintbrush to create drawings that come to life, leading to a lesson about greed and sharing."
+    "why": "Shen is given a magic paintbrush whose pictures come to life, and she uses it to help her village, not a greedy emperor."
   },
   {
     "id": "we-are-in-a-book",
@@ -830,15 +781,15 @@
     "cover_id": 14416025,
     "series": "Elephant & Piggie",
     "themes": [
-      "friendship",
-      "confidence"
+      "funny",
+      "friendship"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "Gerald and Piggie are best friends who discover the joy of being read. Gerald is careful, Piggie is not, and Piggie cannot help smiling. The story explores their friendship and how they interact with书"
+    "why": "Gerald and Piggie discover they are in a book being read, and worry about what happens when it ends."
   },
   {
     "id": "i-love-my-new-toy",
@@ -852,14 +803,17 @@
     "cover_id": 7346508,
     "series": "Elephant & Piggie",
     "themes": [
-      "friendship"
+      "friendship",
+      "feelings"
     ],
     "ages": [
       2,
       6
     ],
-    "topics": [],
-    "why": "Elephant breaks Pigg: Piggie's toy, causing both to feel upset. They then learn the value of their friendship."
+    "topics": [
+      "feelings"
+    ],
+    "why": "When Gerald breaks Piggie's new toy, both have big feelings, and they find their friendship matters more than the toy."
   },
   {
     "id": "i-will-surprise-my-friend",
@@ -881,7 +835,7 @@
       6
     ],
     "topics": [],
-    "why": "Best friends Elephant and Pigg: Elephant and Piggie decide to surprise each other with unexpected results."
+    "why": "Best friends Gerald and Piggie each try to surprise the other, with unexpected results."
   },
   {
     "id": "i-broke-my-trunk",
@@ -895,15 +849,15 @@
     "cover_id": 6683494,
     "series": "Elephant & Piggie",
     "themes": [
-      "animals",
-      "funny"
+      "funny",
+      "friendship"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "Gerald the elephant tells his best friend Pigg: A long, crazy story about how he broke his trunk."
+    "why": "Gerald tells Piggie a long, silly story about how he broke his trunk."
   },
   {
     "id": "today-i-will-fly",
@@ -917,15 +871,15 @@
     "cover_id": 1817716,
     "series": "Elephant & Piggie",
     "themes": [
-      "friendship",
-      "confidence"
+      "confidence",
+      "friendship"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "Piggy wants to fly but Gerald the Elephant doesn't believe she can. She gets help from different friends to achieve her dream."
+    "why": "Piggie wants to fly, Gerald doesn't think she can, and she keeps trying with a little help from her friends."
   },
   {
     "id": "waiting-is-not-easy",
@@ -939,14 +893,18 @@
     "cover_id": 7389897,
     "series": "Elephant & Piggie",
     "themes": [
-      "animals"
+      "feelings",
+      "friendship",
+      "funny"
     ],
     "ages": [
       2,
       6
     ],
-    "topics": [],
-    "why": "Piggie tells Gerald she has a surprise for him, but it is not there yet so Gerald must be patient."
+    "topics": [
+      "feelings"
+    ],
+    "why": "Piggie has a surprise for Gerald, but it isn't here yet, and waiting is very hard."
   },
   {
     "id": "pigs-make-me-sneeze",
@@ -960,14 +918,15 @@
     "cover_id": 14418559,
     "series": "Elephant & Piggie",
     "themes": [
-      "friendship"
+      "friendship",
+      "funny"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "Gerald and Piggie are best friends who have different personalities: Gerald is careful and worries about Piggie, while Piggie is cheerful and smiles easily. Gerald thinks he might be allergic to Piggい"
+    "why": "Gerald thinks he is allergic to his best friend, and worries he'll have to stay away from Piggie forever."
   },
   {
     "id": "im-a-frog",
@@ -981,29 +940,7 @@
     "cover_id": 7314746,
     "series": "Elephant & Piggie",
     "themes": [
-      "friendship",
-      "animals"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "Pigg: a pig character, introduces his friend Gerald the elephant to pretend play, showing how they can make friends through imagination and play."
-  },
-  {
-    "id": "elephant-and-piggie",
-    "title": "Elephant & Piggie",
-    "authors": [
-      "Mo Willems"
-    ],
-    "year": 2018,
-    "olid": "/works/OL21851999W",
-    "isbn": "136802131X",
-    "cover_id": null,
-    "series": "Elephant & Piggie",
-    "themes": [
-      "animals",
+      "funny",
       "friendship"
     ],
     "ages": [
@@ -1011,73 +948,7 @@
       6
     ],
     "topics": [],
-    "why": "A series of short, humorous stories featuring two animal characters, an elephant and a pig, who interact in playful and relatable ways. The books focus on everyday situations and emotions, making them"
-  },
-  {
-    "id": "elephant-and-piggie-and-pigeon-and-mo",
-    "title": "Elephant & Piggie & Pigeon & Mo",
-    "authors": [
-      "Mo Willems"
-    ],
-    "year": 2017,
-    "olid": "/works/OL31829814W",
-    "isbn": "9781338208238",
-    "cover_id": 13157895,
-    "series": "Elephant & Piggie",
-    "themes": [
-      "animals"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "A series of short, humorous stories featuring two characters: an elephant and a pig who interact in playful and relatable ways. The stories focus on everyday situations and simple problem-solving, but"
-  },
-  {
-    "id": "its-a-sign",
-    "title": "It's a Sign! (Elephant and Piggie Like Reading!)",
-    "authors": [
-      "Jarrett Pumphrey",
-      "Jerome Pumphrey",
-      "Mo Willems"
-    ],
-    "year": 2022,
-    "olid": "/works/OL26589983W",
-    "isbn": "9781368075848",
-    "cover_id": 12740006,
-    "series": "Elephant & Piggie",
-    "themes": [
-      "animals"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "This book features two animal characters, an elephant and a pig, who are reading together. The story is a simple, engaging read-aloud experience with a focus on the joy of reading and friendship."
-  },
-  {
-    "id": "elephant-and-piggie-2",
-    "title": "Elephant and Piggie",
-    "authors": [
-      "Mo Willems"
-    ],
-    "year": 2015,
-    "olid": "/works/OL37774331W",
-    "isbn": "7512507445",
-    "cover_id": null,
-    "series": "Elephant & Piggie",
-    "themes": [
-      "animals",
-      "friendship"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "A picture book about two animal friends, Elephant and Piggie, who communicate through their thoughts and feelings. The story shows how they support each other and share their emotions."
+    "why": "Piggie shows a puzzled Gerald how pretend play works: today she is a frog."
   },
   {
     "id": "i-will-take-a-nap-an-elephant-and-piggie-book",
@@ -1091,14 +962,16 @@
     "cover_id": 14656716,
     "series": "Elephant & Piggie",
     "themes": [
-      "funny"
+      "funny",
+      "friendship",
+      "bedtime"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A short, humorous story where an elephant tries to convince a pig to take a nap. The book uses simple language and playful interactions to create a lighthearted moment."
+    "why": "Gerald is tired and wants a nap, and Piggie has lots of ideas about how he should do it."
   },
   {
     "id": "fairytale-hairdresser-and-rapunzel",
@@ -1120,7 +993,7 @@
       6
     ],
     "topics": [],
-    "why": "A picture book that retells the classic fairy tale of Rapunzel, focusing on her long hair and the magical world of the fairies. The book is designed to be a simple, engaging story for young children."
+    "why": "Kittie Lacey, the Fairytale Hairdresser, uses her clever hairdressing to help Rapunzel, whose hair has grown far too long out of a tricky spot."
   },
   {
     "id": "fairytale-hairdresser-and-beauty-and-the-beast",
@@ -1132,17 +1005,16 @@
     "year": 2016,
     "olid": "/works/OL21113307W",
     "isbn": "9780241503522",
-    "cover_id": null,
     "series": "Fairytale Hairdresser",
     "themes": [
-      "bedtime"
+      "fairytales"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "A bedtime story about a character who helps a child fall asleep by telling a story about a fairy tale hairdresser who helps a character from Beauty and the Beast fall asleep."
+    "why": "Kittie Lacey, the Fairytale Hairdresser, uses her clever hairdressing to help Beauty and the Beast out of a tricky spot."
   },
   {
     "id": "fairytale-hairdresser-and-the-little-mermaid",
@@ -1163,7 +1035,7 @@
       6
     ],
     "topics": [],
-    "why": "A picture book that retells the Little Mermaid story with a twist: the mermaid's hairdresser is a fairytale character who helps her prepare for her transformation."
+    "why": "Kittie Lacey, the Fairytale Hairdresser, uses her clever hairdressing to help the Little Mermaid out of a tricky spot."
   },
   {
     "id": "fairytale-hairdresser-and-aladdin",
@@ -1185,7 +1057,7 @@
       6
     ],
     "topics": [],
-    "why": "A picture book that retells the Aladdin story with a twist: a fairytale hairdresser helps Aladdin find his way to the palace."
+    "why": "Kittie Lacey, the Fairytale Hairdresser, uses her clever hairdressing to help Aladdin out of a tricky spot."
   },
   {
     "id": "fairytale-hairdresser-and-cinderella",
@@ -1197,7 +1069,6 @@
     "year": 2012,
     "olid": "/works/OL26351640W",
     "isbn": "0241552419",
-    "cover_id": null,
     "series": "Fairytale Hairdresser",
     "themes": [
       "fairytales"
@@ -1207,7 +1078,7 @@
       6
     ],
     "topics": [],
-    "why": "A picture book that retells Cinderella's story with a modern twist, featuring a hairdresser who helps Cinderella prepare for her royal ball."
+    "why": "Kittie Lacey, the Fairytale Hairdresser, uses her clever hairdressing to help Cinderella out of a tricky spot."
   },
   {
     "id": "fairytale-hairdresser-and-thumbelina",
@@ -1219,7 +1090,6 @@
     "year": 2019,
     "olid": "/works/OL21203074W",
     "isbn": "9780141386652",
-    "cover_id": null,
     "series": "Fairytale Hairdresser",
     "themes": [
       "fairytales"
@@ -1229,7 +1099,7 @@
       6
     ],
     "topics": [],
-    "why": "A picture book that introduces a fairytale character, Thumbelina, in a playful context. The book likely features simple illustrations and short text to engage young children with a classic fairytale"
+    "why": "Kittie Lacey, the Fairytale Hairdresser, uses her clever hairdressing to help tiny Thumbelina out of a tricky spot."
   },
   {
     "id": "fairytale-hairdresser-and-sleeping-beauty",
@@ -1241,7 +1111,6 @@
     "year": 2013,
     "olid": "/works/OL25334578W",
     "isbn": "9781448158485",
-    "cover_id": null,
     "series": "Fairytale Hairdresser",
     "themes": [
       "fairytales"
@@ -1251,7 +1120,7 @@
       6
     ],
     "topics": [],
-    "why": "A picture book that retells the Sleeping Beauty fairy tale with a modern twist, focusing on the character of a hairdresser who helps the princess prepare for her wedding. The story is designed to be a"
+    "why": "Kittie Lacey, the Fairytale Hairdresser, uses her clever hairdressing to help Sleeping Beauty out of a tricky spot."
   },
   {
     "id": "fairytale-hairdresser-and-snow-white",
@@ -1273,7 +1142,7 @@
       6
     ],
     "topics": [],
-    "why": "A picture book that retells a fairy tale with a modern twist, focusing on the character of Snow White and her hairdresser. The story is designed to be engaging for young children with simple language."
+    "why": "Kittie Lacey, the Fairytale Hairdresser, uses her clever hairdressing to help Snow White out of a tricky spot."
   },
   {
     "id": "fairytale-hairdresser-and-red-riding-hood",
@@ -1284,7 +1153,6 @@
     "year": 2021,
     "olid": "/works/OL25244587W",
     "isbn": "9780241454350",
-    "cover_id": null,
     "series": "Fairytale Hairdresser",
     "themes": [
       "fairytales"
@@ -1294,7 +1162,7 @@
       6
     ],
     "topics": [],
-    "why": "A picture book that retells the classic fairy tale of Red Riding Hood in a modern context, featuring a character who helps a young girl navigate a fairytale world."
+    "why": "Kittie Lacey, the Fairytale Hairdresser, uses her clever hairdressing to help Red Riding Hood out of a tricky spot."
   },
   {
     "id": "fairytale-hairdresser-and-the-sugar-plum-fairy",
@@ -1306,7 +1174,6 @@
     "year": 2016,
     "olid": "/works/OL21101440W",
     "isbn": "1448195756",
-    "cover_id": null,
     "series": "Fairytale Hairdresser",
     "themes": [
       "fairytales"
@@ -1316,7 +1183,7 @@
       6
     ],
     "topics": [],
-    "why": "A picture book about a fairy tale character who helps a child with their hair, focusing on the magic of fairy tales and imaginative play."
+    "why": "Kittie Lacey, the Fairytale Hairdresser, uses her clever hairdressing to help the Sugar Plum Fairy out of a tricky spot."
   },
   {
     "id": "fairytale-hairdresser-and-the-princess-and-the-frog",
@@ -1328,7 +1195,6 @@
     "year": 2018,
     "olid": "/works/OL28356262W",
     "isbn": "9780241545492",
-    "cover_id": null,
     "series": "Fairytale Hairdresser",
     "themes": [
       "fairytales"
@@ -1338,7 +1204,7 @@
       6
     ],
     "topics": [],
-    "why": "A picture book about a fairy tale character who helps a princess with her hair, featuring a playful and whimsical story with a princess and a frog."
+    "why": "Kittie Lacey, the Fairytale Hairdresser, uses her clever hairdressing to help the Princess and the Frog out of a tricky spot."
   },
   {
     "id": "fairytale-hairdresser-and-the-princess-and-the-pea",
@@ -1350,7 +1216,6 @@
     "year": 2016,
     "olid": "/works/OL21123952W",
     "isbn": "9781448197590",
-    "cover_id": null,
     "series": "Fairytale Hairdresser",
     "themes": [
       "fairytales"
@@ -1360,28 +1225,7 @@
       6
     ],
     "topics": [],
-    "why": "A picture book that tells a fairy tale about a hairdresser helping a princess who is very sensitive to pressure, inspired by the classic 'Princess and the Pea' story."
-  },
-  {
-    "id": "the-fairytale-hairdresser-abie-longstaff",
-    "title": "The Fairytale Hairdresser Abie Longstaff",
-    "authors": [
-      "Abie Longstaff"
-    ],
-    "year": 2011,
-    "olid": "/works/OL17566231W",
-    "isbn": "055256186X",
-    "cover_id": 7834032,
-    "series": "Fairytale Hairdresser",
-    "themes": [
-      "fairytales"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "A picture book about fairies who help children with their hair. The story follows a fairie hairdresser who works with kids to create magical hair styles."
+    "why": "Kittie Lacey, the Fairytale Hairdresser, uses her clever hairdressing to help the Princess and the Pea out of a tricky spot."
   },
   {
     "id": "a-bear-called-paddington",
@@ -1395,37 +1239,16 @@
     "cover_id": 6381303,
     "series": "Paddington",
     "themes": [
+      "funny",
       "animals",
-      "fairytales"
+      "changes"
     ],
     "ages": [
-      2,
-      6
+      5,
+      8
     ],
     "topics": [],
-    "why": "Paddington Bear, a bear from Peru, moves to London with a sign saying 'Please look after this bear. Thank you'. He causes small disasters but is loved by his family and friends."
-  },
-  {
-    "id": "paddington-helps-out",
-    "title": "Paddington Helps Out (Paddington)",
-    "authors": [
-      "Michael Bond",
-      "Peggy Fortnum"
-    ],
-    "year": 1960,
-    "olid": "/works/OL261381W",
-    "isbn": "9780006753445",
-    "cover_id": 7400,
-    "series": "Paddington",
-    "themes": [
-      "animals"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "Paddington Bear helps his friends with a problem."
+    "why": "A small bear from Darkest Peru is found at Paddington Station and taken home by the Browns, and from his very first bath, disaster is never far away."
   },
   {
     "id": "paddington-bear",
@@ -1440,28 +1263,8 @@
     "cover_id": 7076,
     "series": "Paddington",
     "themes": [
-      "fairytales"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "The Browns adopt a lost bear found at Paddington Station and have exciting first moments with him."
-  },
-  {
-    "id": "paddington-at-large",
-    "title": "Paddington at Large (Paddington Bear)",
-    "authors": [
-      "Michael Bond",
-      "Peggy Fortnum"
-    ],
-    "year": 1962,
-    "olid": "/works/OL261372W",
-    "isbn": "0062312243",
-    "cover_id": 257610,
-    "series": "Paddington",
-    "themes": [
+      "changes",
+      "funny",
       "animals"
     ],
     "ages": [
@@ -1469,144 +1272,7 @@
       6
     ],
     "topics": [],
-    "why": "Paddington Bear, a friendly bear from Great Britain, gets into unexpected but humorous adventures due to his playful nature."
-  },
-  {
-    "id": "paddington-goes-to-town",
-    "title": "Paddington goes to town",
-    "authors": [
-      "Michael Bond",
-      "Peggy Fortnum"
-    ],
-    "year": 1968,
-    "olid": "/works/OL65386W",
-    "isbn": "0618083073",
-    "cover_id": 1324439,
-    "series": "Paddington",
-    "themes": [
-      "fairytales",
-      "animals"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "Paddington Bear is mistaken for a panhandler during a trip to see Christmas lights."
-  },
-  {
-    "id": "paddington-at-work",
-    "title": "Paddington at work",
-    "authors": [
-      "Michael Bond"
-    ],
-    "year": 1966,
-    "olid": "/works/OL65385W",
-    "isbn": "0006753671",
-    "cover_id": 394112,
-    "series": "Paddington",
-    "themes": [
-      "animals",
-      "funny"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "Paddington Bear tries various jobs like the stock market, barbering, and ballet but decides to be himself instead."
-  },
-  {
-    "id": "paddington-abroad",
-    "title": "Paddington Abroad (Paddington)",
-    "authors": [
-      "Michael Bond",
-      "Peggy Fortnum"
-    ],
-    "year": 1961,
-    "olid": "/works/OL261370W",
-    "isbn": "8546901988",
-    "cover_id": 7403,
-    "series": "Paddington",
-    "themes": [
-      "fairytales"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "Paddington and the Brown family have a series of misadventures on their vacation in France."
-  },
-  {
-    "id": "paddington",
-    "title": "Paddington",
-    "authors": [
-      "Michael Bond",
-      "R. W. Alley",
-      "Robert W. Alley",
-      "Tatjana Kröll"
-    ],
-    "year": 1979,
-    "olid": "/works/OL261401W",
-    "isbn": "9783545310971",
-    "cover_id": 46908,
-    "series": "Paddington",
-    "themes": [
-      "fairytales"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "The Browns adopt a lost bear found at Paddington Station and have exciting first moments with him."
-  },
-  {
-    "id": "paddington-on-top",
-    "title": "Paddington on top",
-    "authors": [
-      "Michael Bond",
-      "Peggy Fortnum"
-    ],
-    "year": 1974,
-    "olid": "/works/OL65381W",
-    "isbn": "9780440468189",
-    "cover_id": 1324414,
-    "series": "Paddington",
-    "themes": [
-      "animals",
-      "fairytales"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "Paddington Bear, a friendly bear from Peru, goes to school and visits his Aunt Lucy."
-  },
-  {
-    "id": "paddington-takes-the-air",
-    "title": "Paddington takes the air",
-    "authors": [
-      "Michael Bond",
-      "Peggy Fortnum"
-    ],
-    "year": 1970,
-    "olid": "/works/OL65376W",
-    "isbn": "9780395109090",
-    "cover_id": 394162,
-    "series": "Paddington",
-    "themes": [
-      "animals",
-      "funny"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "Paddington Bear goes to the dentist, becomes a detective, and fixes his neighbor's trousers."
+    "why": "The Browns find a lost bear at Paddington Station, take him home, and have some very exciting first moments with him."
   },
   {
     "id": "paddington-at-the-tower",
@@ -1621,14 +1287,15 @@
     "cover_id": 6792071,
     "series": "Paddington",
     "themes": [
-      "changes"
+      "funny",
+      "animals"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "Paddington Bear visits the Tower of London and his suitcase full of marmalade sandwiches causes unexpected trouble."
+    "why": "Paddington visits the Tower of London, where his suitcase full of marmalade sandwiches causes trouble."
   },
   {
     "id": "paddingtons-magical-christmas",
@@ -1643,79 +1310,15 @@
     "cover_id": 15772462,
     "series": "Paddington",
     "themes": [
-      "fairytales"
+      "funny",
+      "animals"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "Paddington the bear hears the Brown household singing 'The Twelve Days of Christmas' and thinks the presents are disappearing before he can see them."
-  },
-  {
-    "id": "paddingtons-blue-peter-story-book",
-    "title": "Paddington's Blue Peter story book",
-    "authors": [
-      "Michael Bond"
-    ],
-    "year": 1972,
-    "olid": "/works/OL65382W",
-    "isbn": "000671417X",
-    "cover_id": 393928,
-    "series": "Paddington",
-    "themes": [
-      "animals",
-      "funny"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "Paddington Bear, a friendly and curious bear, goes on a small adventure with his friends. The story is light-hearted and humorous, focusing on simple interactions and playful situations."
-  },
-  {
-    "id": "paddington-takes-the-test",
-    "title": "Paddington takes the test",
-    "authors": [
-      "Michael Bond"
-    ],
-    "year": 1979,
-    "olid": "/works/OL65383W",
-    "isbn": "9780618183845",
-    "cover_id": 393689,
-    "series": "Paddington",
-    "themes": [
-      "funny"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "Paddington Bear, a friendly bear from Darkest Peru, takes a driving test, visits a Stately Home, gets a raise, and participates in a magic show. The story is humorous and focuses on Paddington's misad"
-  },
-  {
-    "id": "paddington-marches-on",
-    "title": "Paddington Marches On",
-    "authors": [
-      "Michael Bond",
-      "Peggy Fortnum"
-    ],
-    "year": 1964,
-    "olid": "/works/OL10490639W",
-    "isbn": "9780440467991",
-    "cover_id": 11691828,
-    "series": "Paddington",
-    "themes": [
-      "funny"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "Paddington Bear tries various unusual jobs like chimney sweeping, washing barrels, and playing cricket, showing his playful and curious nature."
+    "why": "Paddington hears the Browns singing The Twelve Days of Christmas and wonders where all those presents have gone."
   },
   {
     "id": "paddington-at-the-palace",
@@ -1730,14 +1333,15 @@
     "cover_id": 8110,
     "series": "Paddington",
     "themes": [
-      "changes"
+      "funny",
+      "animals"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "Paddington Bear tries to see the Changing of the Guard at Buckingham Palace but gets stuck in a crowd. He ends up receiving a special honor instead."
+    "why": "Crowds stop Paddington from seeing the Changing of the Guard at the palace, but a special honour comes his way instead."
   },
   {
     "id": "paddingtons-garden",
@@ -1751,27 +1355,7 @@
     "cover_id": 6988752,
     "series": "Paddington",
     "themes": [
-      "fairytales"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "Paddington tries to build a rock garden in his neighbor's backyard but finds gardening is hard work."
-  },
-  {
-    "id": "paddingtons-abc",
-    "title": "Paddington's ABC",
-    "authors": [
-      "Michael Bond"
-    ],
-    "year": 1990,
-    "olid": "/works/OL10490633W",
-    "isbn": "0001005197",
-    "cover_id": 1333492,
-    "series": "Paddington",
-    "themes": [
+      "funny",
       "animals"
     ],
     "ages": [
@@ -1779,53 +1363,7 @@
       6
     ],
     "topics": [],
-    "why": "Paddington Bear helps children learn the alphabet through playful activities and simple language, with a focus on early literacy skills."
-  },
-  {
-    "id": "paddington-here-and-now",
-    "title": "Paddington Here and Now",
-    "authors": [
-      "Michael Bond",
-      "R. W. Alley",
-      "Peggy Fortnum"
-    ],
-    "year": 2008,
-    "olid": "/works/OL261382W",
-    "isbn": "0007281919",
-    "cover_id": 6932921,
-    "series": "Paddington",
-    "themes": [
-      "fairytales",
-      "animals"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "Paddington Bear, a friendly bear from Darkest Peru, lives with the Browns at number 32 Windsor Gardens. He has a basket on wheels that disappears, and he accidentally locks his neighbor Mr. Curry out."
-  },
-  {
-    "id": "paddington-bear-all-day",
-    "title": "Paddington Bear all day",
-    "authors": [
-      "Michael Bond",
-      "R. W. Alley"
-    ],
-    "year": 1998,
-    "olid": "/works/OL10490572W",
-    "isbn": "1852694459",
-    "cover_id": 1341866,
-    "series": "Paddington",
-    "themes": [
-      "animals"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "Paddington Bear has a busy day ahead filled with lots of tasty treats to eat."
+    "why": "Paddington makes his own rock garden in the Browns' backyard, and finds out gardening is hard work."
   },
   {
     "id": "paddington-at-the-zoo",
@@ -1840,15 +1378,15 @@
     "cover_id": 6699595,
     "series": "Paddington",
     "themes": [
-      "animals",
-      "funny"
+      "funny",
+      "animals"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "Paddington Bear goes to the zoo with his sandwiches, but he doesn't eat any of them."
+    "why": "Paddington makes six sandwiches for a trip to the zoo, and ends up giving every one away to the animals."
   },
   {
     "id": "paddington-at-the-seaside",
@@ -1863,14 +1401,15 @@
     "cover_id": 6815492,
     "series": "Paddington",
     "themes": [
-      "bedtime"
+      "funny",
+      "animals"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "Paddington Bear visits the beach and accidentally interrupts a Punch and Judy show, leading to a humorous situation."
+    "why": "Paddington's trip to the beach takes a funny turn when he interrupts a Punch and Judy show."
   },
   {
     "id": "paddington-at-the-circus",
@@ -1884,14 +1423,15 @@
     "cover_id": 1341852,
     "series": "Paddington",
     "themes": [
-      "changes"
+      "funny",
+      "animals"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "Paddington Bear goes to the circus and ends up as part of the trapeze act."
+    "why": "Paddington goes to the circus and ends up part of the trapeze act."
   },
   {
     "id": "paddingtons-new-room",
@@ -1905,14 +1445,15 @@
     "cover_id": 13090878,
     "series": "Paddington",
     "themes": [
-      "fairytales"
+      "funny",
+      "changes"
     ],
     "ages": [
       2,
       6
     ],
     "topics": [],
-    "why": "Paddington Bear moves into a new room in his house and learns about sharing and house rules."
+    "why": "Paddington gets a new room of his own, and decorating it goes the way things usually go for Paddington."
   },
   {
     "id": "paddington-takes-a-bath",
@@ -1926,6 +1467,7 @@
     "cover_id": 8463593,
     "series": "Paddington",
     "themes": [
+      "funny",
       "bedtime"
     ],
     "ages": [
@@ -1933,7 +1475,7 @@
       6
     ],
     "topics": [],
-    "why": "Paddington Bear takes a bath with his family, learning about hygiene and water safety."
+    "why": "Paddington's bath time turns into a very wet adventure."
   },
   {
     "id": "paddington-and-the-christmas-surprise",
@@ -1948,7 +1490,7 @@
     "cover_id": 10216222,
     "series": "Paddington",
     "themes": [
-      "fairytales",
+      "funny",
       "animals"
     ],
     "ages": [
@@ -1956,28 +1498,7 @@
       6
     ],
     "topics": [],
-    "why": "Paddington Bear goes to a department store to tell Santa what he wants for Christmas, causing a disaster."
-  },
-  {
-    "id": "paddingtons-123",
-    "title": "Paddington's 123",
-    "authors": [
-      "Michael Bond"
-    ],
-    "year": 1990,
-    "olid": "/works/OL10490624W",
-    "isbn": "0001851187",
-    "cover_id": 401304,
-    "series": "Paddington",
-    "themes": [
-      "animals"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "This book is a counting book featuring Paddington Bear learning to count with his friends. It's a playful and engaging way to introduce basic number concepts to young children."
+    "why": "Paddington goes to a department store to tell Santa what he wants for Christmas, and disaster follows."
   },
   {
     "id": "paddington-goes-shopping",
@@ -1991,6 +1512,7 @@
     "cover_id": 10288010,
     "series": "Paddington",
     "themes": [
+      "funny",
       "animals"
     ],
     "ages": [
@@ -1998,50 +1520,7 @@
       6
     ],
     "topics": [],
-    "why": "Paddington Bear goes shopping with his family and accidentally buys a very large item that causes a problem."
-  },
-  {
-    "id": "paddingtons-opposites",
-    "title": "Paddington's opposites",
-    "authors": [
-      "Michael Bond"
-    ],
-    "year": 1990,
-    "olid": "/works/OL10490625W",
-    "isbn": "9780001851245",
-    "cover_id": 3950284,
-    "series": "Paddington",
-    "themes": [
-      "animals",
-      "fairytales"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "Paddington the bear learns about opposites by experiencing them: basking in the sun vs. shivering in the cold, facing front vs. back, and opening vs. closing a box of marmalade jars."
-  },
-  {
-    "id": "paddingtons-colours",
-    "title": "Paddington's Colours",
-    "authors": [
-      "Michael Bond"
-    ],
-    "year": 1987,
-    "olid": "/works/OL261388W",
-    "isbn": "0006641237",
-    "cover_id": 10636502,
-    "series": "Paddington",
-    "themes": [
-      "confidence"
-    ],
-    "ages": [
-      2,
-      6
-    ],
-    "topics": [],
-    "why": "Paddington the bear learns about colors by playing with them, such as mixing blue and yellow paint to make green, washing colorful clothes, and sitting in a brown chair."
+    "why": "Paddington goes shopping, and as usual, things don't go quite to plan."
   },
   {
     "id": "the-enormous-crocodile",
@@ -2058,10 +1537,10 @@
       "funny"
     ],
     "ages": [
-      2,
-      6
+      4,
+      8
     ],
     "topics": [],
-    "why": "The enormous crocodile plans to catch his lunch but his neighbors stop him from doing so."
+    "why": "The Enormous Crocodile has secret plans and clever tricks to catch a child for lunch, but the other jungle animals foil him every time."
   }
 ]

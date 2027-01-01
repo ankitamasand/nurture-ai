@@ -43,6 +43,8 @@ How books get here:
 3. `python -m app.books.classify` drafts themes and a one-line summary with the local LLM → `data/book_classified.json`. Ages and topics from the model are not trusted: ages come from page count, topics start empty.
 4. With the web dev server running, open `http://localhost:5173/review/books`: approve, edit or reject each draft, then **Save**. Only approved books are written here.
 
+`book_rejected.json` lists the books that were looked up but turned down (novels, board-book spin-offs, duplicates, box sets), each with a reason, so a later lookup doesn't ask about them again.
+
 | Field | Meaning |
 |---|---|
 | `id` | Stable slug, e.g. `gruffalo` |

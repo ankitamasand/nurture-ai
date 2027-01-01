@@ -31,6 +31,8 @@ export interface ChatResponse {
   sources: Source[]
   /** Activities the coach's find_activities tool picked, best first. Missing in older saved threads */
   activity_ids?: string[]
+  /** Books the recommend_books tool picked (ids in content/curated/books.json); missing on older replies */
+  book_ids?: string[]
 }
 
 export class ApiError extends Error {}

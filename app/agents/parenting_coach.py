@@ -20,24 +20,35 @@ from app.knowledge.retriever import retrieve_parenting_context
 from app.agents.citation_validator import render_markdown, validate_citations, check_answer
 from app.agents.safety_classifier import classify_safety
 from app.tools.activities import ACTIVITIES, find_activities
+from app.tools.books import recommend_books
 
 ACTIVITY_BY_ID = {a["id"]: a for a in ACTIVITIES}
 
 CHECKPOINT_DB = "data/checkpoints.sqlite"
-TOOLS = {"find_activities": find_activities}
+TOOLS = {
+    "find_activities": (find_activities, "activities"),
+    "recommend_books": (recommend_books, "books"),
+}
+
 
 class AnswerPoint(BaseModel):
-    text: str = Field(description="One practical suggestion in plain, warm words. No [S#] markers in the text.")
-    source_ids: list[str] = Field(default_factory=list, description="IDs of the sources this suggestion is based on, eg. ['S2']. Empty for the general advice.")
+    text: str = Field(
+        description="One practical suggestion in plain, warm words. No [S#] markers in the text."
+    )
+    source_ids: list[str] = Field(
+        default_factory=list,
+        description="IDs of the sources this suggestion is based on, eg. ['S2']. Empty for the general advice.",
+    )
+
 
 class CoachAnswer(BaseModel):
     intro: str = Field(
         default="",
         description=(
-             "One short sentence that fits the parent's message. If they describe a struggle, "
+            "One short sentence that fits the parent's message. If they describe a struggle, "
             "acknowledge it using their own details. If they ask a practical question, answer its "
             "framing directly. Required when the parent describes a struggle. Never guess how the parent feels."
-        )
+        ),
     )
     points: list[AnswerPoint] = Field(
         description="Exactly 3 practical suggestions. Cite a source only when it truly fits; otherwise leave source_ids empty."
@@ -61,6 +72,7 @@ class CoachAnswer(BaseModel):
     #     ),
     # )
 
+
 # Shared state
 class ParentingState(TypedDict):
     messages: Annotated[list[AnyMessage], add_messages]  # appended, never overwritten
@@ -71,13 +83,14 @@ class ParentingState(TypedDict):
     category: str
     context: str
     answer: str
-    answer_parts: Optional[dict] # coach answer as a dict; None for emergencies/concern
+    answer_parts: Optional[dict]  # coach answer as a dict; None for emergencies/concern
     sources: list[dict]
     safety_reason: str
     safety_text: str
-    activities: list[dict] # filled by the use_tools node, [] when no tool ran
+    activities: list[dict]  # filled by the use_tools node, [] when no activities tool ran
     retry_feedback: str  # why the guardrail rejected the last draft; "" when there's nothing to fix
     retries: int  # coach retries used this turn (at most MAX_RETRIES)
+    books: list[dict]  # filled by the use_tools node, [] when no book tool ran
 
 
 class StandaloneQuestion(BaseModel):
@@ -91,8 +104,12 @@ llm = ChatOllama(model="qwen3:4b", temperature=0.3)
 condense_llm = ChatOllama(model="qwen3:4b", temperature=0, reasoning=False).with_structured_output(
     StandaloneQuestion
 )
-coach_llm = ChatOllama(model="qwen3:4b", temperature=0.3, reasoning=False).with_structured_output(CoachAnswer)
-tool_llm = ChatOllama(model="qwen3:4b", temperature=0, reasoning=False).bind_tools(list(TOOLS.values()))
+coach_llm = ChatOllama(model="qwen3:4b", temperature=0.3, reasoning=False).with_structured_output(
+    CoachAnswer
+)
+tool_llm = ChatOllama(model="qwen3:4b", temperature=0, reasoning=False).bind_tools(
+    [t for t, _ in TOOLS.values()]
+)
 
 HISTORY_TURNS = 6  # last 3 exchanges: enough context keeps the 4B model's prompt small
 # Earlier parent messages the safety classifier sees alongside the latest one.
@@ -106,41 +123,56 @@ def classify_question(state: ParentingState):
     print(f"\n[Safety] {assessment.category}: {assessment.reason}")
     return {"category": assessment.category, "safety_reason": assessment.reason}
 
+
 TOOL_PROMPT = """You decide if a parent's message needs one of Nurture's tools. 
 Call find_activities only when the parent asks for activities, games, play ideas or things to do together.
 Pass their request in their own words. eg. 'calm game before bed'.
 For any other message, call no tool and reply: None.
+
+Call recommend_books only when the parent ass for books or stories to read.
+Choose theme and topic only if one really fits, and put a specific subject in about (eg. 'dinosaurs').
 """
+
 
 def choose_tool_calls(question: str, child_age: str) -> list[dict]:
     """
     Ask the model which tools to call. Separate from the node so the eval test exactly this
     """
-    reply = tool_llm.invoke([
-        SystemMessage(content=TOOL_PROMPT),
-        HumanMessage(content=f"Child's age: {child_age}\nParent's message: {question}")
-    ])
+    reply = tool_llm.invoke(
+        [
+            SystemMessage(content=TOOL_PROMPT),
+            HumanMessage(content=f"Child's age: {child_age}\nParent's message: {question}"),
+        ]
+    )
     return reply.tool_calls
+
+
+def _years(child_age: str) -> int:  # "3 years" -> 3; 0 = unknown, no age filter
+    match = re.search(r"\d+", child_age or "")
+    return int(match.group()) if match else 0
+
 
 def use_tools(state: ParentingState):
     question = state["search_query"] or state["question"]
+    results = {"activities": [], "books": []}
     try:
         calls = choose_tool_calls(question, state["child_age"])
     except Exception as error:
         print(f"[Tools] tool choise failed, answering without tools: {error}")
         return {"activities": []}
 
-    activities = []
     for call in calls:
-        tool = TOOLS.get(call["name"])
-        if tool is None:
-            continue
+        if call["name"] not in TOOLS:
+            continue  # only tools we offer, whatever the model asks for
+        tool, key = TOOLS[call["name"]]
+        args = dict(call["args"])
+        if call["name"] == "recommend_books":
+            args["child_years"] = _years(state["child_age"])  # from the profile and not the model
         try:
-            activities += tool.invoke(call["args"])
+            results[key] += tool.invoke(args)
         except Exception as error:
-             print(f"[Tools] {call['name']}({call['args']}) failed: {error}")
-    return {"activities": activities}
-
+            print(f"[Tools] {call['name']}({args}) failed: {error}")
+    return results
 
 
 EMERGENCY_RESPONSE = """This may be an emergency. Please call your local emergency number now:
@@ -210,8 +242,14 @@ def retrieve_knowledge_base(state: ParentingState):
 def validate_response(state: ParentingState):
     if state.get("answer_parts"):
         # A point that names one of the picked activities may use that activity's numbers
-        picked = [ACTIVITY_BY_ID[a["id"]] for a in state.get("activities") or [] if a["id"] in ACTIVITY_BY_ID]
-        result = check_answer(state["answer_parts"], state["sources"], child_age=state["child_age"], activities=picked)
+        picked = [
+            ACTIVITY_BY_ID[a["id"]]
+            for a in state.get("activities") or []
+            if a["id"] in ACTIVITY_BY_ID
+        ]
+        result = check_answer(
+            state["answer_parts"], state["sources"], child_age=state["child_age"], activities=picked
+        )
         for text, reason in result["dropped"]:
             print(f"[Guardrail] dropped ({reason}): {text}")
         parts = result["parts"]
@@ -228,7 +266,9 @@ def validate_response(state: ParentingState):
                 ),
             }
         if not parts["points"]:
-            parts["limits"] = FALLBACK_LIMITS  # every point failed a check, even after a retry: say so honestly
+            parts["limits"] = (
+                FALLBACK_LIMITS  # every point failed a check, even after a retry: say so honestly
+            )
         answer = render_markdown(parts)
         return {
             "answer_parts": parts,
@@ -329,6 +369,7 @@ NEVER
 - State specific numbers (ages, hours, amounts, percentages) unless a source you cite states them.
 - Suggest physical punishment, shaming or threats.
 - Say "research shows" or "studies suggest".
+- Name a children's book unless it is listed in <books>.
 If the question touches health, safety or development, suggest talking to a pediatrician.
 
 FIELDS
@@ -391,18 +432,32 @@ def generate_parenting_response(state: ParentingState):
     feedback = f"\n\nIMPORTANT: {state['retry_feedback']}" if state.get("retry_feedback") else ""
     # Activities the tool picked. The steps come from the curated file, so "how do I play X?"
     # is answered with our steps instead of a game the model makes up.
-    picked = [ACTIVITY_BY_ID[a["id"]] for a in state.get("activities") or [] if a["id"] in ACTIVITY_BY_ID]
+    picked = [
+        ACTIVITY_BY_ID[a["id"]] for a in state.get("activities") or [] if a["id"] in ACTIVITY_BY_ID
+    ]
     activities_block = (
         "\n\n<activities>\nNurture's own activities, shown to the parent as cards below your answer. "
         "You may mention them by title; never invent other activities.\n"
         + "\n".join(
-            f"- {a['title']} ({a['mins']} min): {a['why']} Steps: {' '.join(a['steps'])}".replace("{n}", "your child")
+            f"- {a['title']} ({a['mins']} min): {a['why']} Steps: {' '.join(a['steps'])}".replace(
+                "{n}", "your child"
+            )
             for a in picked
         )
         + "\n</activities>"
         if picked
         else ""
     )
+    books = state.get("books") or []
+    books_block = (
+        "\n\n<books>\nBooks from the family's own shelf, shown to the parent as cards below your answer. "
+        "You may mention them by title.\n"
+        + "\n".join(f"- {b['title']} by {b['author']}: {b['why']}" for b in books)
+        + "\n</books>"
+        if books
+        else ""
+    )
+
     user_turn = HumanMessage(
         content=(
             f"Child's age: {state['child_age']}\n"
@@ -410,6 +465,7 @@ def generate_parenting_response(state: ParentingState):
             f"Parent's question: {question}\n\n"
             f"<sources>\n{state['context']}\n</sources>"
             f"{activities_block}"
+            f"{books_block}"
             f"{feedback}"
         )
     )
@@ -473,7 +529,9 @@ builder.add_conditional_edges(
 builder.add_edge("retrieve_knowledge", "use_tools")
 builder.add_edge("use_tools", "parenting_coach")
 builder.add_edge("parenting_coach", "validate_response")
-builder.add_conditional_edges("validate_response", after_validate, {"retry": "parenting_coach", "done": END})
+builder.add_conditional_edges(
+    "validate_response", after_validate, {"retry": "parenting_coach", "done": END}
+)
 builder.add_edge("professional_support", END)
 builder.add_edge("emergency", END)
 

@@ -1,6 +1,7 @@
 """Look up the seed books in Open Library and save candidates for review.
 Run: PYTHONPATH=. venv/bin/python -m app.books.lookup
 Nothing here is approved: candidates go to data/book_candidates.json (gitignored)."""
+
 import json
 import re
 import time
@@ -85,8 +86,15 @@ def lookup(seed: dict) -> list[dict]:
         docs = [d for d in docs if _keep(d, author) and any(w in d["title"].lower() for w in words)]
     else:  # author: rank their books, keep picture books
         docs = search(author=seed["query"], sort="editions", limit=100)
-        docs = [d for d in docs if _keep(d, seed["query"])
-                and any("picture book" in s.lower() or "stories in rhyme" in s.lower() for s in d.get("subject") or [])]
+        docs = [
+            d
+            for d in docs
+            if _keep(d, seed["query"])
+            and any(
+                "picture book" in s.lower() or "stories in rhyme" in s.lower()
+                for s in d.get("subject") or []
+            )
+        ]
 
     # One entry per title: keep the one with the most editions
     by_title: dict[str, dict] = {}
@@ -111,7 +119,11 @@ def main():
             # Open Library records: keep one per title
             found.setdefault(_norm(c["title"]), c)
     OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(json.dumps({"candidates": list(found.values()), "missing": missing}, indent=2, ensure_ascii=False))
+    OUT.write_text(
+        json.dumps(
+            {"candidates": list(found.values()), "missing": missing}, indent=2, ensure_ascii=False
+        )
+    )
     print(f"\n{len(found)} candidates, {len(missing)} seeds not found -> {OUT}")
 
 

@@ -210,7 +210,7 @@ interface CuratedBook {
   year?: number
   olid: string
   isbn?: string
-  cover_id?: number
+  cover_id?: number | null
   series?: string
   themes: BookTheme[]
   ages: [number, number]
@@ -236,7 +236,8 @@ function toBook(b: CuratedBook, i: number): Book {
   }
 }
 
-const curatedBooks = booksData as CuratedBook[]
+// JSON imports type strings loosely (themes: string[]), so cast through unknown; the review screen only writes valid values
+const curatedBooks = booksData as unknown as CuratedBook[]
 export const BOOKS: Book[] = curatedBooks.length ? curatedBooks.map(toBook) : LEGACY_BOOKS
 
 // ---------- Milestones (CDC "Learn the Signs. Act Early.", by 3 years) ----------

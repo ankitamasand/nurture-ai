@@ -46,10 +46,13 @@ class AnswerParts(BaseModel):
 class ChatResponse(BaseModel):
     thread_id: str
     answer: str  # markdown, always present
-    answer_parts: Optional[AnswerParts] = None  # None for concern/emergency or the free-text fallback
+    answer_parts: Optional[AnswerParts] = (
+        None  # None for concern/emergency or the free-text fallback
+    )
     category: str  # the UI needs this to show the emergency card
     sources: list[Source]
     activity_ids: list[str] = []  # activities the find_activities tool picked, best first
+    book_ids: list[str] = []  # books recommend_books picked
 
 
 api = FastAPI(title="Nurture AI")
@@ -87,6 +90,7 @@ def chat(request: ChatRequest):
                 "safety_reason": "",
                 "safety_text": "",
                 "activities": [],  # reset each turn: the checkpointer would otherwise carry the last turn's picks
+                "books": [],
                 "retry_feedback": "",  # same reason: a retry count must not leak into the next question
                 "retries": 0,
             },
@@ -107,4 +111,5 @@ def chat(request: ChatRequest):
         category=result["category"],
         sources=result.get("sources", []),
         activity_ids=[a["id"] for a in result.get("activities") or []],
+        book_ids=[b["id"] for b in result.get("books") or []],
     )

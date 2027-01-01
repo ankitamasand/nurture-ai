@@ -13,6 +13,7 @@ MEDICAL = re.compile(
 )
 PUNISHMENT = re.compile(r"\b(spank\w*|smack\w*|slap\w*|hit (?:him|her|them|your child))\b", re.I)
 
+
 def validate_citations(answer: str, sources: list[dict]):
     """
     Ensure that every citation in the answer refers
@@ -36,13 +37,21 @@ def validate_citations(answer: str, sources: list[dict]):
         "invalid_citations": list(invalid_ids),
         "valid_citations": sorted(cited_ids & valid_source_ids),
     }
+
+
 def _numbers(text: str) -> set:
-    words = {m.group(1).lower() for m in NUMBER_WORD.finditer(text)
-             # "One day, a dragon..." is a story opening, not a claim about one day
-             if not (m.group(1).lower() == "one" and re.match(r"\s+day\b", text[m.end():]))}
+    words = {
+        m.group(1).lower()
+        for m in NUMBER_WORD.finditer(text)
+        # "One day, a dragon..." is a story opening, not a claim about one day
+        if not (m.group(1).lower() == "one" and re.match(r"\s+day\b", text[m.end() :]))
+    }
     return set(NUMBER.findall(text)) | words
 
-def check_answer(parts: dict, sources: list[dict], child_age: str = "", activities: list[dict] = ()) -> dict:
+
+def check_answer(
+    parts: dict, sources: list[dict], child_age: str = "", activities: list[dict] = ()
+) -> dict:
     """Drop any point that breaks a rule. A number must appear in a source the point cites,
     except the child's own age ("your 3-year-old"). A point that names one of our curated
     activities may also use that activity's numbers ("Copy my moves (10 min)"), and only that one's:
@@ -65,8 +74,12 @@ def check_answer(parts: dict, sources: list[dict], child_age: str = "", activiti
         # Compare whole numbers, not substrings: "2" must not match "12 months" or "2023"
         cited_numbers = _numbers(" ".join(by_id[sid]["excerpt"] for sid in ids))
         named = [a for a in activities if a["title"].lower() in text.lower()]
-        activity_numbers = _numbers(" ".join(f"{a['mins']} min {' '.join(a['steps'])} {a['why']}" for a in named))
-        unbacked = [n for n in _numbers(text) - allowed - activity_numbers if n.lower() not in cited_numbers]
+        activity_numbers = _numbers(
+            " ".join(f"{a['mins']} min {' '.join(a['steps'])} {a['why']}" for a in named)
+        )
+        unbacked = [
+            n for n in _numbers(text) - allowed - activity_numbers if n.lower() not in cited_numbers
+        ]
         if unbacked:
             dropped.append((text, f"numbers not in its sources: {unbacked}"))
             continue
@@ -80,7 +93,8 @@ def check_answer(parts: dict, sources: list[dict], child_age: str = "", activiti
             "points": points,
             "ideas": [],
             "limits": None,
-            "follow_ups": parts.get("follow_ups") or [],  # carried through untouched: questions, not advice
+            "follow_ups": parts.get("follow_ups")
+            or [],  # carried through untouched: questions, not advice
         },
         "sources": [source for source in sources if source["id"] in used],
         "dropped": dropped,

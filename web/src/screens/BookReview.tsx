@@ -28,6 +28,9 @@ interface Classified {
   is_story_book: boolean
 }
 
+/** One entry of content/curated/book_rejected.json: kept so a re-run lookup doesn't ask again */
+interface Rejected { olid: string; title: string; reason?: string }
+
 interface Candidate { olid: string; pages?: number | null }
 interface Seed { kind: 'author' | 'series' | 'title'; query: string }
 
@@ -50,6 +53,7 @@ interface ShelfBook {
 
 interface Draft extends Omit<ShelfBook, 'id'> {
   status: Status
+  reason?: string
 }
 
 const STORAGE = 'nurture:book-review'
@@ -124,16 +128,28 @@ function toShelf(drafts: Draft[], existing: ShelfBook[]): ShelfBook[] {
     let id = idByOlid.get(d.olid) ?? slug(d.title)
     for (let n = 2; used.has(id); n++) id = `${slug(d.title)}-${n}`
     used.add(id)
-    const { status: _status, ...rest } = d
+    const { status: _status, reason: _reason, ...rest } = d
     const book: ShelfBook = { id, ...rest, why: d.why.trim() }
     if (!book.family_note?.trim()) delete book.family_note
-    if (!book.series) delete book.series
+    // Leave out empty fields (Open Library has no cover for some books) instead of writing null
+    for (const key of Object.keys(book) as (keyof ShelfBook)[]) {
+      if (book[key] === null || book[key] === undefined || book[key] === '') delete book[key]
+    }
     return book
   })
 }
 
+/** What Save writes: the approved shelf and the rejected list */
+function payload(drafts: Draft[], existing: ShelfBook[]) {
+  return {
+    books: toShelf(drafts.filter((d) => d.status === 'approved'), existing),
+    rejected: drafts.filter((d) => d.status === 'rejected')
+      .map((d): Rejected => (d.reason ? { olid: d.olid, title: d.title, reason: d.reason } : { olid: d.olid, title: d.title })),
+  }
+}
+
 export function BookReview() {
-  const [data, setData] = useState<{ classified: Classified[]; pages: Map<string, number | null | undefined>; seeds: Seed[]; books: ShelfBook[] } | null>(null)
+  const [data, setData] = useState<{ classified: Classified[]; pages: Map<string, number | null | undefined>; seeds: Seed[]; books: ShelfBook[]; rejected: Rejected[] } | null>(null)
   const [error, setError] = useState('')
   const [drafts, setDrafts] = useState<Record<string, Draft>>({})
   const [filter, setFilter] = useState<Status | 'all'>('pending')
@@ -144,16 +160,22 @@ export function BookReview() {
   useEffect(() => {
     fetch('/__review/books')
       .then((r) => r.json())
-      .then((d: { classified: Classified[]; candidates: Candidate[]; seeds: Seed[]; books: ShelfBook[] }) => {
+      .then((d: { classified: Classified[]; candidates: Candidate[]; seeds: Seed[]; books: ShelfBook[]; rejected: Rejected[] }) => {
         const pages = new Map(d.candidates.map((c) => [c.olid, c.pages]))
         const seriesSeeds = new Set(d.seeds.filter((s) => s.kind === 'series').map((s) => s.query))
         const saved = loadSaved()
         const shelf = new Map(d.books.map((b) => [b.olid, b]))
+        const rejected = new Map(d.rejected.map((r) => [r.olid, r]))
         const next: Record<string, Draft> = {}
         for (const c of d.classified) {
           const onShelf = shelf.get(c.olid)
-          // books.json wins over the browser: it is what's committed
-          next[c.olid] = onShelf ? fromShelf(onShelf) : saved[c.olid] ?? freshDraft(c, pages.get(c.olid), seriesSeeds)
+          const no = rejected.get(c.olid)
+          // The committed files win over the browser: books.json, then book_rejected.json
+          next[c.olid] = onShelf
+            ? fromShelf(onShelf)
+            : no
+              ? { ...(saved[c.olid] ?? freshDraft(c, pages.get(c.olid), seriesSeeds)), status: 'rejected', reason: no.reason }
+              : saved[c.olid]?.status === 'pending' ? saved[c.olid] : freshDraft(c, pages.get(c.olid), seriesSeeds)
           // Page counts can arrive after a draft was saved (lookup re-run): upgrade ages you haven't edited
           const fromPages = agesFromPages(pages.get(c.olid))
           if (!onShelf && fromPages && next[c.olid].ages.join() === c.ages.join()) {
@@ -161,8 +183,8 @@ export function BookReview() {
           }
         }
         setDrafts(next)
-        setData({ classified: d.classified, pages, seeds: d.seeds, books: d.books })
-        setSavedJson(JSON.stringify(toShelf(d.classified.map((c) => next[c.olid]).filter((x) => x.status === 'approved'), d.books)))
+        setData({ classified: d.classified, pages, seeds: d.seeds, books: d.books, rejected: d.rejected })
+        setSavedJson(JSON.stringify(payload(d.classified.map((c) => next[c.olid]), d.books)))
       })
       .catch(() => setError('Could not load the drafts. Is the Vite dev server running, and has classify.py been run?'))
   }, [])
@@ -182,8 +204,9 @@ export function BookReview() {
 
   const ordered = data.classified.map((c) => drafts[c.olid])
   const approved = ordered.filter((d) => d.status === 'approved')
-  const shelf = toShelf(approved, data.books)
-  const dirty = JSON.stringify(shelf) !== savedJson
+  const body = payload(ordered, data.books)
+  const shelf = body.books
+  const dirty = JSON.stringify(body) !== savedJson
   const counts = { pending: 0, approved: 0, rejected: 0 }
   for (const d of ordered) counts[d.status]++
 
@@ -196,9 +219,9 @@ export function BookReview() {
   async function save() {
     setSaving(true)
     try {
-      const r = await fetch('/__review/books', { method: 'POST', body: JSON.stringify(shelf) })
+      const r = await fetch('/__review/books', { method: 'POST', body: JSON.stringify(body) })
       if (!r.ok) throw new Error(await r.text())
-      setSavedJson(JSON.stringify(shelf))
+      setSavedJson(JSON.stringify(body))
     } catch (e) {
       alert(`Save failed: ${e}`)
     } finally {
@@ -229,7 +252,7 @@ export function BookReview() {
             <span className="text-sm text-muted">{dirty ? 'Unsaved changes' : `books.json: ${shelf.length} books`}</span>
             <button onClick={save} disabled={!dirty || saving}
               className="rounded-full bg-brand px-4 py-2 text-sm font-black text-white disabled:opacity-40">
-              {saving ? 'Saving…' : `Save ${approved.length} to books.json`}
+              {saving ? 'Saving…' : `Save ${approved.length} books`}
             </button>
           </div>
         </div>
@@ -276,8 +299,8 @@ function ReviewCard({ c, d, pages, flags, onChange, onReset }: {
     return (
       <div className="flex items-center gap-3 rounded-2xl bg-card px-4 py-3 opacity-60 shadow-card">
         <span className="flex-1 truncate text-sm font-bold line-through">{c.title}</span>
-        <span className="text-xs text-muted">{c.seed}</span>
-        <button onClick={() => onChange({ status: 'pending' })} className="text-sm font-bold text-accent">Undo</button>
+        <span className="text-xs text-muted">{d.reason ?? c.seed}</span>
+        <button onClick={() => onChange({ status: 'pending', reason: undefined })} className="text-sm font-bold text-accent">Undo</button>
       </div>
     )
   }

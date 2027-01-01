@@ -14,7 +14,8 @@ function readJson(path: string, fallback: unknown) {
 /**
  * Dev-only endpoint for the book review screen (/review/books).
  * GET  reads the pipeline drafts in data/ (gitignored) and the approved shelf.
- * POST writes the approved shelf to content/curated/books.json.
+ * POST writes the approved shelf to content/curated/books.json, and the
+ *      rejected list (with reasons) to content/curated/book_rejected.json.
  * `apply: 'serve'` keeps it out of production builds entirely.
  */
 function bookReview(): Plugin {
@@ -23,6 +24,7 @@ function bookReview(): Plugin {
     candidates: fromRoot('data/book_candidates.json'),
     seeds: fromRoot('content/curated/book_seeds.json'),
     books: fromRoot('content/curated/books.json'),
+    rejected: fromRoot('content/curated/book_rejected.json'),
   }
   return {
     name: 'book-review',
@@ -36,6 +38,7 @@ function bookReview(): Plugin {
             candidates: readJson(files.candidates, { candidates: [] }).candidates,
             seeds: readJson(files.seeds, []),
             books: readJson(files.books, []),
+            rejected: readJson(files.rejected, []),
           }))
           return
         }
@@ -43,14 +46,15 @@ function bookReview(): Plugin {
           let body = ''
           req.on('data', (chunk) => (body += chunk))
           req.on('end', () => {
-            const books = JSON.parse(body)
-            if (!Array.isArray(books)) {
+            const { books, rejected } = JSON.parse(body)
+            if (!Array.isArray(books) || !Array.isArray(rejected)) {
               res.statusCode = 400
-              res.end(JSON.stringify({ error: 'expected a list of books' }))
+              res.end(JSON.stringify({ error: 'expected { books: [], rejected: [] }' }))
               return
             }
             writeFileSync(files.books, JSON.stringify(books, null, 2) + '\n')
-            res.end(JSON.stringify({ saved: books.length }))
+            writeFileSync(files.rejected, JSON.stringify(rejected, null, 2) + '\n')
+            res.end(JSON.stringify({ saved: books.length, rejected: rejected.length }))
           })
           return
         }
