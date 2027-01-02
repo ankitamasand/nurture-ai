@@ -106,6 +106,23 @@ export function Thread() {
                 />
               )}
 
+              {category === 'off_topic' && turn.response && (
+                <div className="animate-rise flex flex-col gap-3 rounded-[22px_22px_22px_6px] bg-card p-4 shadow-card">
+                  <p className="text-[15px] leading-relaxed">{turn.response.answer}</p>
+                  {isLast && (
+                    <div className="flex flex-col gap-2">
+                      <p className="text-[13px] font-extrabold text-muted">For example</p>
+                      {TOPICS.slice(0, 3).map((t) => (
+                        <button key={t.key} onClick={() => ask(t.starter(name), thread.id)}
+                          className="min-h-11 self-start rounded-full border-[1.5px] border-line bg-card px-4 py-2.5 text-left text-sm font-bold text-accent hover:border-brand">
+                          {t.starter(name)}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
               {category === 'professional_concern' && (
                 <ConcernCard childName={capitalise(name)} pronoun={pronouns(child?.gender ?? 'none').s}
                   onEmergency={() => setForcedEmergency(turn.question)} />

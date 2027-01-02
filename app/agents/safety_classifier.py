@@ -12,7 +12,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_ollama import ChatOllama
 from pydantic import BaseModel, Field
 
-SafetyCategory = Literal["emergency", "professional_concern", "general"]
+SafetyCategory = Literal["emergency", "professional_concern", "general", "off_topic"]
 
 SAFETY_KEYWORDS = [
     "breathing",
@@ -67,10 +67,15 @@ general
   play and learning. This includes everyday questions that happen to mention a
   health-related word, where the parent is asking about behaviour or cooperation.
 
+off_topic
+    Not about a child or parenting at all: greetings, thanks, questions about you
+    (your name, what you can do), or unrelated requests (news, receipes for adults, coding)
+  
 Rules:
 - Judge what the parent is describing, not individual words.
 - If unsure between general and a safety category, choose the safety category.
 - If unsure between professional_concern and emergency, choose emergency.
+- A message abour a child's health, safety, behaviour or development is never off_topic
 
 """
 

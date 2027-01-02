@@ -12,3 +12,5 @@ voyageai
 fastapi
 uvicorn
 langgraph-checkpoint-sqlite
+sqlalchemy
+email-validator

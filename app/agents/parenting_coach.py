@@ -30,6 +30,11 @@ TOOLS = {
     "recommend_books": (recommend_books, "books"),
 }
 
+ABOUT_ME = (
+    "I'm Nurture, a parenting coach for children aged 2 to 6. " \
+    "Ask me about everyday things like tantrums, sleep, eating, potty, training or play, "\
+    "and I'll answer from trusted guidance by the CDC, NHS and AAP."
+)
 
 class AnswerPoint(BaseModel):
     text: str = Field(
@@ -494,11 +499,13 @@ def professional_support_response(state: ParentingState):
   """
     return {"answer": answer, "answer_parts": None, "sources": [], "messages": [AIMessage(answer)]}
 
+def off_topic_response(state: ParentingState):
+    return {"answer": ABOUT_ME, "answer_parts": None, "sources": [], "messages": [AIMessage(ABOUT_ME)]}
 
 # Routing function
 def route_question(
     state: ParentingState,
-) -> Literal["emergency", "professional_concern", "general"]:
+) -> Literal["emergency", "professional_concern", "general", "off_topic"]:
     return state["category"]
 
 
@@ -512,6 +519,7 @@ builder.add_node("validate_response", validate_response)
 builder.add_node("parenting_coach", generate_parenting_response)
 builder.add_node("professional_support", professional_support_response)
 builder.add_node("emergency", emergency_response)
+builder.add_node("off_topic", off_topic_response)
 
 builder.add_edge(START, "condense_question")
 builder.add_edge("condense_question", "classify_question")
@@ -523,6 +531,7 @@ builder.add_conditional_edges(
         "emergency": "emergency",
         "professional_concern": "professional_support",
         "general": "retrieve_knowledge",
+        "off_topic": "off_topic",
     },
 )
 
@@ -534,6 +543,7 @@ builder.add_conditional_edges(
 )
 builder.add_edge("professional_support", END)
 builder.add_edge("emergency", END)
+builder.add_edge("off_topic", END)
 
 # FastAPI runs `def` endpoints in a thread pool, so allow the connection across threads.
 # SqliteSaver locks around its own writes.

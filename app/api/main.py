@@ -7,6 +7,14 @@ from pydantic import BaseModel, Field
 from langchain_core.messages import HumanMessage
 
 from app.agents.parenting_coach import parenting_graph
+from app.api.auth import router as auth_router
+from app.db.database import init_db
+
+init_db()
+
+api = FastAPI(title="Nurture AI")
+
+api.include_router(auth_router)
 
 logger = logging.getLogger(__name__)
 CHECKPOINT_DB = "data/checkpoints.sqlite"
@@ -55,7 +63,7 @@ class ChatResponse(BaseModel):
     book_ids: list[str] = []  # books recommend_books picked
 
 
-api = FastAPI(title="Nurture AI")
+
 
 api.add_middleware(
     CORSMiddleware,

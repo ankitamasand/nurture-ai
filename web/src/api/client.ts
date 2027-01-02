@@ -1,5 +1,6 @@
 // Mirrors ChatRequest / ChatResponse / Source in app/api/main.py. Keep the two in sync.
-export type Category = 'general' | 'professional_concern' | 'emergency'
+/** off_topic: not a parenting question ("what is your name?", "thanks"); the reply is a fixed message */
+export type Category = 'general' | 'professional_concern' | 'emergency' | 'off_topic'
 
 export interface Source {
   id: string
